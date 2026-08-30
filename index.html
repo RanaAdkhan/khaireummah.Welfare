@@ -265,7 +265,7 @@ button, input, select, textarea {
 }
 
 .hero-banner-frame {
-  margin: 18px auto 26px;
+  margin: 18px auto 20px;
   max-width: 860px;
   width: 100%;
   border-radius: 18px;
@@ -278,6 +278,155 @@ button, input, select, textarea {
   width: 100%;
   height: auto;
   display: block;
+}
+
+/* Hero Services Auto-Slider (ہیرو سیکشن میں چلنے والی سروسز) */
+.hero-slider-wrap {
+  margin: 18px auto 22px;
+  max-width: 800px;
+  background: rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(255, 255, 255, 0.24);
+  border-radius: 20px;
+  padding: 16px 22px;
+  box-shadow: 0 12px 35px rgba(0,0,0,0.3);
+  position: relative;
+  overflow: hidden;
+}
+.hero-slider-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(216, 255, 62, 0.2);
+  color: var(--lime);
+  border: 1px solid rgba(216, 255, 62, 0.4);
+  padding: 2px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+  margin-bottom: 10px;
+}
+.hero-slide {
+  display: none;
+  align-items: center;
+  gap: 18px;
+  text-align: right;
+}
+.hero-slide.active {
+  display: flex;
+  animation: fadeIn 0.4s ease-in-out;
+}
+.hero-slide-img {
+  width: 105px;
+  height: 90px;
+  border-radius: 14px;
+  background: #fff;
+  padding: 6px;
+  object-fit: contain;
+  flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+}
+.hero-slide-info {
+  flex-grow: 1;
+}
+.hero-slide-info h4 {
+  font-size: 25px;
+  color: var(--lime);
+  margin-bottom: 3px;
+  line-height: 1.25;
+}
+.hero-slide-info p {
+  font-size: 18px;
+  color: #e2f5ec;
+  line-height: 1.45;
+  margin-bottom: 8px;
+}
+.hero-slider-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+.hero-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  cursor: pointer;
+  transition: all 0.25s;
+}
+.hero-dot.active {
+  background: var(--lime);
+  width: 26px;
+  border-radius: 10px;
+}
+
+/* Dual Audience Gateway Portals (ضرورت مند بمقابلہ مخیر حضرات) */
+.audience-gateways {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin: 30px auto 40px;
+}
+.gateway-card {
+  border-radius: 24px;
+  padding: 26px;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.gateway-needy {
+  background: linear-gradient(145deg, #ffffff 0%, #f0faf4 100%);
+  border: 2px solid #86efac;
+  border-top: 8px solid var(--green-primary);
+}
+.gateway-donor {
+  background: linear-gradient(145deg, #ffffff 0%, #fefcf3 100%);
+  border: 2px solid #fde68a;
+  border-top: 8px solid #d97706;
+}
+.gateway-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+.gateway-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+.gateway-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  flex-shrink: 0;
+}
+.gateway-needy .gateway-icon { background: #dcfce7; color: var(--green-primary); }
+.gateway-donor .gateway-icon { background: #fef3c7; color: #b45309; }
+.gateway-header h3 {
+  font-size: 26px;
+  line-height: 1.25;
+}
+.gateway-needy h3 { color: var(--green-primary); }
+.gateway-donor h3 { color: #92400e; }
+.gateway-card p {
+  color: var(--text-muted);
+  font-size: 18px;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+.gateway-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 .hero-actions {
@@ -967,7 +1116,8 @@ footer p { opacity: 0.85; font-size: 19px; }
   .hero p.tagline { font-size: 19px; }
   .phone-display { font-size: 28px; }
   
-  .services-grid, .quick-grid, .dual-option-banner, .form-grid, .modal-actions-split {
+  /* 1 Card per row on Mobile */
+  .services-grid, .quick-grid, .audience-gateways, .dual-option-banner, .form-grid, .modal-actions-split {
     grid-template-columns: 1fr !important;
   }
   
@@ -1045,6 +1195,81 @@ footer p { opacity: 0.85; font-size: 19px; }
       <img src="assets/images/banner.png" alt="Khair-e-Ummah Official Banner">
     </div>
 
+    <!-- 🔄 Hero Services Live Auto-Slider (ہیرو سیکشن میں چلتی ہوئی سروسز) -->
+    <div class="hero-slider-wrap" onmouseenter="pauseHeroSlider()" onmouseleave="resumeHeroSlider()">
+      <div class="hero-slider-badge">⚡ ہماری سروسز — لائیو سرگرمیاں</div>
+      
+      <!-- Slide 1: Ration -->
+      <div class="hero-slide active" onclick="openServiceDetail('ration')" style="cursor:pointer">
+        <img src="assets/images/service-ration.png" alt="Ration" class="hero-slide-img">
+        <div class="hero-slide-info">
+          <h4>🥘 راشن پیکیج کی تقسیم (Ration)</h4>
+          <p>مستحق و نادار خاندانوں اور بیواؤں کے گھروں میں ماہانہ باعزت راشن کی فراہمی۔</p>
+          <span style="color:var(--lime);font-size:15px;font-weight:bold">تفصیلات و تصاویر دیکھیں ←</span>
+        </div>
+      </div>
+
+      <!-- Slide 2: Education -->
+      <div class="hero-slide" onclick="openServiceDetail('education')" style="cursor:pointer">
+        <img src="assets/images/service-education.png" alt="Education" class="hero-slide-img">
+        <div class="hero-slide-info">
+          <h4>📚 تعلیمی معاونت و وظائف (Education)</h4>
+          <p>یتیم و نادار طلبہ کے لیے اسکول فیس، یونیفارم، درسی کتب اور تعلیمی وظائف۔</p>
+          <span style="color:var(--lime);font-size:15px;font-weight:bold">تفصیلات و تصاویر دیکھیں ←</span>
+        </div>
+      </div>
+
+      <!-- Slide 3: Dispensary -->
+      <div class="hero-slide" onclick="openServiceDetail('dispensary')" style="cursor:pointer">
+        <img src="assets/images/service-dispensary.png" alt="Dispensary" class="hero-slide-img">
+        <div class="hero-slide-info">
+          <h4>🏥 ڈسپنسری و مفت علاج (Dispensary)</h4>
+          <p>مفت طبی معائنہ، مستحق مریضوں کے لیے جان بچانے والی ادویات اور آپریشن فنڈ۔</p>
+          <span style="color:var(--lime);font-size:15px;font-weight:bold">تفصیلات و تصاویر دیکھیں ←</span>
+        </div>
+      </div>
+
+      <!-- Slide 4: Water Filter -->
+      <div class="hero-slide" onclick="openServiceDetail('water')" style="cursor:pointer">
+        <img src="assets/images/service-water-filter.png" alt="Water Filter" class="hero-slide-img">
+        <div class="hero-slide-info">
+          <h4>💧 صاف پینے کا پانی (Water Filter Plants)</h4>
+          <p>عوامی مقامات اور پسماندہ بستیوں میں کمرشل واٹر فلٹریشن پلانٹس اور پمپس کی تنصیب۔</p>
+          <span style="color:var(--lime);font-size:15px;font-weight:bold">تفصیلات و تصاویر دیکھیں ←</span>
+        </div>
+      </div>
+
+      <!-- Slide 5: Ambulance -->
+      <div class="hero-slide" onclick="openServiceDetail('ambulance')" style="cursor:pointer">
+        <img src="assets/images/service-ambulance.png" alt="Ambulance" class="hero-slide-img">
+        <div class="hero-slide-info">
+          <h4>🚑 24/7 ایمرجنسی ایمبولینس (Ambulance)</h4>
+          <p>ہنگامی حادثات اور مریضوں کو ہسپتال فوری اور محفوظ منتقل کرنے کی 24 گھنٹے سروس۔</p>
+          <span style="color:var(--lime);font-size:15px;font-weight:bold">تفصیلات و تصاویر دیکھیں ←</span>
+        </div>
+      </div>
+
+      <!-- Slide 6: Ghusal & Kafan -->
+      <div class="hero-slide" onclick="openServiceDetail('ghusal')" style="cursor:pointer">
+        <img src="assets/images/service-ghusal-kafan.png" alt="Ghusal & Kafan" class="hero-slide-img">
+        <div class="hero-slide-info">
+          <h4>🤲 غسل و کفن سروس (Ghusal &amp; Kafan)</h4>
+          <p>شریعت کے مطابق غسلِ میت، مکمل کفن کا سامان اور تدفین میں شرعی و اخلاقی معاونت۔</p>
+          <span style="color:var(--lime);font-size:15px;font-weight:bold">تفصیلات و تصاویر دیکھیں ←</span>
+        </div>
+      </div>
+
+      <!-- Slider Indicator Dots -->
+      <div class="hero-slider-dots" id="heroSliderDots">
+        <span class="hero-dot active" onclick="setHeroSlide(0)"></span>
+        <span class="hero-dot" onclick="setHeroSlide(1)"></span>
+        <span class="hero-dot" onclick="setHeroSlide(2)"></span>
+        <span class="hero-dot" onclick="setHeroSlide(3)"></span>
+        <span class="hero-dot" onclick="setHeroSlide(4)"></span>
+        <span class="hero-dot" onclick="setHeroSlide(5)"></span>
+      </div>
+    </div>
+
     <div class="hero-actions">
       <a class="btn btn-primary" href="tel:03001582792">📞 ہیلپ لائن: 0300-1582792</a>
       <button class="btn btn-white" onclick="triggerPWAInstall()">📲 موبائل ایپ ڈاؤنلوڈ کریں</button>
@@ -1059,19 +1284,46 @@ footer p { opacity: 0.85; font-size: 19px; }
   <span>ایپ ڈاؤنلوڈ کریں</span>
 </div>
 
-<!-- Quick Action Shortcuts -->
+<!-- 👥 DUAL-AUDIENCE GATEWAY PORTALS (دو اہم شعبہ جات: ضرورت مند بمقابلہ مخیر حضرات) -->
 <div class="container" style="margin-top:-25px">
-  <div class="quick-grid">
-    <div class="quick-card reveal-box" onclick="go('request')">
-      <div style="font-size:32px">📝</div>
-      <h3 style="color:var(--green-primary);font-size:24px">آن لائن امدادی درخواست</h3>
-      <p style="color:var(--text-muted)">راشن، علاج، تعلیمی اخراجات یا واٹر فلٹر کی ضرورت ہے تو یہاں کلک کریں</p>
+  <div class="audience-gateways">
+    
+    <!-- Gateway 1: ضرورت مند افراد (Beneficiaries) -->
+    <div class="gateway-card gateway-needy reveal-box">
+      <div>
+        <div class="gateway-header">
+          <div class="gateway-icon">🤲</div>
+          <div>
+            <h3>ضرورت مند و مستحق افراد کے لیے</h3>
+            <small style="color:var(--green-primary);font-weight:bold">امداد و معاونت کی درخواست</small>
+          </div>
+        </div>
+        <p>اگر آپ یا آپ کا کوئی جاننے والا راشن، علاج، تعلیمی وظیفہ، واٹر فلٹر یا ایمبولینس کی ضرورت رکھتا ہے تو یہاں بلامعاوضہ درخواست دیں۔</p>
+      </div>
+      <div class="gateway-actions">
+        <button class="btn btn-green btn-sm" onclick="go('request')">📝 امدادی درخواست جمع کروائیں</button>
+        <button class="btn btn-outline btn-sm" onclick="go('track')">🔍 درخواست ٹریک کریں</button>
+      </div>
     </div>
-    <div class="quick-card reveal-box" onclick="go('sponsor')">
-      <div style="font-size:32px">🏗️</div>
-      <h3 style="color:var(--green-primary);font-size:24px">فلٹر پلانٹ / پروجیکٹ لگوائیں</h3>
-      <p style="color:var(--text-muted)">اپنے علاقے، گاؤں یا مسجد میں فلٹر پلانٹ یا پمپ لگوانے کے لیے اسپانسر کریں</p>
+
+    <!-- Gateway 2: مخیر حضرات و اسپانسرز (Donors & Sponsors) -->
+    <div class="gateway-card gateway-donor reveal-box">
+      <div>
+        <div class="gateway-header">
+          <div class="gateway-icon">💖</div>
+          <div>
+            <h3>مخیر حضرات و اسپانسرز کے لیے</h3>
+            <small style="color:#b45309;font-weight:bold">صدقہ جاریہ، زکوٰۃ و پراجیکٹس</small>
+          </div>
+        </div>
+        <p>اگر آپ اللہ کی رضا کے لیے اپنے علاقے یا مسجد میں فلٹر پلانٹ لگوانا چاہتے ہیں، راشن پیکیج اسپانسر کرنا چاہتے ہیں یا عطیہ دینا چاہتے ہیں۔</p>
+      </div>
+      <div class="gateway-actions">
+        <button class="btn btn-gold btn-sm" onclick="openSponsorModal('واٹر فلٹر پلانٹ')">🏗️ فلٹر پلانٹ لگوائیں / اسپانسر کریں</button>
+        <button class="btn btn-outline btn-sm" style="border-color:#d97706;color:#d97706" onclick="go('donate')">💰 آن لائن عطیہ و زکوٰۃ</button>
+      </div>
     </div>
+
   </div>
 </div>
 
@@ -1577,7 +1829,7 @@ function executePWAInstallPrompt() {
   }
 }
 
-// Scroll Reveal
+// Scroll Reveal & Hero Slider Initialization
 document.addEventListener('DOMContentLoaded', () => {
   const revealElements = document.querySelectorAll('.reveal-box');
   const observer = new IntersectionObserver((entries) => {
@@ -1589,7 +1841,50 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { threshold: 0.12 });
 
   revealElements.forEach(el => observer.observe(el));
+  initHeroSlider();
 });
+
+// 🔄 Hero Services Auto-Slider Controller
+let currentHeroSlide = 0;
+let heroSlideTimer = null;
+
+function initHeroSlider() {
+  startHeroSlider();
+}
+
+function setHeroSlide(idx) {
+  const slides = document.querySelectorAll('.hero-slide');
+  const dots = document.querySelectorAll('.hero-dot');
+  if (!slides.length) return;
+
+  slides.forEach((s, i) => {
+    s.classList.toggle('active', i === idx);
+  });
+  dots.forEach((d, i) => {
+    d.classList.toggle('active', i === idx);
+  });
+  currentHeroSlide = idx;
+}
+
+function nextHeroSlide() {
+  const slides = document.querySelectorAll('.hero-slide');
+  if (!slides.length) return;
+  currentHeroSlide = (currentHeroSlide + 1) % slides.length;
+  setHeroSlide(currentHeroSlide);
+}
+
+function startHeroSlider() {
+  clearInterval(heroSlideTimer);
+  heroSlideTimer = setInterval(nextHeroSlide, 3200);
+}
+
+function pauseHeroSlider() {
+  clearInterval(heroSlideTimer);
+}
+
+function resumeHeroSlider() {
+  startHeroSlider();
+}
 
 function toggleMobileMenu() {
   const nav = document.getElementById('navLinks');
