@@ -74,36 +74,38 @@ button, input, select, textarea {
   font-size: 18px;
 }
 
-/* System Status Bar */
-.system-status-bar {
+/* Official Top Announcement Bar */
+.top-announcement-bar {
   background: var(--green-deep);
-  color: #a7f3d0;
+  color: #d1fae5;
   padding: 6px 4%;
   font-family: 'Plus Jakarta Sans', Arial, sans-serif;
-  font-size: 12px;
+  font-size: 13px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 6px;
-  direction: ltr;
-  border-bottom: 1px solid rgba(255,255,255,0.08);
-}
-.system-status-bar .tech-stack {
-  display: flex;
   gap: 8px;
-  align-items: center;
-  flex-wrap: wrap;
+  direction: ltr;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
 }
-.status-pill {
+.top-announcement-bar .domain-badge {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  background: rgba(255,255,255,0.08);
-  padding: 2px 8px;
+  gap: 6px;
+  background: rgba(216, 255, 62, 0.15);
+  color: var(--lime);
+  border: 1px solid rgba(216, 255, 62, 0.35);
+  padding: 2px 10px;
   border-radius: 999px;
-  border: 1px solid rgba(255,255,255,0.12);
-  white-space: nowrap;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.top-announcement-bar .top-contact-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
 }
 .status-dot {
   width: 7px;
@@ -1146,15 +1148,16 @@ footer p { opacity: 0.85; font-size: 19px; }
 </head>
 <body>
 
-<!-- Microservices Realtime Status Indicator -->
-<div class="system-status-bar">
-  <div class="tech-stack">
-    <span><b>Stack:</b></span>
-    <span class="status-pill"><span class="status-dot"></span> Node.js Gateway</span>
-    <span class="status-pill"><span class="status-dot"></span> Python AI</span>
-    <span class="status-pill"><span class="status-dot"></span> Java Ledger</span>
+<!-- Official Portal Top Bar -->
+<div class="top-announcement-bar">
+  <div style="display:flex;align-items:center;gap:8px">
+    <span class="domain-badge">🌐 khaireummah.org</span>
+    <span style="opacity:0.9;font-size:13px">خیراُمہ ویلفیئر سوسائٹی (رجسٹرڈ)</span>
   </div>
-  <div style="font-weight:600">⚡ Live System Ready</div>
+  <div class="top-contact-info">
+    <span>📞 ہیلپ لائن: <b style="color:var(--lime)">0300-1582792</b></span>
+    <span style="color:#10b981;display:flex;align-items:center;gap:5px"><span class="status-dot"></span> 24/7 فعال سروسز</span>
+  </div>
 </div>
 
 <!-- Header / Navigation Bar -->
