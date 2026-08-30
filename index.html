@@ -1167,6 +1167,102 @@ input:focus, select:focus, textarea:focus {
   border-color: #075c3b;
 }
 
+/* 🖼️ Official Photo Gallery Section (تصویری گیلری) */
+.gallery-section-wrap {
+  margin: 35px auto 45px;
+}
+.gallery-filter-bar {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.gallery-tab-btn {
+  background: #fff;
+  border: 1.5px solid #cbd5e1;
+  color: var(--text-main);
+  padding: 7px 18px;
+  border-radius: 999px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: var(--shadow-sm);
+}
+.gallery-tab-btn.active, .gallery-tab-btn:hover {
+  background: var(--green-primary);
+  color: #fff;
+  border-color: var(--green-primary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+}
+.gallery-card-item {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  height: 220px;
+  background: #021a10;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.gallery-card-item:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.22);
+  border-color: var(--lime);
+}
+.gallery-card-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.gallery-card-item:hover img {
+  transform: scale(1.08);
+}
+.gallery-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 35%, rgba(1, 34, 20, 0.92) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 14px;
+  color: #fff;
+  transition: opacity 0.3s;
+}
+.gallery-card-overlay h5 {
+  font-size: 18px;
+  color: var(--lime);
+  margin-bottom: 2px;
+  line-height: 1.25;
+}
+.gallery-card-overlay span {
+  font-size: 14px;
+  opacity: 0.9;
+}
+.gallery-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(7, 92, 59, 0.85);
+  color: #fff;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.25);
+  backdrop-filter: blur(4px);
+}
+
 /* Table Styling */
 .table-responsive {
   overflow-x: auto;
@@ -1336,6 +1432,7 @@ footer p { opacity: 0.85; font-size: 19px; }
 
     <nav class="nav-links" id="navLinks">
       <button onclick="navGo('home')">ہوم</button>
+      <button onclick="navGo('gallery')">📸 تصویری گیلری</button>
       <button onclick="navGo('services')">خدمات</button>
       <button onclick="navGo('request')">مدد کی درخواست</button>
       <button onclick="navGo('sponsor')">پلانٹ / پروجیکٹ لگوائیں</button>
@@ -1497,6 +1594,31 @@ footer p { opacity: 0.85; font-size: 19px; }
 
   </div>
 </div>
+
+<!-- 🖼️ OFFICIAL PHOTO GALLERY SECTION (تصویری گیلری — ہمارے فلاحی پروجیکٹس و سرگرمیاں) -->
+<section class="container gallery-section-wrap reveal-box" id="gallery">
+  <div style="text-align:center;margin-bottom:20px">
+    <div style="display:inline-block;background:#ecfdf5;color:#065f46;border:1.5px solid #10b981;padding:3px 18px;border-radius:999px;font-size:16px;font-weight:bold;margin-bottom:8px">
+      📸 تصدیق شدہ لائیو فلاحی سرگرمیاں
+    </div>
+    <h2 class="section-title">تصویری گیلری و فلاحی پروجیکٹس</h2>
+    <p class="section-sub">میدانِ عمل میں جاری راشن، فلٹر پلانٹس، ایمبولینس اور انسانیت کی خدمت کے اصل تصویری مناظر</p>
+  </div>
+
+  <!-- Filter Buttons -->
+  <div class="gallery-filter-bar" id="galleryFilterButtons">
+    <button class="gallery-tab-btn active" onclick="filterOfficialGallery('all', this)">🌟 تمام تصاویر (24)</button>
+    <button class="gallery-tab-btn" onclick="filterOfficialGallery('water', this)">💧 واٹر فلٹر پلانٹس</button>
+    <button class="gallery-tab-btn" onclick="filterOfficialGallery('ration', this)">🥘 راشن کی تقسیم</button>
+    <button class="gallery-tab-btn" onclick="filterOfficialGallery('ambulance', this)">🚑 ایمرجنسی ایمبولینس</button>
+    <button class="gallery-tab-btn" onclick="filterOfficialGallery('medical', this)">🏥 فری میڈیکل و علاج</button>
+    <button class="gallery-tab-btn" onclick="filterOfficialGallery('education', this)">📚 تعلیم و کفالت</button>
+    <button class="gallery-tab-btn" onclick="filterOfficialGallery('ghusal', this)">🤲 غسل و کفن سروس</button>
+  </div>
+
+  <!-- Real Photos Grid (24 Photos from Google Drive) -->
+  <div class="gallery-grid" id="officialGalleryGrid"></div>
+</section>
 
 <!-- Services Section with Individual Distinctly Colored Animated Boxes & Large Prominent Images -->
 <section class="container" id="services">
@@ -1995,6 +2117,30 @@ footer p { opacity: 0.85; font-size: 19px; }
   </div>
 </div>
 
+<!-- Fullscreen Gallery Lightbox Modal -->
+<div class="modal" id="galleryLightboxModal">
+  <div class="modal-box" style="background:#021a10;color:#fff;width:min(920px,96%);padding:20px;border-radius:20px;box-shadow:0 25px 60px rgba(0,0,0,0.6)">
+    <button class="close-modal-btn" style="background:rgba(255,255,255,0.2);color:#fff" onclick="closeModal('galleryLightboxModal')">✕</button>
+    
+    <div style="position:relative;width:100%;height:460px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:14px;background:#000;border:1px solid rgba(255,255,255,0.15)">
+      <img id="lightboxMainImg" src="" alt="Full view" style="max-width:100%;max-height:100%;object-fit:contain;transition:opacity 0.3s">
+      <button class="gallery-nav-btn gallery-nav-prev" onclick="prevLightbox()">❮</button>
+      <button class="gallery-nav-btn gallery-nav-next" onclick="nextLightbox()">❯</button>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;flex-wrap:wrap;gap:10px">
+      <div>
+        <h4 id="lightboxTitle" style="color:var(--lime);font-size:22px;margin-bottom:2px"></h4>
+        <p id="lightboxCategory" style="color:#a7f3d0;font-size:15px"></p>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span id="lightboxCounter" style="font-family:Arial;font-weight:bold;color:#fff;background:rgba(255,255,255,0.15);padding:4px 14px;border-radius:8px">1 / 24</span>
+        <button class="btn btn-primary btn-sm" onclick="toggleLightboxAutoPlay()" id="lightboxPlayBtn">▶️ آٹو پلے</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- Admin Dashboard Modal -->
 <div class="modal" id="adminModal">
   <div class="modal-box" style="width:min(960px,95%)">
@@ -2070,7 +2216,7 @@ function executePWAInstallPrompt() {
   }
 }
 
-// Scroll Reveal & Hero Slider Initialization
+// Scroll Reveal & Hero Slider & Gallery Initialization
 document.addEventListener('DOMContentLoaded', () => {
   const revealElements = document.querySelectorAll('.reveal-box');
   const observer = new IntersectionObserver((entries) => {
@@ -2083,7 +2229,118 @@ document.addEventListener('DOMContentLoaded', () => {
 
   revealElements.forEach(el => observer.observe(el));
   initHeroSlider();
+  initOfficialGallery();
 });
+
+// 📸 Authentic Official Photo Gallery Data (Google Drive Assets)
+const OFFICIAL_GALLERY_PHOTOS = [
+  { id: 1, src: 'assets/gallery/gallery_1.jpg', title: 'کمرشل واٹر فلٹر پلانٹ کی تنصیب', cat: 'water', catName: 'صاف پانی' },
+  { id: 2, src: 'assets/gallery/gallery_2.jpg', title: 'ماہانہ راشن پیکیج تقسیم مہم', cat: 'ration', catName: 'راشن' },
+  { id: 3, src: 'assets/gallery/gallery_3.jpg', title: 'عوامی واٹر پلانٹ پر صاف پانی کی فراہمی', cat: 'water', catName: 'صاف پانی' },
+  { id: 4, src: 'assets/gallery/gallery_4.jpg', title: 'ایمرجنسی ایمبولینس سروس فیلڈ آپریشن', cat: 'ambulance', catName: 'ایمبولینس' },
+  { id: 5, src: 'assets/gallery/gallery_5.jpg', title: 'فری میڈیکل کیمپ اور مریضوں کا معائنہ', cat: 'medical', catName: 'مفت علاج' },
+  { id: 6, src: 'assets/gallery/gallery_6.jpg', title: 'نادار خاندانوں کے لیے راشن بیگز ترسیل', cat: 'ration', catName: 'راشن' },
+  { id: 7, src: 'assets/gallery/gallery_7.jpg', title: 'فلٹریشن پروجیکٹ معائنہ و ٹیسٹنگ', cat: 'water', catName: 'صاف پانی' },
+  { id: 8, src: 'assets/gallery/gallery_8.jpg', title: 'یتیم و مستحق بچوں میں درسی کتب و بیگز', cat: 'education', catName: 'تعلیم' },
+  { id: 9, src: 'assets/gallery/gallery_9.jpg', title: 'مستحقین میں مفت ادویات کی تقسیم', cat: 'medical', catName: 'مفت علاج' },
+  { id: 10, src: 'assets/gallery/gallery_10.jpg', title: 'سولر واٹر پمپ اور پائپ لائن پروجیکٹ', cat: 'water', catName: 'صاف پانی' },
+  { id: 11, src: 'assets/gallery/gallery_11.jpg', title: 'ایمبولینس وین اور پیرامیڈیکل ٹیم الرٹ', cat: 'ambulance', catName: 'ایمبولینس' },
+  { id: 12, src: 'assets/gallery/gallery_12.jpg', title: 'رمضان المبارک خصوصی راشن مہم', cat: 'ration', catName: 'راشن' },
+  { id: 13, src: 'assets/gallery/gallery_13.jpg', title: 'شرعی کفن کا سامان اور غسلِ میت انتظامات', cat: 'ghusal', catName: 'غسل و کفن' },
+  { id: 14, src: 'assets/gallery/gallery_14.jpg', title: 'سکول فیس اور اسکالرشپ پروگرام', cat: 'education', catName: 'تعلیم' },
+  { id: 15, src: 'assets/gallery/gallery_15.jpg', title: 'گاؤں میں ہینڈ پمپ تنصیب صدقہ جاریہ', cat: 'water', catName: 'صاف پانی' },
+  { id: 16, src: 'assets/gallery/gallery_16.jpg', title: 'مریضوں کو ایمبولینس کے ذریعے ہسپتال منتقلی', cat: 'ambulance', catName: 'ایمبولینس' },
+  { id: 17, src: 'assets/gallery/gallery_17.jpg', title: 'بیواؤں اور معذور افراد کی مالی کفالت', cat: 'ration', catName: 'کفالت و راشن' },
+  { id: 18, src: 'assets/gallery/gallery_18.jpg', title: 'فری آئی کیمپ و آپریشنز فنڈ', cat: 'medical', catName: 'مفت علاج' },
+  { id: 19, src: 'assets/gallery/gallery_19.jpg', title: 'مساجد و مدارس میں فلٹر پلانٹس', cat: 'water', catName: 'صاف پانی' },
+  { id: 20, src: 'assets/gallery/gallery_20.jpg', title: 'طلبہ کے لیے یونیفارم اور اسٹیشنری', cat: 'education', catName: 'تعلیم' },
+  { id: 21, src: 'assets/gallery/gallery_21.jpg', title: 'میت گاڑی اور تدفین کی اعزازی سہولت', cat: 'ghusal', catName: 'غسل و کفن' },
+  { id: 22, src: 'assets/gallery/gallery_22.jpg', title: 'رضاکاروں کے فلاحی کاموں کا جائزہ', cat: 'ration', catName: 'فلاحی مہم' },
+  { id: 23, src: 'assets/gallery/gallery_23.jpg', title: 'کمرشل آر او پلانٹ افتتاحی تقریب', cat: 'water', catName: 'صاف پانی' },
+  { id: 24, src: 'assets/gallery/gallery_24.jpg', title: 'خیراُمہ ویلفیئر سوسائٹی ہیڈ آفس سرگرمیاں', cat: 'medical', catName: 'مرکزی فلاح' }
+];
+
+let currentFilteredGallery = [...OFFICIAL_GALLERY_PHOTOS];
+let currentLightboxIndex = 0;
+let lightboxAutoPlayInterval = null;
+
+function initOfficialGallery() {
+  renderOfficialGallery(OFFICIAL_GALLERY_PHOTOS);
+}
+
+function renderOfficialGallery(photos) {
+  const grid = document.getElementById('officialGalleryGrid');
+  if (!grid) return;
+  
+  grid.innerHTML = photos.map((p, idx) => `
+    <div class="gallery-card-item" onclick="openLightbox(${idx})">
+      <span class="gallery-badge">${p.catName}</span>
+      <img src="${p.src}" alt="${p.title}" loading="lazy" onerror="this.src='assets/images/banner.png'">
+      <div class="gallery-card-overlay">
+        <h5>${p.title}</h5>
+        <span>🔍 بڑی تصویر دیکھنے کے لیے کلک کریں</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterOfficialGallery(category, btn) {
+  document.querySelectorAll('#galleryFilterButtons .gallery-tab-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+
+  if (category === 'all') {
+    currentFilteredGallery = [...OFFICIAL_GALLERY_PHOTOS];
+  } else {
+    currentFilteredGallery = OFFICIAL_GALLERY_PHOTOS.filter(p => p.cat === category);
+  }
+  renderOfficialGallery(currentFilteredGallery);
+}
+
+function openLightbox(idx) {
+  currentLightboxIndex = idx;
+  updateLightboxView();
+  document.getElementById('galleryLightboxModal').classList.add('show');
+}
+
+function updateLightboxView() {
+  if (!currentFilteredGallery.length) return;
+  const item = currentFilteredGallery[currentLightboxIndex];
+  
+  const img = document.getElementById('lightboxMainImg');
+  img.style.opacity = '0.2';
+  setTimeout(() => {
+    img.src = item.src;
+    img.style.opacity = '1';
+  }, 100);
+
+  document.getElementById('lightboxTitle').textContent = item.title;
+  document.getElementById('lightboxCategory').textContent = 'شعبہ: ' + item.catName;
+  document.getElementById('lightboxCounter').textContent = `${currentLightboxIndex + 1} / ${currentFilteredGallery.length}`;
+}
+
+function nextLightbox() {
+  if (!currentFilteredGallery.length) return;
+  currentLightboxIndex = (currentLightboxIndex + 1) % currentFilteredGallery.length;
+  updateLightboxView();
+}
+
+function prevLightbox() {
+  if (!currentFilteredGallery.length) return;
+  currentLightboxIndex = (currentLightboxIndex - 1 + currentFilteredGallery.length) % currentFilteredGallery.length;
+  updateLightboxView();
+}
+
+function toggleLightboxAutoPlay() {
+  const btn = document.getElementById('lightboxPlayBtn');
+  if (lightboxAutoPlayInterval) {
+    clearInterval(lightboxAutoPlayInterval);
+    lightboxAutoPlayInterval = null;
+    btn.textContent = '▶️ آٹو پلے';
+  } else {
+    lightboxAutoPlayInterval = setInterval(nextLightbox, 2800);
+    btn.textContent = '⏸️ روکیں';
+  }
+}
 
 // 🔄 Hero Services Auto-Slider Controller
 let currentHeroSlide = 0;

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'khair-ummah-cache-v1';
+const CACHE_NAME = 'khair-ummah-cache-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -10,7 +10,15 @@ const ASSETS = [
   './assets/images/service-dispensary.png',
   './assets/images/service-water-filter.png',
   './assets/images/service-ambulance.png',
-  './assets/images/service-ghusal-kafan.png'
+  './assets/images/service-ghusal-kafan.png',
+  './assets/gallery/gallery_1.jpg',
+  './assets/gallery/gallery_2.jpg',
+  './assets/gallery/gallery_3.jpg',
+  './assets/gallery/gallery_4.jpg',
+  './assets/gallery/gallery_5.jpg',
+  './assets/gallery/gallery_6.jpg',
+  './assets/gallery/gallery_7.jpg',
+  './assets/gallery/gallery_8.jpg'
 ];
 
 self.addEventListener('install', (e) => {
