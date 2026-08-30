@@ -986,11 +986,43 @@ input:focus, select:focus, textarea:focus {
   margin-top: 16px;
 }
 
+/* Floating Persistent Side Donate Button (پوری سکرین پر مستقل عطیہ بٹن) */
+.floating-donate-pill {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 110;
+  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+  color: #fff;
+  border: 2.5px solid #fef08a;
+  padding: 12px 22px;
+  border-radius: 999px;
+  box-shadow: 0 10px 28px rgba(217, 119, 6, 0.45);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 19px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  animation: pulseDonate 2.5s infinite;
+}
+.floating-donate-pill:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 15px 35px rgba(217, 119, 6, 0.6);
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+}
+@keyframes pulseDonate {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.5); }
+  70% { transform: scale(1.03); box-shadow: 0 0 0 14px rgba(217, 119, 6, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(217, 119, 6, 0); }
+}
+
 /* Floating Install App Badge for Mobile */
 .floating-install-pill {
   position: fixed;
-  bottom: 20px;
-  left: 20px;
+  bottom: 22px;
+  left: 22px;
   z-index: 99;
   background: #075c3b;
   color: var(--lime);
@@ -1005,6 +1037,112 @@ input:focus, select:focus, textarea:focus {
   font-weight: bold;
   cursor: pointer;
   animation: pulse 2.5s infinite;
+}
+
+/* Payment Method & Account Box Styling */
+.payment-accounts-box {
+  background: linear-gradient(135deg, #fffdf5 0%, #fef9e7 100%);
+  border: 2px solid #fde68a;
+  border-radius: 18px;
+  padding: 18px;
+  margin: 16px 0;
+}
+.payment-methods-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.payment-method-card {
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 10px;
+  text-align: center;
+  cursor: pointer;
+  background: #fff;
+  transition: all 0.2s;
+  font-weight: bold;
+}
+.payment-method-card.active {
+  border-color: #d97706;
+  background: #fffbeb;
+  color: #92400e;
+  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.15);
+}
+.account-details-card {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 14px;
+}
+.acc-num-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f8fafc;
+  border: 1.5px dashed #075c3b;
+  padding: 8px 14px;
+  border-radius: 10px;
+  margin: 8px 0;
+}
+.copy-btn {
+  background: var(--green-primary);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 5px 14px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.copy-btn:hover { background: var(--green-light); }
+
+/* Quick Amount Selection Chips */
+.quick-amount-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 8px 0 14px;
+}
+.amount-chip {
+  background: #f1f5f9;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 4px 14px;
+  font-size: 15px;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.amount-chip.active, .amount-chip:hover {
+  background: var(--green-primary);
+  color: #fff;
+  border-color: var(--green-primary);
+}
+
+/* Category Selection Chips */
+.category-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 8px 0 14px;
+}
+.cat-chip {
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 5px 12px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.cat-chip.active, .cat-chip:hover {
+  background: #075c3b;
+  color: #fff;
+  border-color: #075c3b;
 }
 
 /* Table Styling */
@@ -1280,6 +1418,12 @@ footer p { opacity: 0.85; font-size: 19px; }
     </div>
   </div>
 </section>
+
+<!-- Floating Persistent Side Donate Button (پورے پیج پر مستقل عطیہ بٹن) -->
+<div class="floating-donate-pill" onclick="openDonateModal('صدقہ')">
+  <span>💖</span>
+  <span>عطیہ / صدقہ دیں</span>
+</div>
 
 <!-- Floating Mobile Quick App Install Pill -->
 <div class="floating-install-pill" onclick="triggerPWAInstall()">
@@ -1732,27 +1876,97 @@ footer p { opacity: 0.85; font-size: 19px; }
   </div>
 </div>
 
-<!-- Donation Modal -->
+<!-- 💖 Upgraded Interactive Donation & Sadqah Modal -->
 <div class="modal" id="donateModal">
-  <div class="modal-box">
+  <div class="modal-box" style="width:min(680px,95%)">
     <button class="close-modal-btn" onclick="closeModal('donateModal')">✕</button>
-    <h2 style="color:var(--green-primary);margin-bottom:6px">عطیہ و فنڈ جمع کروائیں</h2>
-    <p id="donateCategoryTitle" style="color:var(--text-muted);margin-bottom:16px"></p>
+    <div style="text-align:center;margin-bottom:12px">
+      <div style="font-size:36px;margin-bottom:4px">💖</div>
+      <h2 style="color:var(--green-primary);font-size:28px">آن لائن عطیہ و صدقہ</h2>
+      <p id="donateCategoryTitle" style="color:var(--text-muted);font-size:17px">اللہ کی رضا کے لیے اپنی استطاعت کے مطابق صدقہ، زکوٰۃ یا فنڈ جمع کروائیں</p>
+    </div>
+
+    <!-- Category Selection Chips -->
+    <label>مد / فنڈ منتخب کریں (Select Cause) *</label>
+    <div class="category-chips" id="donationCategoryChips">
+      <span class="cat-chip active" onclick="selectDonationCat('صدقہ', this)">🤲 صدقہ (Sadqah)</span>
+      <span class="cat-chip" onclick="selectDonationCat('زکوٰۃ', this)">🌙 زکوٰۃ (Zakat)</span>
+      <span class="cat-chip" onclick="selectDonationCat('راشن فنڈ', this)">📦 راشن فنڈ</span>
+      <span class="cat-chip" onclick="selectDonationCat('میڈیکل و علاج فنڈ', this)">🏥 مفت علاج فنڈ</span>
+      <span class="cat-chip" onclick="selectDonationCat('صاف پانی / فلٹر فنڈ', this)">💧 واٹر فلٹر فنڈ</span>
+      <span class="cat-chip" onclick="selectDonationCat('غسل و کفن فنڈ', this)">🕊️ غسل و کفن فنڈ</span>
+      <span class="cat-chip" onclick="selectDonationCat('یتیم بچوں کی کفالت', this)">🎒 یتیم کفالت</span>
+      <span class="cat-chip" onclick="selectDonationCat('عام صدقات و خیرات', this)">🌟 عمومی فنڈ</span>
+    </div>
+
+    <!-- Quick Preset Amount Chips -->
+    <label>رقم منتخب کریں (Select Amount) *</label>
+    <div class="quick-amount-chips">
+      <span class="amount-chip" onclick="setQuickAmount(1000, this)">Rs 1,000</span>
+      <span class="amount-chip" onclick="setQuickAmount(2500, this)">Rs 2,500</span>
+      <span class="amount-chip active" onclick="setQuickAmount(5000, this)">Rs 5,000</span>
+      <span class="amount-chip" onclick="setQuickAmount(10000, this)">Rs 10,000</span>
+      <span class="amount-chip" onclick="setQuickAmount(25000, this)">Rs 25,000</span>
+    </div>
+
+    <!-- 💳 Official Live Payment & Account Details Box -->
+    <div class="payment-accounts-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <h4 style="color:#92400e;font-size:20px">💳 آفیشل اکاؤنٹ تفصیلات (Payment Details)</h4>
+        <span style="background:#fef3c7;color:#b45309;padding:2px 8px;border-radius:6px;font-size:13px;font-weight:bold">JazzCash / EasyPaisa</span>
+      </div>
+
+      <div class="payment-methods-grid">
+        <div class="payment-method-card active" onclick="selectPaymentMethod('JazzCash', this)">
+          <div style="color:#dc2626;font-size:16px">🔴 JazzCash</div>
+        </div>
+        <div class="payment-method-card" onclick="selectPaymentMethod('EasyPaisa', this)">
+          <div style="color:#16a34a;font-size:16px">🟢 EasyPaisa</div>
+        </div>
+      </div>
+
+      <div class="account-details-card">
+        <div style="display:flex;justify-content:space-between;font-size:17px;margin-bottom:6px">
+          <span>اکاؤنٹ نام (Title):</span>
+          <b style="color:var(--green-primary);font-size:19px;font-family:Arial,sans-serif">allahditta</b>
+        </div>
+        <div class="acc-num-row">
+          <div>
+            <small style="color:var(--text-muted);display:block;font-size:13px">موبائل اکاؤنٹ نمبر (JazzCash / EasyPaisa):</small>
+            <span style="font-family:Arial,sans-serif;font-size:24px;font-weight:800;color:#075c3b;letter-spacing:1px" id="accountNumberDisplay">03288765822</span>
+          </div>
+          <button type="button" class="copy-btn" id="copyAccBtn" onclick="copyAccountNumber()">📋 کاپی کریں</button>
+        </div>
+        <small style="color:#64748b;font-size:14px;display:block;text-align:center">💡 اس نمبر پر رقم بھیجنے کے بعد نیچے اپنی تفصیل درج کر کے فوراً اپنی ڈیجیٹل رسید حاصل کریں۔</small>
+      </div>
+    </div>
+
+    <!-- Donor Input Form -->
     <form id="donationForm">
-      <div style="margin-bottom:12px">
-        <label>عطیہ دہندہ کا نام *</label>
-        <input id="donorName" required placeholder="اپنا نام لکھیں">
+      <div class="form-grid" style="margin-bottom:12px">
+        <div>
+          <label>رقم (روپے میں) *</label>
+          <input id="donorAmount" type="number" required placeholder="مثال: 5000" min="10" value="5000">
+        </div>
+        <div>
+          <label>عطیہ دہندہ کا نام *</label>
+          <input id="donorName" required placeholder="اپنا نام درج کریں">
+        </div>
+        <div>
+          <label>موبائل نمبر (WhatsApp) *</label>
+          <input id="donorPhone" required type="tel" placeholder="03001582792">
+        </div>
+        <div>
+          <label>ٹرانزیکشن ID / TID (اختیاری)</label>
+          <input id="donorTid" placeholder="مثلاً: 098472314">
+        </div>
       </div>
-      <div style="margin-bottom:12px">
-        <label>رقم (روپے میں) *</label>
-        <input id="donorAmount" type="number" required placeholder="مثال: 5000" min="50">
-      </div>
-      <div style="margin-bottom:12px">
-        <label>موبائل نمبر *</label>
-        <input id="donorPhone" required type="tel" placeholder="03001582792">
-      </div>
-      <button class="btn btn-green" type="submit" style="width:100%;margin-top:8px">✅ عطیہ محفوظ کریں اور رسید حاصل کریں</button>
+
+      <button class="btn btn-gold" type="submit" style="width:100%;font-size:21px;padding:14px">
+        ✅ عطیہ محفوظ کریں اور آٹومیٹک رسید حاصل کریں
+      </button>
     </form>
+
     <div id="donationReceiptBox" class="hidden"></div>
   </div>
 </div>
@@ -2379,14 +2593,59 @@ function trackRequest() {
   `;
 }
 
-// Donations
-let activeDonationCategory = 'عام فنڈ';
+// Donations Controller & Digital Official Receipt Generator
+let activeDonationCategory = 'صدقہ';
+let activePaymentMethod = 'JazzCash';
+
 function openDonateModal(category) {
-  activeDonationCategory = category;
-  document.getElementById('donateCategoryTitle').textContent = 'منتخب کردہ مد: ' + category;
+  if (category) {
+    activeDonationCategory = category;
+    const chips = document.querySelectorAll('#donationCategoryChips .cat-chip');
+    chips.forEach(chip => {
+      if (chip.textContent.includes(category)) {
+        chip.classList.add('active');
+      } else {
+        chip.classList.remove('active');
+      }
+    });
+  }
+  document.getElementById('donateCategoryTitle').textContent = 'منتخب کردہ مد: ' + activeDonationCategory;
   document.getElementById('donationReceiptBox').classList.add('hidden');
-  document.getElementById('donationForm').reset();
   document.getElementById('donateModal').classList.add('show');
+}
+
+function selectDonationCat(cat, el) {
+  activeDonationCategory = cat;
+  document.querySelectorAll('#donationCategoryChips .cat-chip').forEach(c => c.classList.remove('active'));
+  if (el) el.classList.add('active');
+  document.getElementById('donateCategoryTitle').textContent = 'منتخب کردہ مد: ' + cat;
+}
+
+function setQuickAmount(amt, el) {
+  document.getElementById('donorAmount').value = amt;
+  document.querySelectorAll('.quick-amount-chips .amount-chip').forEach(c => c.classList.remove('active'));
+  if (el) el.classList.add('active');
+}
+
+function selectPaymentMethod(method, el) {
+  activePaymentMethod = method;
+  document.querySelectorAll('.payment-method-card').forEach(c => c.classList.remove('active'));
+  if (el) el.classList.add('active');
+}
+
+function copyAccountNumber() {
+  const num = '03288765822';
+  navigator.clipboard.writeText(num).then(() => {
+    const btn = document.getElementById('copyAccBtn');
+    btn.textContent = '✔️ کاپی ہو گیا!';
+    btn.style.background = '#10b981';
+    setTimeout(() => {
+      btn.textContent = '📋 کاپی کریں';
+      btn.style.background = 'var(--green-primary)';
+    }, 2000);
+  }).catch(() => {
+    alert('اکاؤنٹ نمبر: 03288765822 (allahditta)');
+  });
 }
 
 document.getElementById('donationForm').addEventListener('submit', function(e) {
@@ -2394,7 +2653,10 @@ document.getElementById('donationForm').addEventListener('submit', function(e) {
   const donorName = document.getElementById('donorName').value.trim();
   const donorAmount = Number(document.getElementById('donorAmount').value);
   const donorPhone = document.getElementById('donorPhone').value.trim();
-  const receiptNo = 'DON-' + Math.floor(100000 + Math.random() * 900000);
+  const donorTid = (document.getElementById('donorTid')?.value || '').trim();
+  const receiptNo = 'KWS-DON-' + Math.floor(100000 + Math.random() * 900000);
+  const currentDate = new Date().toLocaleDateString('ur-PK');
+  const currentTime = new Date().toLocaleTimeString('ur-PK', { hour: '2-digit', minute: '2-digit' });
 
   const donation = {
     id: receiptNo,
@@ -2402,28 +2664,77 @@ document.getElementById('donationForm').addEventListener('submit', function(e) {
     name: donorName,
     amount: donorAmount,
     phone: donorPhone,
-    date: new Date().toLocaleDateString('ur-PK')
+    tid: donorTid || 'N/A',
+    paymentMethod: `${activePaymentMethod} (0328-8765822 / allahditta)`,
+    date: currentDate + ' ' + currentTime
   };
 
   const list = getDB(DB_KEYS.donations);
   list.unshift(donation);
   saveDB(DB_KEYS.donations, list);
 
+  // Send to Java cryptographic ledger if running
+  try {
+    fetch('http://localhost:8080/api/ledger/donate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        donorName: donorName,
+        category: activeDonationCategory,
+        amount: donorAmount,
+        receiptId: receiptNo
+      })
+    }).catch(()=>{});
+  } catch(err){}
+
   const receiptBox = document.getElementById('donationReceiptBox');
   receiptBox.classList.remove('hidden');
+  
+  const waReceiptText = encodeURIComponent(
+    `*السلام علیکم! خیراُمہ ویلفیئر سوسائٹی*\n` +
+    `*عطیہ و صدقہ رسید نمبر:* ${receiptNo}\n` +
+    `*عطیہ دہندہ:* ${donorName}\n` +
+    `*موبائل:* ${donorPhone}\n` +
+    `*مد / فنڈ:* ${activeDonationCategory}\n` +
+    `*رقم:* ${donorAmount.toLocaleString()} PKR\n` +
+    `*وصول بذریعہ:* 0328-8765822 (allahditta - ${activePaymentMethod})\n` +
+    (donorTid ? `*TID:* ${donorTid}\n` : '') +
+    `*تاریخ:* ${donation.date}\n` +
+    `جزاک اللہ خیراً! اللہ تعالیٰ آپ کا صدقہ و عطیہ قبول فرمائے۔`
+  );
+
   receiptBox.innerHTML = `
-    <div class="receipt-paper">
-      <div style="text-align:center;border-bottom:1px solid #075c3b;padding-bottom:8px;margin-bottom:8px">
-        <h3 style="color:var(--green-primary);font-size:22px">خیراُمہ ویلفیئر سوسائٹی</h3>
-        <p style="font-size:14px;color:var(--text-muted)">عطیہ و صدقہ کی ڈیجیٹل رسید</p>
+    <div class="receipt-paper" style="border:2.5px dashed #075c3b;background:#fcfefd;padding:24px;border-radius:18px;margin-top:20px">
+      <div style="text-align:center;border-bottom:2px solid #075c3b;padding-bottom:12px;margin-bottom:14px">
+        <img src="assets/images/logo.png" alt="Logo" style="width:55px;height:55px;border-radius:50%;margin-bottom:4px">
+        <h3 style="color:var(--green-primary);font-size:24px;margin:0">خیراُمہ ویلفیئر سوسائٹی</h3>
+        <p style="font-size:15px;color:var(--text-muted)">علماء کی زیر نگرانی رجسٹرڈ فلاحی ادارہ — آفیشل ڈیجیٹل ای رسید</p>
       </div>
-      <p><b>رسید نمبر:</b> <span style="font-family:Arial">${receiptNo}</span></p>
-      <p><b>محترم عطیہ دہندہ:</b> ${escapeHtml(donorName)}</p>
-      <p><b>مد / فنڈ:</b> ${escapeHtml(activeDonationCategory)}</p>
-      <p><b>رقم:</b> <span style="font-family:Arial;font-size:20px;color:var(--green-primary);font-weight:bold">${donorAmount.toLocaleString()} PKR</span></p>
-      <p><b>تاریخ:</b> ${donation.date}</p>
-      <div style="text-align:center;margin-top:12px">
-        <button class="btn btn-green btn-sm" onclick="window.print()">🖨️ رسید پرنٹ کریں</button>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;background:#ecfdf5;border:1px solid #a7f3d0;padding:8px 12px;border-radius:10px;margin-bottom:12px">
+        <span style="font-size:15px;font-weight:bold;color:#065f46">رسید نمبر (Receipt ID):</span>
+        <span style="font-family:Arial,sans-serif;font-size:20px;font-weight:800;color:var(--green-primary)">${receiptNo}</span>
+      </div>
+
+      <div style="font-size:17px;line-height:1.8">
+        <p><b>محترم عطیہ دہندہ:</b> ${escapeHtml(donorName)}</p>
+        <p><b>موبائل نمبر:</b> <span style="font-family:Arial">${escapeHtml(donorPhone)}</span></p>
+        <p><b>مد / فنڈ:</b> <span style="background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:6px;font-weight:bold">${escapeHtml(activeDonationCategory)}</span></p>
+        <p><b>موصولہ رقم:</b> <span style="font-family:Arial;font-size:26px;color:#075c3b;font-weight:800">${donorAmount.toLocaleString()} PKR</span></p>
+        <p><b>اکاؤنٹ جس میں رقم جمع ہوئی:</b> <span style="font-family:Arial">0328-8765822 (allahditta - ${activePaymentMethod})</span></p>
+        ${donorTid ? `<p><b>ٹرانزیکشن ID (TID):</b> <span style="font-family:Arial">${escapeHtml(donorTid)}</span></p>` : ''}
+        <p><b>تاریخ و وقت:</b> ${donation.date}</p>
+      </div>
+
+      <div style="text-align:center;margin:14px 0 10px;padding:8px;background:#f0fdf4;border-radius:10px;border:1px solid #bbf7d0;color:#166534;font-size:15px">
+        ✨ <b>جزاک اللہ خیراً!</b> اللہ تعالیٰ آپ کا صدقہ قبول فرمائے اور آپ کے رزق و جان و مال میں برکت عطا فرمائے۔
+      </div>
+
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px">
+        <button class="btn btn-green btn-sm" onclick="window.print()">🖨️ رسید پرنٹ / محفوظ کریں</button>
+        <a class="btn btn-primary btn-sm" href="https://wa.me/923001582792?text=${waReceiptText}" target="_blank">
+          💬 واٹس ایپ پر رسید شیئر کریں
+        </a>
       </div>
     </div>
   `;
