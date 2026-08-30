@@ -188,6 +188,28 @@ button, input, select, textarea {
   transform: translateY(-1px);
 }
 
+.admin-top-btn {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  border: 1.5px solid rgba(216, 255, 62, 0.5);
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.admin-top-btn:hover {
+  background: var(--lime);
+  color: #083421;
+  border-color: var(--lime);
+  transform: translateY(-1px);
+}
+
 .mobile-nav-toggle {
   display: none;
   background: rgba(255,255,255,0.15);
@@ -1294,7 +1316,7 @@ footer p { opacity: 0.85; font-size: 19px; }
   </div>
   <div class="top-contact-info">
     <span>📞 ہیلپ لائن: <b style="color:var(--lime)">0300-1582792</b></span>
-    <span style="color:#10b981;display:flex;align-items:center;gap:5px"><span class="status-dot"></span> 24/7 فعال سروسز</span>
+    <button class="admin-top-btn" onclick="openAdminModal()" style="padding:2px 10px;font-size:12px;border-radius:6px">🔐 ایڈمن لاگ ان</button>
   </div>
 </div>
 
@@ -1307,6 +1329,7 @@ footer p { opacity: 0.85; font-size: 19px; }
     </a>
 
     <div class="topbar-actions">
+      <button class="admin-top-btn" onclick="openAdminModal()">🔐 ایڈمن ڈیش بورڈ</button>
       <button class="install-app-btn" onclick="triggerPWAInstall()">📲 ایپ انسٹال کریں</button>
       <button class="mobile-nav-toggle" onclick="toggleMobileMenu()" aria-label="Toggle Navigation">☰</button>
     </div>
@@ -1320,6 +1343,7 @@ footer p { opacity: 0.85; font-size: 19px; }
       <button onclick="navGo('donate')">عطیہ</button>
       <button onclick="navGo('volunteer')">رضاکار</button>
       <button onclick="navGo('contact')">رابطہ</button>
+      <button onclick="openAdminModal()" style="color:var(--lime);font-weight:bold;background:rgba(255,255,255,0.1)">🔐 ایڈمن</button>
     </nav>
   </div>
 </header>
