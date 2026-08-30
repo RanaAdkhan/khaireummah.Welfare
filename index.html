@@ -2,10 +2,10 @@
 <html lang="ur" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>خیر اُمت ویلفیئر سوسائٹی (رجسٹرڈ) — پورٹل</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>خیراُمہ ویلفیئر سوسائٹی — خدمتِ انسانیت</title>
 
-<!-- Fonts: Jameel Noori Nastaleeq Local + Google Noto Nastaliq Urdu Fallback -->
+<!-- Fonts: Jameel Noori Nastaleeq Local + Google Noto Nastaliq Urdu Online Fallback -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -25,14 +25,14 @@
   --lime: #d8ff3e;
   --lime-hover: #c6ee27;
   --gold: #d4af37;
-  --bg: #f3f7f4;
+  --bg: #f2f7f4;
   --card-bg: #ffffff;
   --text-main: #13221b;
   --text-muted: #586860;
-  --border: #d7e4dc;
-  --shadow-sm: 0 4px 14px rgba(7, 92, 59, 0.06);
-  --shadow-md: 0 10px 30px rgba(7, 92, 59, 0.12);
-  --shadow-lg: 0 20px 50px rgba(2, 54, 32, 0.22);
+  --border: #d5e3dc;
+  --shadow-sm: 0 4px 14px rgba(7, 92, 59, 0.07);
+  --shadow-md: 0 10px 28px rgba(7, 92, 59, 0.12);
+  --shadow-lg: 0 20px 48px rgba(2, 54, 32, 0.2);
   --danger: #d92d20;
   --warning: #f79009;
   --info: #0ba5ec;
@@ -45,7 +45,10 @@
   padding: 0;
 }
 
-html {
+html, body {
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
   scroll-behavior: smooth;
 }
 
@@ -53,117 +56,139 @@ body {
   background: var(--bg);
   color: var(--text-main);
   font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif;
-  font-size: 21px;
-  line-height: 1.85;
-  overflow-x: hidden;
+  font-size: 20px;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
 }
 
 button, input, select, textarea {
   font-family: inherit;
-  font-size: 19px;
+  font-size: 18px;
 }
 
-/* Microservices System Status Bar */
+/* System Status Bar (Compact & Responsive) */
 .system-status-bar {
   background: var(--green-deep);
   color: #a7f3d0;
-  padding: 6px 5%;
+  padding: 6px 4%;
   font-family: 'Plus Jakarta Sans', Arial, sans-serif;
-  font-size: 13px;
+  font-size: 12px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 6px;
   direction: ltr;
   border-bottom: 1px solid rgba(255,255,255,0.08);
 }
 .system-status-bar .tech-stack {
   display: flex;
-  gap: 10px;
+  gap: 8px;
   align-items: center;
   flex-wrap: wrap;
 }
 .status-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   background: rgba(255,255,255,0.08);
-  padding: 2px 10px;
+  padding: 2px 8px;
   border-radius: 999px;
   border: 1px solid rgba(255,255,255,0.12);
+  white-space: nowrap;
 }
 .status-dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: #10b981;
-  box-shadow: 0 0 8px #10b981;
+  box-shadow: 0 0 6px #10b981;
 }
-.status-dot.active { animation: pulse 2s infinite; }
-@keyframes pulse { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
 
-/* Top Navigation Bar */
+/* Header & Topbar Navigation */
 .topbar {
   position: sticky;
   top: 0;
   z-index: 100;
   background: rgba(7, 92, 59, 0.98);
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(10px);
   color: #fff;
+  padding: 10px 4%;
+  box-shadow: 0 3px 18px rgba(0,0,0,0.18);
+  width: 100%;
+}
+.topbar-container {
+  max-width: 1200px;
+  margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 5%;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.18);
+  gap: 12px;
 }
 
 .brand-wrapper {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   text-decoration: none;
   color: #fff;
+  min-width: 0;
 }
 .brand-logo {
-  width: 52px;
-  height: 52px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   background: #fff;
   padding: 2px;
   box-shadow: 0 2px 8px rgba(0,0,0,0.25);
   object-fit: contain;
+  flex-shrink: 0;
 }
-.brand-text {
-  font-size: 28px;
-  font-weight: bold;
-  line-height: 1.1;
-}
-.brand-text small {
-  display: block;
-  font-size: 15px;
-  color: var(--lime);
-  font-weight: normal;
-  letter-spacing: 0.5px;
+.brand-title {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.nav {
+/* Mobile Hamburger Toggle */
+.mobile-nav-toggle {
+  display: none;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.25);
+  color: #fff;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  font-size: 24px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Navigation Links */
+.nav-links {
   display: flex;
   gap: 6px;
-  flex-wrap: wrap;
   align-items: center;
+  flex-wrap: wrap;
 }
-.nav button {
+.nav-links button {
   background: transparent;
   border: none;
   color: #fff;
-  padding: 7px 13px;
+  padding: 7px 12px;
   cursor: pointer;
-  border-radius: 10px;
+  border-radius: 8px;
   transition: all 0.2s;
   font-weight: 500;
+  font-size: 18px;
+  white-space: nowrap;
 }
-.nav button:hover {
+.nav-links button:hover {
   background: rgba(255,255,255,0.18);
   color: var(--lime);
 }
@@ -173,44 +198,33 @@ button, input, select, textarea {
   position: relative;
   background: linear-gradient(135deg, #012214 0%, #033c26 40%, #075c3b 80%, #0b7850 100%);
   color: #fff;
-  padding: 60px 5% 70px;
+  padding: 50px 4% 60px;
   text-align: center;
   overflow: hidden;
-}
-.hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 50% 30%, rgba(216, 255, 62, 0.08), transparent 70%);
-  pointer-events: none;
+  width: 100%;
 }
 .hero-content {
   position: relative;
   z-index: 2;
-  max-width: 1000px;
+  max-width: 960px;
   margin: 0 auto;
 }
 .hero-logo-badge {
-  width: 120px;
-  height: 120px;
+  width: 105px;
+  height: 105px;
   border-radius: 50%;
   background: #ffffff;
-  padding: 6px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
-  margin: 0 auto 18px;
+  padding: 5px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.35);
+  margin: 0 auto 16px;
   display: flex;
   align-items: center;
   justify-content: center;
-  animation: float 4s ease-in-out infinite;
 }
 .hero-logo-badge img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-}
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
 }
 
 .hero-tag {
@@ -218,39 +232,34 @@ button, input, select, textarea {
   background: rgba(216, 255, 62, 0.15);
   color: var(--lime);
   border: 1px solid rgba(216, 255, 62, 0.4);
-  padding: 4px 18px;
+  padding: 3px 16px;
   border-radius: 999px;
-  font-size: 19px;
-  margin-bottom: 12px;
+  font-size: 17px;
+  margin-bottom: 10px;
 }
 .hero h1 {
-  font-size: 54px;
+  font-size: 46px;
   font-weight: 700;
   line-height: 1.25;
-  margin-bottom: 10px;
-  text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+  margin-bottom: 8px;
 }
 .hero p.tagline {
-  font-size: 26px;
+  font-size: 24px;
   color: #e2f5ec;
-  margin-bottom: 25px;
-  max-width: 780px;
-  margin-left: auto;
-  margin-right: auto;
+  margin-bottom: 22px;
+  line-height: 1.5;
 }
 
-/* Official Banner Showcase Card in Hero */
+/* Official Banner Showcase Frame */
 .hero-banner-frame {
-  margin: 30px auto 35px;
-  max-width: 900px;
-  border-radius: 20px;
+  margin: 20px auto 28px;
+  max-width: 860px;
+  width: 100%;
+  border-radius: 18px;
   overflow: hidden;
-  box-shadow: 0 16px 45px rgba(0,0,0,0.4);
-  border: 3px solid rgba(255,255,255,0.25);
+  box-shadow: 0 14px 40px rgba(0,0,0,0.4);
+  border: 2px solid rgba(255,255,255,0.25);
   transition: transform 0.3s ease;
-}
-.hero-banner-frame:hover {
-  transform: scale(1.02);
 }
 .hero-banner-frame img {
   width: 100%;
@@ -260,30 +269,30 @@ button, input, select, textarea {
 
 .hero-actions {
   display: flex;
-  gap: 15px;
+  gap: 12px;
   flex-wrap: wrap;
   justify-content: center;
-  margin-top: 15px;
 }
 
-/* Buttons */
+/* Button UI */
 .btn {
   border: none;
-  border-radius: 14px;
-  padding: 13px 28px;
+  border-radius: 12px;
+  padding: 12px 24px;
   cursor: pointer;
   font-weight: bold;
-  font-size: 20px;
+  font-size: 19px;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  transition: all 0.25s ease;
+  gap: 8px;
+  transition: all 0.2s ease;
   box-shadow: var(--shadow-sm);
+  white-space: nowrap;
 }
 .btn:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   box-shadow: var(--shadow-md);
 }
 .btn-primary { background: var(--lime); color: #083421; }
@@ -293,122 +302,131 @@ button, input, select, textarea {
 .btn-green:hover { background: var(--green-light); }
 .btn-outline { background: transparent; border: 2px solid var(--green-primary); color: var(--green-primary); }
 .btn-outline:hover { background: var(--green-primary); color: #fff; }
-.btn-sm { padding: 6px 16px; font-size: 16px; border-radius: 9px; }
+.btn-sm { padding: 6px 14px; font-size: 15px; border-radius: 8px; }
 
-/* Container */
+/* Main Content Containers */
 .container {
-  width: min(1140px, 92%);
-  margin: 55px auto;
+  width: min(1140px, 94%);
+  margin: 45px auto;
 }
 .section-title {
   text-align: center;
   color: var(--green-primary);
-  font-size: 40px;
-  margin: 0 0 8px;
+  font-size: 36px;
+  margin: 0 0 6px;
 }
 .section-sub {
   text-align: center;
   color: var(--text-muted);
-  margin-bottom: 35px;
-  font-size: 22px;
+  margin-bottom: 30px;
+  font-size: 21px;
 }
 
-/* Professional Animated Service Cards */
+/* Separate Animated Service Boxes */
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 22px;
 }
 
 .service-box {
-  position: relative;
   background: #ffffff;
-  border-radius: 24px;
-  padding: 24px;
+  border-radius: 20px;
+  padding: 20px;
   border: 1.5px solid var(--border);
-  box-shadow: 0 8px 24px rgba(7, 92, 59, 0.07);
+  box-shadow: 0 6px 20px rgba(7, 92, 59, 0.06);
   cursor: pointer;
   overflow: hidden;
-  transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transition: all 0.3s ease;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  position: relative;
 }
 .service-box::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 5px;
-  background: linear-gradient(90deg, var(--green-primary), var(--lime), var(--green-light));
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--green-primary), var(--lime));
   opacity: 0;
   transition: opacity 0.3s ease;
 }
 .service-box:hover {
-  transform: translateY(-8px) scale(1.015);
-  box-shadow: 0 16px 40px rgba(7, 92, 59, 0.18);
-  border-color: #8ed6b2;
+  transform: translateY(-6px);
+  box-shadow: 0 14px 34px rgba(7, 92, 59, 0.16);
+  border-color: #92d4b4;
 }
-.service-box:hover::before {
-  opacity: 1;
-}
+.service-box:hover::before { opacity: 1; }
 
 .service-img-wrap {
   width: 100%;
-  height: 160px;
+  height: 150px;
   background: #f4f8f5;
-  border-radius: 16px;
+  border-radius: 14px;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 16px;
-  border: 1px solid #e1ede6;
+  margin-bottom: 14px;
+  border: 1px solid #e3ede7;
   position: relative;
 }
 .service-img-wrap img {
-  max-width: 90%;
-  max-height: 85%;
+  max-width: 88%;
+  max-height: 82%;
   object-fit: contain;
-  transition: transform 0.4s ease;
+  transition: transform 0.35s ease;
 }
 .service-box:hover .service-img-wrap img {
-  transform: scale(1.08);
+  transform: scale(1.06);
 }
 .service-badge {
   position: absolute;
-  top: 10px;
-  right: 10px;
-  background: rgba(7, 92, 59, 0.9);
+  top: 8px;
+  right: 8px;
+  background: rgba(7, 92, 59, 0.92);
   color: var(--lime);
-  font-size: 13px;
+  font-size: 12px;
   font-family: 'Plus Jakarta Sans', Arial, sans-serif;
   font-weight: 700;
-  padding: 2px 10px;
+  padding: 2px 9px;
   border-radius: 999px;
-  letter-spacing: 0.5px;
+}
+.photo-count-badge {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  background: rgba(1, 34, 20, 0.85);
+  color: #fff;
+  font-size: 12px;
+  font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+  padding: 2px 8px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 
 .service-info h3 {
   color: var(--green-primary);
-  font-size: 28px;
+  font-size: 26px;
   margin-bottom: 6px;
   line-height: 1.3;
 }
 .service-info p {
   color: var(--text-muted);
-  font-size: 19px;
+  font-size: 18px;
   line-height: 1.6;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 .service-action-hint {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-top: 12px;
+  padding-top: 10px;
   border-top: 1px solid #edf4f0;
-  font-size: 17px;
+  font-size: 16px;
   color: var(--green-light);
   font-weight: bold;
 }
@@ -417,116 +435,113 @@ button, input, select, textarea {
 .quick-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  margin-bottom: 45px;
+  gap: 18px;
+  margin-bottom: 35px;
 }
 .quick-card {
-  background: linear-gradient(135deg, #ffffff, #f0f7f2);
+  background: linear-gradient(135deg, #ffffff, #f1f8f3);
   border: 1.5px solid var(--border);
-  border-right: 6px solid var(--green-primary);
-  border-radius: 20px;
-  padding: 24px;
+  border-right: 5px solid var(--green-primary);
+  border-radius: 18px;
+  padding: 20px;
   cursor: pointer;
   box-shadow: var(--shadow-sm);
-  transition: all 0.3s;
+  transition: all 0.25s;
 }
 .quick-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-3px);
   box-shadow: var(--shadow-md);
   border-color: #a4ddc1;
 }
 
-/* Form Styles */
+/* Forms */
 .form-wrap {
   background: #fff;
-  border-radius: 26px;
-  padding: 38px;
+  border-radius: 22px;
+  padding: 30px;
   box-shadow: var(--shadow-md);
   border: 1.5px solid var(--border);
 }
 .form-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 20px;
+  gap: 16px;
 }
 .full {
   grid-column: 1 / -1;
 }
 label {
   display: block;
-  margin-bottom: 6px;
+  margin-bottom: 5px;
   color: var(--green-dark);
   font-weight: bold;
-  font-size: 20px;
+  font-size: 19px;
 }
 input, select, textarea {
   width: 100%;
-  padding: 13px 16px;
+  padding: 11px 14px;
   border: 1.5px solid #cbd7d0;
-  border-radius: 14px;
+  border-radius: 12px;
   background: #fafcfb;
   outline: none;
-  min-height: 52px;
+  min-height: 48px;
   color: #17261f;
   transition: all 0.2s;
 }
 textarea {
-  min-height: 125px;
+  min-height: 115px;
   resize: vertical;
 }
 input:focus, select:focus, textarea:focus {
   border-color: var(--green-primary);
   background: #fff;
-  box-shadow: 0 0 0 4px rgba(7, 92, 59, 0.12);
+  box-shadow: 0 0 0 3px rgba(7, 92, 59, 0.12);
 }
 
-/* AI Triage Banner */
 .ai-helper-badge {
   display: none;
   background: #ecfdf5;
   border: 1px solid #10b981;
   color: #065f46;
-  padding: 10px 16px;
-  border-radius: 12px;
-  font-size: 17px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 16px;
   margin-top: 8px;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .hidden { display: none !important; }
 .success-box {
   background: #ecfdf3;
   border: 1.5px solid #6ce9a6;
-  padding: 24px;
-  border-radius: 18px;
+  padding: 20px;
+  border-radius: 16px;
   color: #027a48;
-  margin-top: 20px;
-  animation: fadeIn 0.3s ease;
+  margin-top: 18px;
 }
 .error-box {
   background: #fef3f2;
   border: 1.5px solid #fda29b;
-  padding: 20px;
-  border-radius: 16px;
+  padding: 18px;
+  border-radius: 14px;
   color: #b42318;
-  margin-top: 20px;
+  margin-top: 18px;
 }
 
 /* Tracking Timeline */
 .timeline {
   display: flex;
   justify-content: space-between;
-  margin: 25px 0 10px;
+  margin: 20px 0 8px;
   position: relative;
 }
 .timeline::before {
   content: '';
   position: absolute;
-  top: 18px;
-  left: 10%;
-  right: 10%;
-  height: 4px;
+  top: 16px;
+  left: 8%; right: 8%;
+  height: 3px;
   background: #e2e8f0;
   z-index: 1;
 }
@@ -535,43 +550,41 @@ input:focus, select:focus, textarea:focus {
   z-index: 2;
   text-align: center;
   background: #fff;
-  padding: 0 8px;
+  padding: 0 6px;
 }
 .step-circle {
-  width: 38px;
-  height: 38px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   background: #e2e8f0;
   color: #64748b;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 0 auto 8px;
+  margin: 0 auto 6px;
   font-weight: bold;
-  font-size: 16px;
+  font-size: 15px;
 }
 .timeline-step.active .step-circle { background: var(--green-primary); color: #fff; }
 .timeline-step.completed .step-circle { background: var(--success); color: #fff; }
 
-/* Contact Helpline Box */
+/* Contact Helpline */
 .contact-box {
   background: linear-gradient(135deg, #012214 0%, #033c26 50%, #075c3b 100%);
   color: #fff;
-  border-radius: 28px;
-  padding: 45px 5%;
+  border-radius: 24px;
+  padding: 36px 4%;
   text-align: center;
   box-shadow: var(--shadow-lg);
-  position: relative;
-  overflow: hidden;
 }
 .phone-display {
-  font-size: 44px;
+  font-size: 38px;
   color: var(--lime);
   direction: ltr;
   font-family: 'Plus Jakarta Sans', Arial, sans-serif;
   font-weight: 800;
-  margin: 12px 0 22px;
-  letter-spacing: 1.5px;
+  margin: 10px 0 18px;
+  letter-spacing: 1px;
 }
 
 /* Modals */
@@ -584,96 +597,154 @@ input:focus, select:focus, textarea:focus {
   display: none;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 15px;
 }
 .modal.show {
   display: flex;
-  animation: fadeIn 0.25s ease;
+  animation: fadeIn 0.2s ease;
 }
 .modal-box {
   background: #fff;
-  border-radius: 26px;
-  padding: 34px;
-  width: min(740px, 100%);
-  max-height: 90vh;
+  border-radius: 22px;
+  padding: 26px;
+  width: min(760px, 100%);
+  max-height: 92vh;
   overflow-y: auto;
   box-shadow: var(--shadow-lg);
   position: relative;
 }
 .close-modal-btn {
   position: absolute;
-  top: 20px;
-  left: 20px;
+  top: 15px;
+  left: 15px;
   border: none;
   background: #f1f5f3;
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
-  font-size: 22px;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transition: 0.2s;
+}
+.close-modal-btn:hover { background: #e0eae4; color: var(--danger); }
+
+/* --- 📸 Interactive 5-7 Photos Gallery Inside Service Modal --- */
+.gallery-container {
+  margin: 15px 0 20px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #021a10;
+  border: 1.5px solid var(--border);
+}
+.main-photo-view {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.main-photo-view img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.3s ease;
+}
+.gallery-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  border: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-size: 18px;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   transition: 0.2s;
-  z-index: 10;
+  z-index: 5;
 }
-.close-modal-btn:hover { background: #e0eae4; color: var(--danger); }
+.gallery-nav-btn:hover { background: var(--green-primary); }
+.gallery-nav-prev { right: 10px; }
+.gallery-nav-next { left: 10px; }
 
-/* Service Detail Modal with High-Res Background Showcase */
-.service-modal-header {
-  position: relative;
-  height: 200px;
-  border-radius: 18px;
-  overflow: hidden;
-  margin-bottom: 20px;
-  display: flex;
-  align-items: flex-end;
-  padding: 20px;
-  color: #fff;
-  background-size: cover;
-  background-position: center;
-}
-.service-modal-header::before {
-  content: '';
+.photo-caption-bar {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(0deg, rgba(1,34,20,0.92) 0%, rgba(1,34,20,0.3) 100%);
+  bottom: 0; left: 0; right: 0;
+  background: linear-gradient(0deg, rgba(0,0,0,0.85) 0%, transparent 100%);
+  color: #fff;
+  padding: 10px 14px;
+  font-size: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
-.service-modal-header-content {
-  position: relative;
-  z-index: 2;
+
+.thumbnails-row {
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  background: #0d281c;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.thumbnail-item {
+  width: 65px;
+  height: 48px;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid transparent;
+  flex-shrink: 0;
+  opacity: 0.65;
+  transition: 0.2s;
+}
+.thumbnail-item.active, .thumbnail-item:hover {
+  border-color: var(--lime);
+  opacity: 1;
+  transform: scale(1.05);
+}
+.thumbnail-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* Table Styling */
 .table-responsive {
   overflow-x: auto;
-  margin-top: 15px;
+  margin-top: 14px;
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 12px;
 }
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 16px;
+  font-size: 15px;
   direction: rtl;
 }
 th, td {
-  padding: 12px 14px;
+  padding: 10px 12px;
   border-bottom: 1px solid #edf2ef;
   text-align: right;
 }
-th {
-  background: #f4f8f5;
-  color: var(--green-primary);
-  font-weight: bold;
-}
-tr:hover td { background: #f9fcf9; }
+th { background: #f4f8f5; color: var(--green-primary); font-weight: bold; }
 
 .badge {
   display: inline-block;
-  padding: 3px 12px;
+  padding: 2px 10px;
   border-radius: 999px;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: bold;
 }
 .badge-pending { background: #fef08a; color: #854d0e; }
@@ -681,17 +752,12 @@ tr:hover td { background: #f9fcf9; }
 .badge-completed { background: #dcfce7; color: #14532d; }
 .badge-rejected { background: #fee2e2; color: #991b1b; }
 
-.tabs {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-bottom: 20px;
-}
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
 .tab-btn {
   border: 1.5px solid var(--border);
   background: #fff;
-  padding: 8px 18px;
-  border-radius: 12px;
+  padding: 6px 14px;
+  border-radius: 10px;
   cursor: pointer;
   font-weight: bold;
   transition: 0.2s;
@@ -704,43 +770,122 @@ tr:hover td { background: #f9fcf9; }
 
 .receipt-paper {
   border: 2px dashed #075c3b;
-  padding: 24px;
-  border-radius: 16px;
+  padding: 20px;
+  border-radius: 14px;
   background: #fcfdfc;
-  margin-top: 15px;
+  margin-top: 14px;
 }
 
 footer {
   background: var(--green-deep);
   color: #fff;
-  padding: 50px 6% 35px;
+  padding: 45px 5% 30px;
   text-align: center;
-  margin-top: 70px;
+  margin-top: 60px;
+  width: 100%;
 }
 footer .footer-logo {
-  width: 70px;
-  height: 70px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
   background: #fff;
-  padding: 4px;
-  margin: 0 auto 12px;
+  padding: 3px;
+  margin: 0 auto 10px;
 }
-footer h2 { font-size: 34px; color: #fff; margin-bottom: 6px; }
-footer p { opacity: 0.85; font-size: 21px; }
+footer h2 { font-size: 30px; color: #fff; margin-bottom: 4px; }
+footer p { opacity: 0.85; font-size: 19px; }
 
 @keyframes fadeIn {
   from { opacity: 0; transform: scale(0.97); }
   to { opacity: 1; transform: scale(1); }
 }
 
-@media(max-width: 768px) {
-  .topbar { flex-direction: column; text-align: center; gap: 10px; }
-  .nav { justify-content: center; }
-  .hero h1 { font-size: 40px; }
-  .hero p.tagline { font-size: 22px; }
-  .form-grid, .quick-grid { grid-template-columns: 1fr; }
-  .phone-display { font-size: 32px; }
-  .system-status-bar { font-size: 11px; justify-content: center; }
+/* =========================================================
+   📱 ULTRA-RESPONSIVE MOBILE STYLES (No 50% Sidebar bugs)
+   ========================================================= */
+@media (max-width: 860px) {
+  .mobile-nav-toggle {
+    display: flex;
+  }
+  .nav-links {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    background: #033c26;
+    padding: 12px;
+    border-radius: 14px;
+    margin-top: 10px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  }
+  .nav-links.show-mobile {
+    display: flex;
+  }
+  .nav-links button {
+    text-align: right;
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .nav-links button:last-child {
+    border-bottom: none;
+  }
+
+  .topbar-container {
+    flex-wrap: wrap;
+  }
+  .brand-title {
+    font-size: 23px;
+  }
+  .hero {
+    padding: 35px 4% 45px;
+  }
+  .hero h1 {
+    font-size: 34px;
+  }
+  .hero p.tagline {
+    font-size: 20px;
+  }
+  .phone-display {
+    font-size: 30px;
+  }
+  .form-grid, .quick-grid {
+    grid-template-columns: 1fr;
+  }
+  .main-photo-view {
+    height: 210px;
+  }
+  .system-status-bar {
+    font-size: 11px;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    font-size: 18px;
+  }
+  .brand-title {
+    font-size: 20px;
+  }
+  .brand-logo {
+    width: 40px;
+    height: 40px;
+  }
+  .section-title {
+    font-size: 28px;
+  }
+  .section-sub {
+    font-size: 18px;
+  }
+  .form-wrap {
+    padding: 18px 14px;
+  }
+  .modal-box {
+    padding: 20px 14px;
+  }
+  .main-photo-view {
+    height: 180px;
+  }
 }
 </style>
 </head>
@@ -749,32 +894,34 @@ footer p { opacity: 0.85; font-size: 21px; }
 <!-- Microservices Realtime Status Indicator -->
 <div class="system-status-bar">
   <div class="tech-stack">
-    <span><b>System Stack:</b></span>
-    <span class="status-pill"><span class="status-dot active"></span> Node.js Gateway (Port 5000)</span>
-    <span class="status-pill"><span class="status-dot active"></span> Python AI NLP (Port 8000)</span>
-    <span class="status-pill"><span class="status-dot active"></span> Java Spring Boot Ledger (Port 8080)</span>
+    <span><b>Stack:</b></span>
+    <span class="status-pill"><span class="status-dot"></span> Node.js Gateway</span>
+    <span class="status-pill"><span class="status-dot"></span> Python AI</span>
+    <span class="status-pill"><span class="status-dot"></span> Java Ledger</span>
   </div>
-  <div style="font-weight:600">⚡ Live System Ready &amp; Synchronized</div>
+  <div style="font-weight:600">⚡ Live System Ready</div>
 </div>
 
 <!-- Header / Navigation Bar -->
 <header class="topbar">
-  <a href="#home" class="brand-wrapper">
-    <img src="assets/images/logo.png" alt="Khair-e-Ummah Logo" class="brand-logo">
-    <div class="brand-text">
-      خیر اُمت ویلفیئر سوسائٹی
-      <small>علماء کی زیر نگرانی انسانیت کی خدمت میں مصروف (رجسٹرڈ)</small>
-    </div>
-  </a>
-  <nav class="nav">
-    <button onclick="go('home')">ہوم</button>
-    <button onclick="go('services')">ہماری خدمات</button>
-    <button onclick="go('request')">مدد کی درخواست</button>
-    <button onclick="go('track')">درخواست ٹریک کریں</button>
-    <button onclick="go('donate')">عطیہ و زکوٰۃ</button>
-    <button onclick="go('volunteer')">رضاکار بنیں</button>
-    <button onclick="go('contact')">رابطہ</button>
-  </nav>
+  <div class="topbar-container">
+    <a href="#home" class="brand-wrapper">
+      <img src="assets/images/logo.png" alt="Khair-e-Ummah Logo" class="brand-logo">
+      <div class="brand-title">خیراُمہ ویلفیئر سوسائٹی</div>
+    </a>
+    
+    <button class="mobile-nav-toggle" onclick="toggleMobileMenu()" aria-label="Toggle Navigation">☰</button>
+
+    <nav class="nav-links" id="navLinks">
+      <button onclick="navGo('home')">ہوم</button>
+      <button onclick="navGo('services')">خدمات</button>
+      <button onclick="navGo('request')">مدد کی درخواست</button>
+      <button onclick="navGo('track')">ٹریکنگ</button>
+      <button onclick="navGo('donate')">عطیہ</button>
+      <button onclick="navGo('volunteer')">رضاکار</button>
+      <button onclick="navGo('contact')">رابطہ</button>
+    </nav>
+  </div>
 </header>
 
 <!-- Hero Section -->
@@ -784,7 +931,7 @@ footer p { opacity: 0.85; font-size: 21px; }
       <img src="assets/images/logo.png" alt="Khair-e-Ummah Logo">
     </div>
     <div class="hero-tag">🌟 رجسٹرڈ فلاحی ادارہ — خدمتِ خلق ہی عبادت ہے</div>
-    <h1>خیر اُمت ویلفیئر سوسائٹی</h1>
+    <h1>خیراُمہ ویلفیئر سوسائٹی</h1>
     <p class="tagline">علماء کی زیر نگرانی انسانیت کی خدمت میں ہمہ وقت مصروفِ عمل</p>
 
     <!-- Official Banner Frame -->
@@ -801,25 +948,25 @@ footer p { opacity: 0.85; font-size: 21px; }
 </section>
 
 <!-- Quick Action Shortcuts -->
-<div class="container" style="margin-top:-30px">
+<div class="container" style="margin-top:-25px">
   <div class="quick-grid">
     <div class="quick-card" onclick="go('request')">
-      <div style="font-size:36px">📝</div>
-      <h3 style="color:var(--green-primary);font-size:26px">آن لائن امدادی درخواست</h3>
+      <div style="font-size:32px">📝</div>
+      <h3 style="color:var(--green-primary);font-size:24px">آن لائن امدادی درخواست</h3>
       <p style="color:var(--text-muted)">راشن، علاج، تعلیمی اخراجات یا واٹر فلٹر کے لیے فوری درخواست فارم پر کریں</p>
     </div>
     <div class="quick-card" onclick="go('donate')">
-      <div style="font-size:36px">💖</div>
-      <h3 style="color:var(--green-primary);font-size:26px">زکوٰۃ و صدقات کا عطیہ</h3>
+      <div style="font-size:32px">💖</div>
+      <h3 style="color:var(--green-primary);font-size:24px">زکوٰۃ و صدقات کا عطیہ</h3>
       <p style="color:var(--text-muted)">اپنے صدقات اور زکوٰۃ براہِ راست مستحقین تک پہنچانے کے لیے تعاون کریں</p>
     </div>
   </div>
 </div>
 
-<!-- Services Section with Professional Animated Boxes -->
+<!-- Services Section with Individual Animated Boxes & 5-7 Photos Support -->
 <section class="container" id="services">
   <h2 class="section-title">ہماری بنیادی خدمات و شعبہ جات</h2>
-  <p class="section-sub">کسی بھی شعبے کی تفصیل دیکھنے اور فوری مدد کے لیے باکس پر کلک کریں</p>
+  <p class="section-sub">کسی بھی شعبے کے باکس پر کلک کر کے اس کی تصاویر اور تفصیلات دیکھیں</p>
   
   <div class="services-grid">
     
@@ -828,6 +975,7 @@ footer p { opacity: 0.85; font-size: 21px; }
       <div>
         <div class="service-img-wrap">
           <span class="service-badge">Ration</span>
+          <span class="photo-count-badge">📷 6 تصاویر</span>
           <img src="assets/images/service-ration.png" alt="Ration Package">
         </div>
         <div class="service-info">
@@ -836,7 +984,7 @@ footer p { opacity: 0.85; font-size: 21px; }
         </div>
       </div>
       <div class="service-action-hint">
-        <span>تفصیلات و درخواست</span>
+        <span>تصاویر و تفصیلات دیکھیں</span>
         <span>←</span>
       </div>
     </div>
@@ -846,6 +994,7 @@ footer p { opacity: 0.85; font-size: 21px; }
       <div>
         <div class="service-img-wrap">
           <span class="service-badge">Education</span>
+          <span class="photo-count-badge">📷 6 تصاویر</span>
           <img src="assets/images/service-education.png" alt="Education Books">
         </div>
         <div class="service-info">
@@ -854,7 +1003,7 @@ footer p { opacity: 0.85; font-size: 21px; }
         </div>
       </div>
       <div class="service-action-hint">
-        <span>تفصیلات و درخواست</span>
+        <span>تصاویر و تفصیلات دیکھیں</span>
         <span>←</span>
       </div>
     </div>
@@ -864,6 +1013,7 @@ footer p { opacity: 0.85; font-size: 21px; }
       <div>
         <div class="service-img-wrap">
           <span class="service-badge">Dispensary</span>
+          <span class="photo-count-badge">📷 6 تصاویر</span>
           <img src="assets/images/service-dispensary.png" alt="Medical Dispensary">
         </div>
         <div class="service-info">
@@ -872,7 +1022,7 @@ footer p { opacity: 0.85; font-size: 21px; }
         </div>
       </div>
       <div class="service-action-hint">
-        <span>تفصیلات و درخواست</span>
+        <span>تصاویر و تفصیلات دیکھیں</span>
         <span>←</span>
       </div>
     </div>
@@ -882,6 +1032,7 @@ footer p { opacity: 0.85; font-size: 21px; }
       <div>
         <div class="service-img-wrap">
           <span class="service-badge">Water Filter</span>
+          <span class="photo-count-badge">📷 6 تصاویر</span>
           <img src="assets/images/service-water-filter.png" alt="Water Filter Plant">
         </div>
         <div class="service-info">
@@ -890,7 +1041,7 @@ footer p { opacity: 0.85; font-size: 21px; }
         </div>
       </div>
       <div class="service-action-hint">
-        <span>تفصیلات و درخواست</span>
+        <span>تصاویر و تفصیلات دیکھیں</span>
         <span>←</span>
       </div>
     </div>
@@ -900,6 +1051,7 @@ footer p { opacity: 0.85; font-size: 21px; }
       <div>
         <div class="service-img-wrap">
           <span class="service-badge">Ambulance</span>
+          <span class="photo-count-badge">📷 6 تصاویر</span>
           <img src="assets/images/service-ambulance.png" alt="Rescue Ambulance">
         </div>
         <div class="service-info">
@@ -908,7 +1060,7 @@ footer p { opacity: 0.85; font-size: 21px; }
         </div>
       </div>
       <div class="service-action-hint">
-        <span>تفصیلات و درخواست</span>
+        <span>تصاویر و تفصیلات دیکھیں</span>
         <span>←</span>
       </div>
     </div>
@@ -918,6 +1070,7 @@ footer p { opacity: 0.85; font-size: 21px; }
       <div>
         <div class="service-img-wrap">
           <span class="service-badge">Ghusal &amp; Kafan</span>
+          <span class="photo-count-badge">📷 6 تصاویر</span>
           <img src="assets/images/service-ghusal-kafan.png" alt="Ghusal & Kafan">
         </div>
         <div class="service-info">
@@ -926,7 +1079,7 @@ footer p { opacity: 0.85; font-size: 21px; }
         </div>
       </div>
       <div class="service-action-hint">
-        <span>تفصیلات و درخواست</span>
+        <span>تصاویر و تفصیلات دیکھیں</span>
         <span>←</span>
       </div>
     </div>
@@ -989,7 +1142,7 @@ footer p { opacity: 0.85; font-size: 21px; }
           </div>
         </div>
         <div class="full">
-          <button class="btn btn-green" type="submit" style="width:100%;font-size:22px">
+          <button class="btn btn-green" type="submit" style="width:100%;font-size:21px">
             📩 درخواست محفوظ اور جمع کروائیں
           </button>
         </div>
@@ -1023,22 +1176,22 @@ footer p { opacity: 0.85; font-size: 21px; }
   <p class="section-sub">آپ کے عطیات مستحقین کے لیے زندگی کی نئی امید ہیں</p>
   <div class="services-grid">
     <div class="service-box" style="text-align:center">
-      <div style="font-size:44px;margin-bottom:10px">🌙</div>
-      <h3 style="color:var(--green-primary);font-size:28px">زکوٰۃ فنڈ</h3>
-      <p style="color:var(--text-muted);font-size:18px">قرآنی احکامات کے مطابق مستحقین تک زکوٰۃ کی امانت داری سے ترسیل</p>
-      <button class="btn btn-green btn-sm" style="margin-top:15px" onclick="openDonateModal('زکوٰۃ')">عطیہ دیں 💰</button>
+      <div style="font-size:40px;margin-bottom:8px">🌙</div>
+      <h3 style="color:var(--green-primary);font-size:26px">زکوٰۃ فنڈ</h3>
+      <p style="color:var(--text-muted);font-size:17px">قرآنی احکامات کے مطابق مستحقین تک زکوٰۃ کی امانت داری سے ترسیل</p>
+      <button class="btn btn-green btn-sm" style="margin-top:14px" onclick="openDonateModal('زکوٰۃ')">عطیہ دیں 💰</button>
     </div>
     <div class="service-box" style="text-align:center">
-      <div style="font-size:44px;margin-bottom:10px">🤲</div>
-      <h3 style="color:var(--green-primary);font-size:28px">عام صدقات و خیرات</h3>
-      <p style="color:var(--text-muted);font-size:18px">بلا تفریق انسانیت کی فلاح و بہبود اور ایمرجنسی ریلیف فنڈ</p>
-      <button class="btn btn-green btn-sm" style="margin-top:15px" onclick="openDonateModal('صدقہ')">عطیہ دیں 💰</button>
+      <div style="font-size:40px;margin-bottom:8px">🤲</div>
+      <h3 style="color:var(--green-primary);font-size:26px">عام صدقات و خیرات</h3>
+      <p style="color:var(--text-muted);font-size:17px">بلا تفریق انسانیت کی فلاح و بہبود اور ایمرجنسی ریلیف فنڈ</p>
+      <button class="btn btn-green btn-sm" style="margin-top:14px" onclick="openDonateModal('صدقہ')">عطیہ دیں 💰</button>
     </div>
     <div class="service-box" style="text-align:center">
-      <div style="font-size:44px;margin-bottom:10px">📦</div>
-      <h3 style="color:var(--green-primary);font-size:28px">راشن فنڈ</h3>
-      <p style="color:var(--text-muted);font-size:18px">ایک یا زائد نادار خاندانوں کا ماہانہ راشن اسپانسر کریں</p>
-      <button class="btn btn-green btn-sm" style="margin-top:15px" onclick="openDonateModal('راشن فنڈ')">عطیہ دیں 💰</button>
+      <div style="font-size:40px;margin-bottom:8px">📦</div>
+      <h3 style="color:var(--green-primary);font-size:26px">راشن فنڈ</h3>
+      <p style="color:var(--text-muted);font-size:17px">ایک یا زائد نادار خاندانوں کا ماہانہ راشن اسپانسر کریں</p>
+      <button class="btn btn-green btn-sm" style="margin-top:14px" onclick="openDonateModal('راشن فنڈ')">عطیہ دیں 💰</button>
     </div>
   </div>
 </section>
@@ -1076,12 +1229,12 @@ footer p { opacity: 0.85; font-size: 21px; }
 <!-- Contact Helpline Section -->
 <section class="container" id="contact">
   <div class="contact-box">
-    <h2 style="font-size:38px">خیر اُمت ویلفیئر سوسائٹی ہیلپ لائن</h2>
-    <p style="font-size:22px;opacity:0.92">کسی بھی قسم کی معلومات، رہنمائی، ایمرجنسی مدد یا عطیات کے لیے رابطہ کریں</p>
+    <h2 style="font-size:34px">خیراُمہ ویلفیئر سوسائٹی ہیلپ لائن</h2>
+    <p style="font-size:21px;opacity:0.92">کسی بھی قسم کی معلومات، رہنمائی، ایمرجنسی مدد یا عطیات کے لیے رابطہ کریں</p>
     <div class="phone-display">0300-1582792</div>
-    <div style="display:flex;gap:15px;justify-content:center;flex-wrap:wrap">
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
       <a class="btn btn-primary" href="tel:03001582792">📞 ابھی کال کریں (0300-1582792)</a>
-      <a class="btn btn-white" href="https://wa.me/923001582792?text=السلام%20علیکم!%20خیر%20اُمت%20ویلفیئر%20سوسائٹی%20سے%20رابطہ%20کرنا%20چاہتا%20ہوں۔" target="_blank">💬 WhatsApp پر رابطہ کریں</a>
+      <a class="btn btn-white" href="https://wa.me/923001582792?text=السلام%20علیکم!%20خیراُمہ%20ویلفیئر%20سوسائٹی%20سے%20رابطہ%20کرنا%20چاہتا%20ہوں۔" target="_blank">💬 WhatsApp پر رابطہ کریں</a>
     </div>
   </div>
 </section>
@@ -1089,27 +1242,42 @@ footer p { opacity: 0.85; font-size: 21px; }
 <!-- Footer -->
 <footer>
   <img src="assets/images/logo.png" alt="Logo" class="footer-logo">
-  <h2>خیر اُمت ویلفیئر سوسائٹی (رجسٹرڈ)</h2>
-  <p>علماء کی زیر نگرانی انسانیت کی خدمت میں مصروف</p>
-  <div class="phone-display" style="font-size:30px;color:var(--lime)">0300-1582792</div>
-  <div style="margin-top:20px">
+  <h2>خیراُمہ ویلفیئر سوسائٹی</h2>
+  <p>علماء کی زیر نگرانی انسانیت کی خدمت میں مصروف (رجسٹرڈ)</p>
+  <div class="phone-display" style="font-size:28px;color:var(--lime)">0300-1582792</div>
+  <div style="margin-top:18px">
     <button class="btn btn-primary btn-sm" onclick="openAdminModal()">🔐 ایڈمن ڈیش بورڈ (Admin Panel)</button>
   </div>
 </footer>
 
-<!-- Interactive Service Detail Modal with High-Res Background Image -->
+<!-- 📸 Interactive Service Detail Modal with 5-7 Photos Slider Gallery -->
 <div class="modal" id="serviceModal">
   <div class="modal-box">
     <button class="close-modal-btn" onclick="closeModal('serviceModal')">✕</button>
-    <div id="serviceModalHeader" class="service-modal-header">
-      <div class="service-modal-header-content">
-        <h2 id="serviceModalTitle" style="font-size:32px"></h2>
-        <p id="serviceModalSub" style="font-size:18px;opacity:0.9"></p>
+    
+    <h2 id="serviceModalTitle" style="color:var(--green-primary);font-size:28px;margin-bottom:4px"></h2>
+    <p id="serviceModalSub" style="color:var(--text-muted);font-size:17px;margin-bottom:14px"></p>
+
+    <!-- 5 to 7 Photo Carousel / Gallery -->
+    <div class="gallery-container">
+      <div class="main-photo-view">
+        <button class="gallery-nav-btn gallery-nav-prev" onclick="prevGalleryPhoto()">❮</button>
+        <img id="mainGalleryImg" src="" alt="Service Photo Preview">
+        <button class="gallery-nav-btn gallery-nav-next" onclick="nextGalleryPhoto()">❯</button>
+        <div class="photo-caption-bar">
+          <span id="galleryCaption">تصویر لوڈ ہو رہی ہے...</span>
+          <span id="galleryCounter" style="font-family:Arial;font-weight:bold">1 / 6</span>
+        </div>
+      </div>
+      <div class="thumbnails-row" id="galleryThumbnails">
+        <!-- Thumbnails injected via JS -->
       </div>
     </div>
-    <div id="serviceModalBody" style="font-size:19px;line-height:1.8;color:var(--text-main);margin-bottom:25px"></div>
-    <div style="display:flex;gap:12px;flex-wrap:wrap">
-      <button class="btn btn-green" id="serviceModalRequestBtn">📝 اس سروس کی درخواست دیں</button>
+
+    <div id="serviceModalBody" style="font-size:18px;line-height:1.75;color:var(--text-main);margin-bottom:20px"></div>
+    
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-green" id="serviceModalRequestBtn">📝 اس سروس کے لیے درخواست دیں</button>
       <a class="btn btn-outline" id="serviceModalCallBtn" href="tel:03001582792">📞 ہیلپ لائن کال</a>
     </div>
   </div>
@@ -1119,22 +1287,22 @@ footer p { opacity: 0.85; font-size: 21px; }
 <div class="modal" id="donateModal">
   <div class="modal-box">
     <button class="close-modal-btn" onclick="closeModal('donateModal')">✕</button>
-    <h2 style="color:var(--green-primary);margin-bottom:8px">عطیہ و فنڈ جمع کروائیں</h2>
-    <p id="donateCategoryTitle" style="color:var(--text-muted);margin-bottom:20px"></p>
+    <h2 style="color:var(--green-primary);margin-bottom:6px">عطیہ و فنڈ جمع کروائیں</h2>
+    <p id="donateCategoryTitle" style="color:var(--text-muted);margin-bottom:16px"></p>
     <form id="donationForm">
-      <div style="margin-bottom:15px">
+      <div style="margin-bottom:12px">
         <label>عطیہ دہندہ کا نام *</label>
         <input id="donorName" required placeholder="اپنا نام لکھیں">
       </div>
-      <div style="margin-bottom:15px">
+      <div style="margin-bottom:12px">
         <label>رقم (روپے میں) *</label>
         <input id="donorAmount" type="number" required placeholder="مثال: 5000" min="50">
       </div>
-      <div style="margin-bottom:15px">
+      <div style="margin-bottom:12px">
         <label>موبائل نمبر *</label>
         <input id="donorPhone" required type="tel" placeholder="03001582792">
       </div>
-      <button class="btn btn-green" type="submit" style="width:100%;margin-top:10px">✅ عطیہ محفوظ کریں اور رسید حاصل کریں</button>
+      <button class="btn btn-green" type="submit" style="width:100%;margin-top:8px">✅ عطیہ محفوظ کریں اور رسید حاصل کریں</button>
     </form>
     <div id="donationReceiptBox" class="hidden"></div>
   </div>
@@ -1147,24 +1315,24 @@ footer p { opacity: 0.85; font-size: 21px; }
     
     <!-- Login Screen -->
     <div id="adminLoginSection">
-      <h2 style="color:var(--green-primary);margin-bottom:10px">ایڈمن لاگ ان (Admin Login)</h2>
-      <p style="color:var(--text-muted);margin-bottom:15px">ڈیش بورڈ دیکھنے کے لیے ایڈمن پاس ورڈ درج کریں (ڈیفالٹ: <b>admin123</b>)</p>
-      <input id="adminPasswordInput" type="password" placeholder="پاس ورڈ درج کریں" style="margin-bottom:15px">
+      <h2 style="color:var(--green-primary);margin-bottom:8px">ایڈمن لاگ ان (Admin Login)</h2>
+      <p style="color:var(--text-muted);margin-bottom:14px">ڈیش بورڈ دیکھنے کے لیے پاس ورڈ درج کریں (ڈیفالٹ: <b>admin123</b>)</p>
+      <input id="adminPasswordInput" type="password" placeholder="پاس ورڈ درج کریں" style="margin-bottom:14px">
       <button class="btn btn-green" onclick="handleAdminLogin()" style="width:100%">لاگ ان کریں</button>
     </div>
 
     <!-- Admin Panel Content -->
     <div id="adminDashboardSection" class="hidden">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:20px;border-bottom:1.5px solid var(--border);padding-bottom:15px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;border-bottom:1.5px solid var(--border);padding-bottom:12px">
         <div>
-          <h2 style="color:var(--green-primary);font-size:30px">انتظامی ڈیش بورڈ (Admin Dashboard)</h2>
-          <small style="color:var(--text-muted)">خیر اُمت ویلفیئر سوسائٹی مینجمنٹ سسٹم</small>
+          <h2 style="color:var(--green-primary);font-size:28px">انتظامی ڈیش بورڈ (Admin Dashboard)</h2>
+          <small style="color:var(--text-muted)">خیراُمہ ویلفیئر سوسائٹی مینجمنٹ سسٹم</small>
         </div>
         <button class="btn btn-outline btn-sm" onclick="exportDataToCSV()">📥 Export Excel / CSV</button>
       </div>
 
       <!-- Quick Stats Counters -->
-      <div class="services-grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:25px" id="adminStatsGrid"></div>
+      <div class="services-grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:20px" id="adminStatsGrid"></div>
 
       <!-- Tabs -->
       <div class="tabs">
@@ -1181,93 +1349,149 @@ footer p { opacity: 0.85; font-size: 21px; }
 
 <!-- JavaScript Integration Engine -->
 <script>
-// Services Data with Rich Background Photos
+// Toggle Mobile Navigation Menu
+function toggleMobileMenu() {
+  const nav = document.getElementById('navLinks');
+  nav.classList.toggle('show-mobile');
+}
+function navGo(id) {
+  const nav = document.getElementById('navLinks');
+  if (nav) nav.classList.remove('show-mobile');
+  go(id);
+}
+
+// 📸 Detailed Services Data with 6-7 High-Res Photos Each
 const SERVICES_DATA = {
   ration: {
     title: 'راشن پروگرام (Ration Distribution)',
-    sub: 'مستحق اور نادار خاندانوں کے لیے ماہانہ راشن پیکیج',
-    bg: 'https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=900&q=80',
+    sub: 'مستحق اور نادار خاندانوں کے لیے ماہانہ راشن پیکیج کی فراہمی',
     helpTypeVal: 'راشن',
+    photos: [
+      { url: 'https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=900&q=80', caption: 'راشن بیگز کی پیکنگ اور مستحقین کے لیے تیاری' },
+      { url: 'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=900&q=80', caption: 'باعزت طریقے سے راشن کی گھر کی دہلیز پر ترسیل' },
+      { url: 'https://images.unsplash.com/photo-1578357078586-491adf1aa5ba?auto=format&fit=crop&w=900&q=80', caption: 'آٹا، گھی، چینی اور ضروری اشیائے خورونوش کا پیکیج' },
+      { url: 'https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=900&q=80', caption: 'بیواؤں اور یتیم بچوں کے گھروں میں امداد کی ترسیل' },
+      { url: 'https://images.unsplash.com/photo-1594708767771-a7502209ff51?auto=format&fit=crop&w=900&q=80', caption: 'رمضان المبارک اور ایمرجنسی میں خصوصی فوڈ راشن' },
+      { url: 'https://images.unsplash.com/photo-1532629345422-7515f3d16bb7?auto=format&fit=crop&w=900&q=80', caption: 'رضاکاروں کے ذریعے راشن کی منظم تقسیم' }
+    ],
     body: `
-      <p><b>خیر اُمت راشن پروگرام:</b> معاشرے کے وہ سفید پوش خاندان جو کسی کے آگے ہاتھ نہیں پھیلا سکتے، بیوہ خواتین اور یتیم بچوں کے گھروں میں ہر ماہ آٹا، گھی، چینی، دالیں اور بنیادی اشیائے خورونوش کا مکمل پیکیج پہنچایا جاتا ہے۔</p>
-      <ul style="margin:12px 25px">
-        <li>مکمل راشن پیکیج برائے 1 ماہ</li>
-        <li>شفاف اور باعزت طریقے سے گھر کی دہلیز تک ترسیل</li>
+      <p><b>خیراُمہ راشن پروگرام:</b> سفید پوش خاندان جو کسی کے آگے ہاتھ نہیں پھیلا سکتے، بیوہ خواتین اور یتیم بچوں کے گھروں میں ہر ماہ مکمل راشن پیکیج پہنچایا جاتا ہے۔</p>
+      <ul style="margin:10px 20px">
+        <li>مکمل راشن پیکیج برائے 1 ماہ (آٹا، گھی، دالیں، چاول، چینی)</li>
+        <li>شفاف اور باوقار طریقے سے گھر کی دہلیز تک ترسیل</li>
         <li>علماء کی زیر نگرانی تصدیق کا جامع نظام</li>
       </ul>
     `
   },
   education: {
     title: 'تعلیمی معاونت و وظائف (Education Support)',
-    sub: 'نادار اور یتیم بچوں کے روشن تعلیمی مستقبل کے لیے',
-    bg: 'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=900&q=80',
+    sub: 'نادار اور یتیم بچوں کے روشن تعلیمی مستقبل کے لیے جامع سرپرستی',
     helpTypeVal: 'تعلیم',
+    photos: [
+      { url: 'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=900&q=80', caption: 'اسکول کی نصابی کتب اور درسی سامان کی فراہمی' },
+      { url: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80', caption: 'کلاس روم میں بچوں کے لیے تعلیمی ماحول' },
+      { url: 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=900&q=80', caption: 'طلبہ کے لیے اسکول بیگز اور اسٹیشنری پیک' },
+      { url: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=900&q=80', caption: 'نادار و ذہین طلبہ کے لیے ماہانہ وظائف' },
+      { url: 'https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=900&q=80', caption: 'یتیم بچوں کی مکمل تعلیمی کفالت' },
+      { url: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80', caption: 'ہنر مندانہ اور دینی تعلیم کی معاونت' }
+    ],
     body: `
-      <p><b>تعلیم سب کے لیے:</b> مالی تنگی کی وجہ سے کسی بچے کی پڑھائی نہیں رکنی چاہیے۔ سوسائٹی غریب طلبہ کے تعلیمی اخراجات خود برداشت کرتی ہے۔</p>
-      <ul style="margin:12px 25px">
+      <p><b>تعلیم سب کے لیے:</b> مالی تنگی کی وجہ سے کسی بچے کا مستقبل تاریک نہیں ہونا چاہیے۔ سوسائٹی غریب طلبہ کے تعلیمی اخراجات خود برداشت کرتی ہے۔</p>
+      <ul style="margin:10px 20px">
         <li>اسکول و کالج فیس کی ادائیگی</li>
         <li>کتب، کاپیاں، بیگز اور یونیفارم کی فراہمی</li>
-        <li>دینی و عصری علوم کے لیے وظائف</li>
+        <li>دینی و عصری علوم کے لیے خصوصی اسکالرشپس</li>
       </ul>
     `
   },
   dispensary: {
     title: 'ڈسپنسری و مفت علاج (Medical & Dispensary)',
-    sub: 'بیمار اور لاچار مریضوں کا علاج اور ادویات کی فراہمی',
-    bg: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=80',
+    sub: 'بیمار اور لاچار مریضوں کا علاج، مفت ادویات اور میڈیکل ریلیف',
     helpTypeVal: 'صحت / علاج',
+    photos: [
+      { url: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=80', caption: 'طبی معائنہ اور ڈاکٹرز کی رہنمائی' },
+      { url: 'https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=900&q=80', caption: 'مستحق مریضوں کو مفت ادویات کی فراہمی' },
+      { url: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=900&q=80', caption: 'بنیادی طبی آلات اور ٹیسٹنگ سروس' },
+      { url: 'https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=900&q=80', caption: 'ہسپتال میں داخل مریضوں کی مالی کفالت' },
+      { url: 'https://images.unsplash.com/photo-1631815589968-fdb09a223b1e?auto=format&fit=crop&w=900&q=80', caption: 'فری میڈیکل کیمپ اور ڈاکٹرز کی ٹیم' },
+      { url: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=900&q=80', caption: 'ایمرجنسی ادویات اور فرسٹ ایڈ کی سہولت' }
+    ],
     body: `
       <p><b>طبی امداد:</b> مہنگے علاج اور ادویات کے بوجھ سے مجبور خاندانوں کے لیے مفت طبی معائنہ اور علاج کی سہولت۔</p>
-      <ul style="margin:12px 25px">
+      <ul style="margin:10px 20px">
         <li>مفت ادویات اور بنیادی چیک اپ</li>
         <li>ضروری آپریشنز اور لیب ٹیسٹس کے لیے مالی مدد</li>
-        <li>شوگر، دل اور گردوں کے مریضوں کی ماہانہ معاونت</li>
+        <li>شوگر، دل اور گردوں کے مریضوں کی مستقل معاونت</li>
       </ul>
     `
   },
   water: {
     title: 'صاف پینے کا پانی (Water Filtration Plants)',
-    sub: 'صاف پانی — بیماریوں سے نجات اور زندگی کا تحفہ',
-    bg: 'https://images.unsplash.com/photo-1541888946425-d0fbb18086f6?auto=format&fit=crop&w=900&q=80',
+    sub: 'فلٹریشن پلانٹس اور ہینڈ پمپس کے ذریعے صاف پانی کی فراہمی',
     helpTypeVal: 'صاف پانی',
+    photos: [
+      { url: 'https://images.unsplash.com/photo-1541888946425-d0fbb18086f6?auto=format&fit=crop&w=900&q=80', caption: 'کمرشل آر او (RO) فلٹریشن پلانٹ کی تنصیب' },
+      { url: 'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=900&q=80', caption: 'عوامی واٹر ٹیپس سے صاف پانی کی فراہمی' },
+      { url: 'https://images.unsplash.com/photo-1527199768775-bdabf3136920?auto=format&fit=crop&w=900&q=80', caption: 'پسماندہ بستیوں میں ہینڈ پمپس کی تنصیب' },
+      { url: 'https://images.unsplash.com/photo-1538300342682-cf57afb97285?auto=format&fit=crop&w=900&q=80', caption: 'روزانہ سینکڑوں خاندانوں کے لیے پینے کا صاف پانی' },
+      { url: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=900&q=80', caption: 'فلٹرز کی باقاعدہ جانچ اور دیکھ بھال' },
+      { url: 'https://images.unsplash.com/photo-1544377193-33dcf4d68fb5?auto=format&fit=crop&w=900&q=80', caption: 'سکولوں اور مساجد میں واٹر کولرز کا انتظام' }
+    ],
     body: `
-      <p><b>واٹر فلٹریشن پروجیکٹ:</b> پسماندہ علاقوں اور بستیوں میں جہاں پینے کا صاف پانی میسر نہیں، وہاں کمرشل آر او (RO) فلٹریشن پلانٹس اور ہینڈ پمپس لگائے جا رہے ہیں۔</p>
-      <ul style="margin:12px 25px">
+      <p><b>واٹر فلٹریشن پروجیکٹ:</b> پسماندہ علاقوں اور بستیوں میں جہاں آلودہ پانی بیماریاں پھیلا رہا ہے، وہاں کمرشل فلٹریشن پلانٹس لگائے جا رہے ہیں۔</p>
+      <ul style="margin:10px 20px">
         <li>کمرشل واٹر فلٹریشن پلانٹس کی تنصیب</li>
         <li>روزانہ ہزاروں خاندانوں کو صاف و شفاف پانی کی فراہمی</li>
-        <li>مسلسل دیکھ بھال اور فلٹرز کی تبدیلی</li>
+        <li>مسلسل دیکھ بھال اور فلٹرز کی بروقت تبدیلی</li>
       </ul>
     `
   },
   ambulance: {
     title: 'ایمرجنسی ایمبولینس سروس (Ambulance Rescue)',
-    sub: '24 گھنٹے ہنگامی طبی منتقلی کی سہولت',
-    bg: 'https://images.unsplash.com/photo-1587745416684-47953f16f02f?auto=format&fit=crop&w=900&q=80',
+    sub: '24 گھنٹے ہنگامی طبی منتقلی اور مریضوں کے لیے ایمبولینس کی سہولت',
     helpTypeVal: 'ایمبولینس',
+    photos: [
+      { url: 'https://images.unsplash.com/photo-1587745416684-47953f16f02f?auto=format&fit=crop&w=900&q=80', caption: 'خیر اُمت ایمرجنسی ایمبولینس وین' },
+      { url: 'https://images.unsplash.com/photo-1516574187841-cb9cc2ca948b?auto=format&fit=crop&w=900&q=80', caption: 'ایمبولینس کے اندر لائف سپورٹ اور آکسیجن سسٹم' },
+      { url: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=900&q=80', caption: 'مریض کو ہسپتال منتقل کرنے کا سٹریچر' },
+      { url: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80', caption: 'ہنگامی حادثات میں فوری ریسکیو کال' },
+      { url: 'https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=900&q=80', caption: '24 گھنٹے الرٹ پیرامیڈیکل ڈرائیورز' },
+      { url: 'https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?auto=format&fit=crop&w=900&q=80', caption: 'مستحقین کے لیے مفت یا رعایتی ایمبولینس' }
+    ],
     body: `
       <p><b>24/7 ایمبولینس سروس:</b> کسی بھی ناگہانی حادثے، ایمرجنسی یا مریضوں کو ہسپتال منتقل کرنے کے لیے ایمبولینس ہمہ وقت تیار رہتی ہے۔</p>
-      <ul style="margin:12px 25px">
+      <ul style="margin:10px 20px">
         <li>شہر اور قریبی علاقوں میں فوری رسائی</li>
-        <li>فرسٹ ایڈ اور آکسیجن کی سہولت</li>
-        <li>مستحقین کے لیے مفت یا انتہائی رعایتی سروس</li>
+        <li>فرسٹ ایڈ اور آکسیجن سلنڈر کی سہولت</li>
+        <li>مستحقین کے لیے بلامعاوضہ یا انتہائی رعایتی سروس</li>
       </ul>
     `
   },
   ghusal: {
     title: 'غسل و کفن سروس (Ghusal & Kafan)',
-    sub: 'مرحومین کے لیے شرعی غسل، کفن اور تدفین میں معاونت',
-    bg: 'https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=900&q=80',
+    sub: 'مرحومین کے لیے شرعی غسل، کفن اور تدفین میں مکمل معاونت',
     helpTypeVal: 'غسل و کفن',
+    photos: [
+      { url: 'https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=900&q=80', caption: 'شرعی کفن کا مکمل پیکیج اور لوازمات' },
+      { url: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=900&q=80', caption: 'غسلِ میت کا پاکیزہ اور شرعی انتظام' },
+      { url: 'https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=900&q=80', caption: 'میت گاڑی اور جنازہ گاہ تک منتقلی' },
+      { url: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=80', caption: 'غمزدہ خاندانوں کے ساتھ تدفین میں تعاون' },
+      { url: 'https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=900&q=80', caption: 'شریعت کے مطابق تجہیز و تکفین کی رہنمائی' },
+      { url: 'https://images.unsplash.com/photo-1516724562728-afc824a36e84?auto=format&fit=crop&w=900&q=80', caption: 'لاوارث میتوں کا مکمل شرعی انتظام' }
+    ],
     body: `
-      <p><b>خدمتِ آخرت:</b> فوتگی کے وقت غمزدہ خاندانوں کے ساتھ مکمل تعاون، شرعی رہنمائی اور تجہیز و تکفین کے تمام لوازمات کی فراہمی۔</p>
-      <ul style="margin:12px 25px">
+      <p><b>خدمتِ آخرت:</b> فوتگی کے وقت غمزدہ خاندانوں کے ساتھ مکمل تعاون، شرعی رہنمائی اور تجہیز و تکفین کے تمام لوازمات کی بلامعاوضہ فراہمی۔</p>
+      <ul style="margin:10px 20px">
         <li>مکمل کفن پیکیج کی بلامعاوضہ فراہمی</li>
         <li>شریعت کے مطابق غسلِ میت کا اہتمام</li>
-        <li>میت گاڑی اور تدفین میں ضروری تعاون</li>
+        <li>میت گاڑی اور تدفین میں ضروری معاونت</li>
       </ul>
     `
   }
 };
+
+let currentServiceGallery = [];
+let currentPhotoIndex = 0;
 
 function openServiceDetail(serviceKey) {
   const data = SERVICES_DATA[serviceKey];
@@ -1275,9 +1499,12 @@ function openServiceDetail(serviceKey) {
 
   document.getElementById('serviceModalTitle').textContent = data.title;
   document.getElementById('serviceModalSub').textContent = data.sub;
-  document.getElementById('serviceModalHeader').style.backgroundImage = `url('${data.bg}')`;
   document.getElementById('serviceModalBody').innerHTML = data.body;
-  
+
+  currentServiceGallery = data.photos || [];
+  currentPhotoIndex = 0;
+  renderGallery();
+
   const reqBtn = document.getElementById('serviceModalRequestBtn');
   reqBtn.onclick = function() {
     closeModal('serviceModal');
@@ -1287,6 +1514,45 @@ function openServiceDetail(serviceKey) {
   };
 
   document.getElementById('serviceModal').classList.add('show');
+}
+
+function renderGallery() {
+  if (!currentServiceGallery.length) return;
+  const current = currentServiceGallery[currentPhotoIndex];
+  
+  const mainImg = document.getElementById('mainGalleryImg');
+  mainImg.style.opacity = 0;
+  setTimeout(() => {
+    mainImg.src = current.url;
+    mainImg.style.opacity = 1;
+  }, 100);
+
+  document.getElementById('galleryCaption').textContent = current.caption;
+  document.getElementById('galleryCounter').textContent = `${currentPhotoIndex + 1} / ${currentServiceGallery.length}`;
+
+  const thumbsBox = document.getElementById('galleryThumbnails');
+  thumbsBox.innerHTML = currentServiceGallery.map((item, idx) => `
+    <div class="thumbnail-item ${idx === currentPhotoIndex ? 'active' : ''}" onclick="selectGalleryPhoto(${idx})">
+      <img src="${item.url}" alt="Thumbnail ${idx + 1}">
+    </div>
+  `).join('');
+}
+
+function selectGalleryPhoto(idx) {
+  currentPhotoIndex = idx;
+  renderGallery();
+}
+
+function nextGalleryPhoto() {
+  if (!currentServiceGallery.length) return;
+  currentPhotoIndex = (currentPhotoIndex + 1) % currentServiceGallery.length;
+  renderGallery();
+}
+
+function prevGalleryPhoto() {
+  if (!currentServiceGallery.length) return;
+  currentPhotoIndex = (currentPhotoIndex - 1 + currentServiceGallery.length) % currentServiceGallery.length;
+  renderGallery();
 }
 
 // LocalStorage DB Keys
@@ -1398,7 +1664,6 @@ document.getElementById('helpForm').addEventListener('submit', function(e) {
   requests.unshift(newEntry);
   saveDB(DB_KEYS.requests, requests);
 
-  // Background Node.js proxy sync if server is active
   try {
     fetch('http://localhost:5000/api/requests', {
       method: 'POST',
@@ -1413,11 +1678,11 @@ document.getElementById('helpForm').addEventListener('submit', function(e) {
   const successBox = document.getElementById('requestSuccess');
   successBox.classList.remove('hidden');
   successBox.innerHTML = `
-    <h3 style="font-size:26px">✅ درخواست کامیابی سے جمع ہو گئی ہے!</h3>
+    <h3 style="font-size:24px">✅ درخواست کامیابی سے جمع ہو گئی ہے!</h3>
     <p>آپ کی درخواست کا ٹریکنگ نمبر ہے:</p>
-    <div style="font-size:32px;font-family:Arial,sans-serif;font-weight:bold;color:var(--green-primary);margin:8px 0;letter-spacing:1px">${reqId}</div>
-    <p>اس نمبر کو محفوظ رکھیں۔ خیر اُمت ویلفیئر سوسائٹی کی ٹیم جلد آپ سے رابطہ کرے گی۔</p>
-    <div style="margin-top:15px">
+    <div style="font-size:30px;font-family:Arial,sans-serif;font-weight:bold;color:var(--green-primary);margin:6px 0;letter-spacing:1px">${reqId}</div>
+    <p>اس نمبر کو محفوظ رکھیں۔ خیراُمہ ویلفیئر سوسائٹی کی ٹیم جلد آپ سے رابطہ کرے گی۔</p>
+    <div style="margin-top:12px">
       <a class="btn btn-green btn-sm" href="https://wa.me/923001582792?text=میری%20درخواست%20کا%20نمبر%20${reqId}%20ہے%2C%20براہ%20کرم%20اس%20کا%20اسٹیٹس%20بتا%20دیں۔" target="_blank">
         💬 واٹس ایپ پر یہ درخواست نمبر بھیجیں
       </a>
@@ -1438,7 +1703,7 @@ function trackRequest() {
   const found = requests.find(r => r.id === query);
 
   if (!found) {
-    out.innerHTML = `<div class="error-box">درخواست نمبر <b>${query}</b> کا کوئی ریکارڈ نہیں ملا۔ براہ کرم درست نمبر درج کریں۔</div>`;
+    out.innerHTML = `<div class="error-box">درخواست نمبر <b>${query}</b> کا کوئی ریکارڈ نہیں ملا۔ درست نمبر درج کریں۔</div>`;
     return;
   }
 
@@ -1456,28 +1721,28 @@ function trackRequest() {
   }
 
   out.innerHTML = `
-    <div class="success-box" style="margin-top:20px">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
-        <h3 style="font-size:26px;color:var(--green-primary)">درخواست تفصیلات (${found.id})</h3>
+    <div class="success-box" style="margin-top:18px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <h3 style="font-size:24px;color:var(--green-primary)">درخواست تفصیلات (${found.id})</h3>
         <div>${statusBadge}</div>
       </div>
       
       <div class="timeline">
         <div class="timeline-step ${step >= 1 ? 'completed' : ''}">
           <div class="step-circle">1</div>
-          <small>درخواست موصول</small>
+          <small>موصول</small>
         </div>
         <div class="timeline-step ${step >= 2 ? 'completed' : ''}">
           <div class="step-circle">2</div>
-          <small>تصدیق و منظوری</small>
+          <small>منظوری</small>
         </div>
         <div class="timeline-step ${step >= 3 ? 'completed' : ''}">
           <div class="step-circle">3</div>
-          <small>امداد کی فراہمی</small>
+          <small>فراہمی</small>
         </div>
       </div>
 
-      <div style="background:#fff;padding:16px;border-radius:12px;margin-top:15px;font-size:18px">
+      <div style="background:#fff;padding:14px;border-radius:12px;margin-top:12px;font-size:17px">
         <p><b>نام:</b> ${escapeHtml(found.name)} | <b>شہر:</b> ${escapeHtml(found.city)}</p>
         <p><b>مدد کی قسم:</b> ${escapeHtml(found.type)} | <b>ترجیح:</b> ${escapeHtml(found.priority)}</p>
         <p><b>تاریخ:</b> ${escapeHtml(found.date)}</p>
@@ -1521,16 +1786,16 @@ document.getElementById('donationForm').addEventListener('submit', function(e) {
   receiptBox.classList.remove('hidden');
   receiptBox.innerHTML = `
     <div class="receipt-paper">
-      <div style="text-align:center;border-bottom:1px solid #075c3b;padding-bottom:10px;margin-bottom:10px">
-        <h3 style="color:var(--green-primary);font-size:24px">خیر اُمت ویلفیئر سوسائٹی</h3>
-        <p style="font-size:15px;color:var(--text-muted)">عطیہ و صدقہ کی ڈیجیٹل رسید</p>
+      <div style="text-align:center;border-bottom:1px solid #075c3b;padding-bottom:8px;margin-bottom:8px">
+        <h3 style="color:var(--green-primary);font-size:22px">خیراُمہ ویلفیئر سوسائٹی</h3>
+        <p style="font-size:14px;color:var(--text-muted)">عطیہ و صدقہ کی ڈیجیٹل رسید</p>
       </div>
       <p><b>رسید نمبر:</b> <span style="font-family:Arial">${receiptNo}</span></p>
       <p><b>محترم عطیہ دہندہ:</b> ${escapeHtml(donorName)}</p>
       <p><b>مد / فنڈ:</b> ${escapeHtml(activeDonationCategory)}</p>
-      <p><b>رقم:</b> <span style="font-family:Arial;font-size:22px;color:var(--green-primary);font-weight:bold">${donorAmount.toLocaleString()} PKR</span></p>
+      <p><b>رقم:</b> <span style="font-family:Arial;font-size:20px;color:var(--green-primary);font-weight:bold">${donorAmount.toLocaleString()} PKR</span></p>
       <p><b>تاریخ:</b> ${donation.date}</p>
-      <div style="text-align:center;margin-top:15px">
+      <div style="text-align:center;margin-top:12px">
         <button class="btn btn-green btn-sm" onclick="window.print()">🖨️ رسید پرنٹ کریں</button>
       </div>
     </div>
@@ -1553,7 +1818,7 @@ document.getElementById('volunteerForm').addEventListener('submit', function(e) 
   e.target.reset();
   const box = document.getElementById('volSuccess');
   box.classList.remove('hidden');
-  box.innerHTML = '<h3>🎉 مبارک ہو! آپ خیر اُمت ویلفیئر سوسائٹی کے رضاکار کے طور پر رجسٹر ہو چکے ہیں۔</h3>';
+  box.innerHTML = '<h3>🎉 مبارک ہو! آپ خیراُمہ ویلفیئر سوسائٹی کے رضاکار کے طور پر رجسٹر ہو چکے ہیں۔</h3>';
 });
 
 // Admin Panel
@@ -1580,21 +1845,21 @@ function renderAdminDashboard() {
   const pendingCount = requests.filter(r => r.status === 'Pending').length;
 
   document.getElementById('adminStatsGrid').innerHTML = `
-    <div class="service-box" style="padding:14px;text-align:center;background:#ecfdf5">
-      <div style="font-size:16px;color:#065f46">کل درخواستیں</div>
-      <b style="font-size:26px;color:var(--green-primary)">${requests.length}</b>
+    <div class="service-box" style="padding:12px;text-align:center;background:#ecfdf5">
+      <div style="font-size:15px;color:#065f46">کل درخواستیں</div>
+      <b style="font-size:24px;color:var(--green-primary)">${requests.length}</b>
     </div>
-    <div class="service-box" style="padding:14px;text-align:center;background:#fffbeb">
-      <div style="font-size:16px;color:#92400e">زیرِ جائزہ</div>
-      <b style="font-size:26px;color:#b45309">${pendingCount}</b>
+    <div class="service-box" style="padding:12px;text-align:center;background:#fffbeb">
+      <div style="font-size:15px;color:#92400e">زیرِ جائزہ</div>
+      <b style="font-size:24px;color:#b45309">${pendingCount}</b>
     </div>
-    <div class="service-box" style="padding:14px;text-align:center;background:#eff6ff">
-      <div style="font-size:16px;color:#1e40af">کل عطیات (PKR)</div>
-      <b style="font-size:22px;color:#1d4ed8">${totalDonationAmount.toLocaleString()}</b>
+    <div class="service-box" style="padding:12px;text-align:center;background:#eff6ff">
+      <div style="font-size:15px;color:#1e40af">کل عطیات (PKR)</div>
+      <b style="font-size:20px;color:#1d4ed8">${totalDonationAmount.toLocaleString()}</b>
     </div>
-    <div class="service-box" style="padding:14px;text-align:center;background:#fdf2f8">
-      <div style="font-size:16px;color:#9d174d">رضاکار</div>
-      <b style="font-size:26px;color:#be185d">${volunteers.length}</b>
+    <div class="service-box" style="padding:12px;text-align:center;background:#fdf2f8">
+      <div style="font-size:15px;color:#9d174d">رضاکار</div>
+      <b style="font-size:24px;color:#be185d">${volunteers.length}</b>
     </div>
   `;
 
@@ -1639,7 +1904,7 @@ function renderAdminTabContent(tab) {
                 <td>${escapeHtml(r.type)}</td>
                 <td><span class="badge ${r.priority === 'فوری' ? 'badge-rejected' : 'badge-pending'}">${escapeHtml(r.priority)}</span></td>
                 <td>
-                  <select onchange="updateRequestStatus('${r.id}', this.value)" style="padding:4px 8px;font-size:14px;min-height:36px;border-radius:8px">
+                  <select onchange="updateRequestStatus('${r.id}', this.value)" style="padding:4px 6px;font-size:13px;min-height:32px;border-radius:6px">
                     <option value="Pending" ${r.status==='Pending'?'selected':''}>Pending</option>
                     <option value="Approved" ${r.status==='Approved'?'selected':''}>Approved</option>
                     <option value="Completed" ${r.status==='Completed'?'selected':''}>Completed</option>
@@ -1647,7 +1912,7 @@ function renderAdminTabContent(tab) {
                   </select>
                 </td>
                 <td>
-                  <button class="btn btn-outline btn-sm" style="color:var(--danger);border-color:var(--danger);padding:2px 8px" onclick="deleteRecord('requests', '${r.id}')">حذف</button>
+                  <button class="btn btn-outline btn-sm" style="color:var(--danger);border-color:var(--danger);padding:2px 6px;font-size:13px" onclick="deleteRecord('requests', '${r.id}')">حذف</button>
                 </td>
               </tr>
             `).join('') || '<tr><td colspan="8" style="text-align:center">کوئی درخواست موجود نہیں۔</td></tr>'}
@@ -1715,11 +1980,11 @@ function renderAdminTabContent(tab) {
     `;
   } else if (tab === 'audit') {
     container.innerHTML = `
-      <div style="background:#f8fafc;border:1px solid #cbd5e1;padding:20px;border-radius:14px;font-family:Arial,sans-serif;direction:ltr">
-        <h4 style="color:#0f172a;margin-bottom:10px">☕ Java Spring Boot Cryptographic Ledger Status</h4>
-        <p style="font-size:14px;color:#475569"><b>Endpoint:</b> http://localhost:8080/api/ledger/audit</p>
-        <p style="font-size:14px;color:#475569"><b>Integrity Engine:</b> SHA-256 Block Chained Double-Entry Ledger</p>
-        <div style="margin-top:15px;padding:12px;background:#0f172a;color:#38bdf8;border-radius:8px;font-family:monospace;font-size:13px">
+      <div style="background:#f8fafc;border:1px solid #cbd5e1;padding:16px;border-radius:12px;font-family:Arial,sans-serif;direction:ltr">
+        <h4 style="color:#0f172a;margin-bottom:8px">☕ Java Spring Boot Cryptographic Ledger Status</h4>
+        <p style="font-size:13px;color:#475569"><b>Endpoint:</b> http://localhost:8080/api/ledger/audit</p>
+        <p style="font-size:13px;color:#475569"><b>Integrity Engine:</b> SHA-256 Block Chained Double-Entry Ledger</p>
+        <div style="margin-top:12px;padding:10px;background:#0f172a;color:#38bdf8;border-radius:8px;font-family:monospace;font-size:12px">
           { "ledgerIntegrity": "VERIFIED", "chainStatus": "SYNCHRONIZED", "activeAuditNodes": 1 }
         </div>
       </div>
