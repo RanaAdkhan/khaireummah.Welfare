@@ -66,7 +66,7 @@ button, input, select, textarea {
   font-size: 18px;
 }
 
-/* System Status Bar (Compact & Responsive) */
+/* System Status Bar */
 .system-status-bar {
   background: var(--green-deep);
   color: #a7f3d0;
@@ -149,11 +149,8 @@ button, input, select, textarea {
   font-weight: 700;
   line-height: 1.15;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
-/* Mobile Hamburger Toggle */
 .mobile-nav-toggle {
   display: none;
   background: rgba(255,255,255,0.15);
@@ -169,7 +166,6 @@ button, input, select, textarea {
   flex-shrink: 0;
 }
 
-/* Navigation Links */
 .nav-links {
   display: flex;
   gap: 6px;
@@ -198,7 +194,7 @@ button, input, select, textarea {
   position: relative;
   background: linear-gradient(135deg, #012214 0%, #033c26 40%, #075c3b 80%, #0b7850 100%);
   color: #fff;
-  padding: 50px 4% 60px;
+  padding: 45px 4% 55px;
   text-align: center;
   overflow: hidden;
   width: 100%;
@@ -210,13 +206,13 @@ button, input, select, textarea {
   margin: 0 auto;
 }
 .hero-logo-badge {
-  width: 105px;
-  height: 105px;
+  width: 100px;
+  height: 100px;
   border-radius: 50%;
   background: #ffffff;
   padding: 5px;
   box-shadow: 0 8px 25px rgba(0,0,0,0.35);
-  margin: 0 auto 16px;
+  margin: 0 auto 14px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -238,21 +234,20 @@ button, input, select, textarea {
   margin-bottom: 10px;
 }
 .hero h1 {
-  font-size: 46px;
+  font-size: 44px;
   font-weight: 700;
   line-height: 1.25;
   margin-bottom: 8px;
 }
 .hero p.tagline {
-  font-size: 24px;
+  font-size: 23px;
   color: #e2f5ec;
-  margin-bottom: 22px;
+  margin-bottom: 20px;
   line-height: 1.5;
 }
 
-/* Official Banner Showcase Frame */
 .hero-banner-frame {
-  margin: 20px auto 28px;
+  margin: 18px auto 26px;
   max-width: 860px;
   width: 100%;
   border-radius: 18px;
@@ -289,7 +284,6 @@ button, input, select, textarea {
   gap: 8px;
   transition: all 0.2s ease;
   box-shadow: var(--shadow-sm);
-  white-space: nowrap;
 }
 .btn:hover {
   transform: translateY(-2px);
@@ -300,11 +294,12 @@ button, input, select, textarea {
 .btn-white { background: #fff; color: var(--green-primary); }
 .btn-green { background: var(--green-primary); color: #fff; }
 .btn-green:hover { background: var(--green-light); }
+.btn-gold { background: linear-gradient(135deg, #e6ca65, #c29b27); color: #072617; }
 .btn-outline { background: transparent; border: 2px solid var(--green-primary); color: var(--green-primary); }
 .btn-outline:hover { background: var(--green-primary); color: #fff; }
 .btn-sm { padding: 6px 14px; font-size: 15px; border-radius: 8px; }
 
-/* Main Content Containers */
+/* Containers */
 .container {
   width: min(1140px, 94%);
   margin: 45px auto;
@@ -318,26 +313,38 @@ button, input, select, textarea {
 .section-sub {
   text-align: center;
   color: var(--text-muted);
-  margin-bottom: 30px;
+  margin-bottom: 28px;
   font-size: 21px;
 }
 
-/* Separate Animated Service Boxes */
+/* --- 🌟 SCROLL REVEAL (جیسے جیسے اوپر کریں ڈبے اٹھتے آئیں) --- */
+.reveal-box {
+  opacity: 0;
+  transform: translateY(45px);
+  transition: opacity 0.65s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: opacity, transform;
+}
+.reveal-box.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Services Grid: Desktop 3 cols, Tablet 2 cols, Mobile 1 col (ایک کے بعد دوسرا) */
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-  gap: 22px;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
 }
 
 .service-box {
   background: #ffffff;
   border-radius: 20px;
-  padding: 20px;
+  padding: 22px;
   border: 1.5px solid var(--border);
   box-shadow: 0 6px 20px rgba(7, 92, 59, 0.06);
   cursor: pointer;
   overflow: hidden;
-  transition: all 0.3s ease;
+  transition: all 0.35s ease;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -353,15 +360,15 @@ button, input, select, textarea {
   transition: opacity 0.3s ease;
 }
 .service-box:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 14px 34px rgba(7, 92, 59, 0.16);
-  border-color: #92d4b4;
+  transform: translateY(-8px);
+  box-shadow: 0 16px 36px rgba(7, 92, 59, 0.16);
+  border-color: #8ed4b1;
 }
 .service-box:hover::before { opacity: 1; }
 
 .service-img-wrap {
   width: 100%;
-  height: 150px;
+  height: 160px;
   background: #f4f8f5;
   border-radius: 14px;
   overflow: hidden;
@@ -379,7 +386,7 @@ button, input, select, textarea {
   transition: transform 0.35s ease;
 }
 .service-box:hover .service-img-wrap img {
-  transform: scale(1.06);
+  transform: scale(1.08);
 }
 .service-badge {
   position: absolute;
@@ -390,7 +397,7 @@ button, input, select, textarea {
   font-size: 12px;
   font-family: 'Plus Jakarta Sans', Arial, sans-serif;
   font-weight: 700;
-  padding: 2px 9px;
+  padding: 2px 10px;
   border-radius: 999px;
 }
 .photo-count-badge {
@@ -443,7 +450,7 @@ button, input, select, textarea {
   border: 1.5px solid var(--border);
   border-right: 5px solid var(--green-primary);
   border-radius: 18px;
-  padding: 20px;
+  padding: 22px;
   cursor: pointer;
   box-shadow: var(--shadow-sm);
   transition: all 0.25s;
@@ -452,6 +459,26 @@ button, input, select, textarea {
   transform: translateY(-3px);
   box-shadow: var(--shadow-md);
   border-color: #a4ddc1;
+}
+
+/* Dual Option Card (ضرورت مند vs لگوانے والا خیر خواہ) */
+.dual-option-banner {
+  background: linear-gradient(135deg, #023620, #075c3b);
+  border-radius: 20px;
+  padding: 24px;
+  color: #fff;
+  margin: 35px 0 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: center;
+}
+.dual-option-col {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 16px;
+  padding: 18px;
+  text-align: center;
 }
 
 /* Forms */
@@ -607,7 +634,7 @@ input:focus, select:focus, textarea:focus {
   background: #fff;
   border-radius: 22px;
   padding: 26px;
-  width: min(760px, 100%);
+  width: min(780px, 100%);
   max-height: 92vh;
   overflow-y: auto;
   box-shadow: var(--shadow-lg);
@@ -632,18 +659,19 @@ input:focus, select:focus, textarea:focus {
 }
 .close-modal-btn:hover { background: #e0eae4; color: var(--danger); }
 
-/* --- 📸 Interactive 5-7 Photos Gallery Inside Service Modal --- */
+/* --- 📸 AUTOMATIC SLIDESHOW GALLERY (خود بخود چلنے والی تصاویر) --- */
 .gallery-container {
-  margin: 15px 0 20px;
+  margin: 15px 0 18px;
   border-radius: 16px;
   overflow: hidden;
   background: #021a10;
   border: 1.5px solid var(--border);
+  position: relative;
 }
 .main-photo-view {
   position: relative;
   width: 100%;
-  height: 280px;
+  height: 300px;
   background: #000;
   display: flex;
   align-items: center;
@@ -654,7 +682,7 @@ input:focus, select:focus, textarea:focus {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.5s ease-in-out;
 }
 .gallery-nav-btn {
   position: absolute;
@@ -677,6 +705,22 @@ input:focus, select:focus, textarea:focus {
 .gallery-nav-btn:hover { background: var(--green-primary); }
 .gallery-nav-prev { right: 10px; }
 .gallery-nav-next { left: 10px; }
+
+.slideshow-indicator {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(7, 92, 59, 0.85);
+  color: var(--lime);
+  font-size: 12px;
+  font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+  padding: 3px 10px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  z-index: 5;
+}
 
 .photo-caption-bar {
   position: absolute;
@@ -718,6 +762,14 @@ input:focus, select:focus, textarea:focus {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* Modal Action Split: Need Help vs Sponsor */
+.modal-actions-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 16px;
 }
 
 /* Table Styling */
@@ -801,9 +853,9 @@ footer p { opacity: 0.85; font-size: 19px; }
 }
 
 /* =========================================================
-   📱 ULTRA-RESPONSIVE MOBILE STYLES (No 50% Sidebar bugs)
+   📱 ULTRA-RESPONSIVE MOBILE STYLES (1 Card Per Row)
    ========================================================= */
-@media (max-width: 860px) {
+@media (max-width: 768px) {
   .mobile-nav-toggle {
     display: flex;
   }
@@ -834,58 +886,42 @@ footer p { opacity: 0.85; font-size: 19px; }
     flex-wrap: wrap;
   }
   .brand-title {
-    font-size: 23px;
+    font-size: 22px;
   }
   .hero {
-    padding: 35px 4% 45px;
+    padding: 30px 4% 40px;
   }
   .hero h1 {
-    font-size: 34px;
+    font-size: 32px;
   }
   .hero p.tagline {
-    font-size: 20px;
+    font-size: 19px;
   }
   .phone-display {
-    font-size: 30px;
+    font-size: 28px;
   }
-  .form-grid, .quick-grid {
-    grid-template-columns: 1fr;
+  
+  /* Strictly 1 Card Per Row on Mobile */
+  .services-grid, .quick-grid, .dual-option-banner, .form-grid, .modal-actions-split {
+    grid-template-columns: 1fr !important;
   }
+  
   .main-photo-view {
-    height: 210px;
+    height: 220px;
   }
-  .system-status-bar {
-    font-size: 11px;
-    justify-content: center;
+  .hero-actions .btn {
+    width: 100%;
   }
 }
 
 @media (max-width: 480px) {
-  body {
-    font-size: 18px;
-  }
-  .brand-title {
-    font-size: 20px;
-  }
-  .brand-logo {
-    width: 40px;
-    height: 40px;
-  }
-  .section-title {
-    font-size: 28px;
-  }
-  .section-sub {
-    font-size: 18px;
-  }
-  .form-wrap {
-    padding: 18px 14px;
-  }
-  .modal-box {
-    padding: 20px 14px;
-  }
-  .main-photo-view {
-    height: 180px;
-  }
+  body { font-size: 18px; }
+  .brand-title { font-size: 20px; }
+  .brand-logo { width: 38px; height: 38px; }
+  .section-title { font-size: 28px; }
+  .section-sub { font-size: 18px; }
+  .form-wrap, .modal-box { padding: 18px 14px; }
+  .main-photo-view { height: 190px; }
 }
 </style>
 </head>
@@ -916,6 +952,7 @@ footer p { opacity: 0.85; font-size: 19px; }
       <button onclick="navGo('home')">ہوم</button>
       <button onclick="navGo('services')">خدمات</button>
       <button onclick="navGo('request')">مدد کی درخواست</button>
+      <button onclick="navGo('sponsor')">پلانٹ / پروجیکٹ لگوائیں</button>
       <button onclick="navGo('track')">ٹریکنگ</button>
       <button onclick="navGo('donate')">عطیہ</button>
       <button onclick="navGo('volunteer')">رضاکار</button>
@@ -941,8 +978,8 @@ footer p { opacity: 0.85; font-size: 19px; }
 
     <div class="hero-actions">
       <a class="btn btn-primary" href="tel:03001582792">📞 ہیلپ لائن: 0300-1582792</a>
-      <button class="btn btn-white" onclick="go('request')">📝 مدد کے لیے درخواست جمع کروائیں</button>
-      <button class="btn btn-outline" style="color:#fff;border-color:#fff" onclick="go('donate')">❤️ آن لائن عطیہ دیں</button>
+      <button class="btn btn-white" onclick="go('request')">📝 مدد کے لیے درخواست دیں</button>
+      <button class="btn btn-gold" onclick="openSponsorModal('واٹر فلٹر پلانٹ')">💧 فلٹر پلانٹ لگوائیں / اسپانسر کریں</button>
     </div>
   </div>
 </section>
@@ -950,32 +987,32 @@ footer p { opacity: 0.85; font-size: 19px; }
 <!-- Quick Action Shortcuts -->
 <div class="container" style="margin-top:-25px">
   <div class="quick-grid">
-    <div class="quick-card" onclick="go('request')">
+    <div class="quick-card reveal-box" onclick="go('request')">
       <div style="font-size:32px">📝</div>
       <h3 style="color:var(--green-primary);font-size:24px">آن لائن امدادی درخواست</h3>
-      <p style="color:var(--text-muted)">راشن، علاج، تعلیمی اخراجات یا واٹر فلٹر کے لیے فوری درخواست فارم پر کریں</p>
+      <p style="color:var(--text-muted)">راشن، علاج، تعلیمی اخراجات یا واٹر فلٹر کی ضرورت ہے تو یہاں کلک کریں</p>
     </div>
-    <div class="quick-card" onclick="go('donate')">
-      <div style="font-size:32px">💖</div>
-      <h3 style="color:var(--green-primary);font-size:24px">زکوٰۃ و صدقات کا عطیہ</h3>
-      <p style="color:var(--text-muted)">اپنے صدقات اور زکوٰۃ براہِ راست مستحقین تک پہنچانے کے لیے تعاون کریں</p>
+    <div class="quick-card reveal-box" onclick="go('sponsor')">
+      <div style="font-size:32px">🏗️</div>
+      <h3 style="color:var(--green-primary);font-size:24px">فلٹر پلانٹ / پروجیکٹ لگوائیں</h3>
+      <p style="color:var(--text-muted)">اپنے علاقے، گاؤں یا مسجد میں فلٹر پلانٹ یا پمپ لگوانے کے لیے اسپانسر کریں</p>
     </div>
   </div>
 </div>
 
-<!-- Services Section with Individual Animated Boxes & 5-7 Photos Support -->
+<!-- Services Section with Individual Scroll-Reveal Animated Boxes & Automatic Photo Sliders -->
 <section class="container" id="services">
   <h2 class="section-title">ہماری بنیادی خدمات و شعبہ جات</h2>
-  <p class="section-sub">کسی بھی شعبے کے باکس پر کلک کر کے اس کی تصاویر اور تفصیلات دیکھیں</p>
+  <p class="section-sub">کسی بھی ڈبے پر کلک کریں تاکہ خودکار تصاویر اور تفصیلات دیکھ سکیں</p>
   
   <div class="services-grid">
     
     <!-- 1. Ration -->
-    <div class="service-box" onclick="openServiceDetail('ration')">
+    <div class="service-box reveal-box" onclick="openServiceDetail('ration')">
       <div>
         <div class="service-img-wrap">
           <span class="service-badge">Ration</span>
-          <span class="photo-count-badge">📷 6 تصاویر</span>
+          <span class="photo-count-badge">📷 6 تصاویر (Auto)</span>
           <img src="assets/images/service-ration.png" alt="Ration Package">
         </div>
         <div class="service-info">
@@ -990,11 +1027,11 @@ footer p { opacity: 0.85; font-size: 19px; }
     </div>
 
     <!-- 2. Education -->
-    <div class="service-box" onclick="openServiceDetail('education')">
+    <div class="service-box reveal-box" onclick="openServiceDetail('education')">
       <div>
         <div class="service-img-wrap">
           <span class="service-badge">Education</span>
-          <span class="photo-count-badge">📷 6 تصاویر</span>
+          <span class="photo-count-badge">📷 6 تصاویر (Auto)</span>
           <img src="assets/images/service-education.png" alt="Education Books">
         </div>
         <div class="service-info">
@@ -1009,11 +1046,11 @@ footer p { opacity: 0.85; font-size: 19px; }
     </div>
 
     <!-- 3. Dispensary -->
-    <div class="service-box" onclick="openServiceDetail('dispensary')">
+    <div class="service-box reveal-box" onclick="openServiceDetail('dispensary')">
       <div>
         <div class="service-img-wrap">
           <span class="service-badge">Dispensary</span>
-          <span class="photo-count-badge">📷 6 تصاویر</span>
+          <span class="photo-count-badge">📷 6 تصاویر (Auto)</span>
           <img src="assets/images/service-dispensary.png" alt="Medical Dispensary">
         </div>
         <div class="service-info">
@@ -1028,30 +1065,30 @@ footer p { opacity: 0.85; font-size: 19px; }
     </div>
 
     <!-- 4. Water Filter -->
-    <div class="service-box" onclick="openServiceDetail('water')">
+    <div class="service-box reveal-box" onclick="openServiceDetail('water')">
       <div>
         <div class="service-img-wrap">
           <span class="service-badge">Water Filter</span>
-          <span class="photo-count-badge">📷 6 تصاویر</span>
+          <span class="photo-count-badge">📷 6 تصاویر (Auto)</span>
           <img src="assets/images/service-water-filter.png" alt="Water Filter Plant">
         </div>
         <div class="service-info">
           <h3>صاف پینے کا پانی (Water Filter)</h3>
-          <p>عوامی مقامات اور پسماندہ بستیوں میں کمرشل واٹر فلٹریشن پلانٹس اور ہینڈ پمپس کی تنصیب۔</p>
+          <p>عوامی مقامات، مساجد اور پسماندہ بستیوں میں کمرشل واٹر فلٹریشن پلانٹس اور ہینڈ پمپس کی تنصیب۔</p>
         </div>
       </div>
       <div class="service-action-hint">
-        <span>تصاویر و تفصیلات دیکھیں</span>
+        <span>تصاویر و تنصیب تفصیلات</span>
         <span>←</span>
       </div>
     </div>
 
     <!-- 5. Ambulance -->
-    <div class="service-box" onclick="openServiceDetail('ambulance')">
+    <div class="service-box reveal-box" onclick="openServiceDetail('ambulance')">
       <div>
         <div class="service-img-wrap">
           <span class="service-badge">Ambulance</span>
-          <span class="photo-count-badge">📷 6 تصاویر</span>
+          <span class="photo-count-badge">📷 6 تصاویر (Auto)</span>
           <img src="assets/images/service-ambulance.png" alt="Rescue Ambulance">
         </div>
         <div class="service-info">
@@ -1066,11 +1103,11 @@ footer p { opacity: 0.85; font-size: 19px; }
     </div>
 
     <!-- 6. Ghusal & Kafan -->
-    <div class="service-box" onclick="openServiceDetail('ghusal')">
+    <div class="service-box reveal-box" onclick="openServiceDetail('ghusal')">
       <div>
         <div class="service-img-wrap">
           <span class="service-badge">Ghusal &amp; Kafan</span>
-          <span class="photo-count-badge">📷 6 تصاویر</span>
+          <span class="photo-count-badge">📷 6 تصاویر (Auto)</span>
           <img src="assets/images/service-ghusal-kafan.png" alt="Ghusal & Kafan">
         </div>
         <div class="service-info">
@@ -1087,8 +1124,26 @@ footer p { opacity: 0.85; font-size: 19px; }
   </div>
 </section>
 
+<!-- Dual Option Dedicated Section: Need Help vs Sponsor/Install -->
+<section class="container reveal-box" id="sponsor">
+  <div class="dual-option-banner">
+    <div class="dual-option-col">
+      <div style="font-size:36px">🤲</div>
+      <h3 style="font-size:26px;color:var(--lime);margin-bottom:8px">کیا آپ کو مدد کی ضرورت ہے؟</h3>
+      <p style="font-size:18px;margin-bottom:15px">راشن، علاج، کفالت یا ایمبولینس کے لیے بلامعاوضہ درخواست دیں</p>
+      <button class="btn btn-white btn-sm" onclick="go('request')">📝 مدد کی درخواست فارم</button>
+    </div>
+    <div class="dual-option-col">
+      <div style="font-size:36px">💧</div>
+      <h3 style="font-size:26px;color:var(--lime);margin-bottom:8px">فلٹر پلانٹ لگوانا / اسپانسر کرنا چاہتے ہیں؟</h3>
+      <p style="font-size:18px;margin-bottom:15px">صدقہ جاریہ کے طور پر فلٹر پلانٹ یا پمپ اسپانسر کریں</p>
+      <button class="btn btn-primary btn-sm" onclick="openSponsorModal('واٹر فلٹر پلانٹ')">🏗️ فلٹر پلانٹ بک / اسپانسر کریں</button>
+    </div>
+  </div>
+</section>
+
 <!-- Request Form Section -->
-<section class="container" id="request">
+<section class="container reveal-box" id="request">
   <h2 class="section-title">مدد کے لیے درخواست فارم</h2>
   <p class="section-sub">درست کوائف درج کریں تاکہ ہماری فلاحی ٹیم بروقت آپ سے رابطہ کر سکے</p>
   <div class="form-wrap">
@@ -1153,7 +1208,7 @@ footer p { opacity: 0.85; font-size: 19px; }
 </section>
 
 <!-- Request Tracking Section -->
-<section class="container" id="track">
+<section class="container reveal-box" id="track">
   <h2 class="section-title">اپنی درخواست کا اسٹیٹس ٹریک کریں</h2>
   <p class="section-sub">اپنی درخواست کا ٹریکنگ نمبر (Request ID) درج کریں</p>
   <div class="form-wrap">
@@ -1171,7 +1226,7 @@ footer p { opacity: 0.85; font-size: 19px; }
 </section>
 
 <!-- Donations Section -->
-<section class="container" id="donate">
+<section class="container reveal-box" id="donate">
   <h2 class="section-title">آن لائن عطیہ و زکوٰۃ</h2>
   <p class="section-sub">آپ کے عطیات مستحقین کے لیے زندگی کی نئی امید ہیں</p>
   <div class="services-grid">
@@ -1197,7 +1252,7 @@ footer p { opacity: 0.85; font-size: 19px; }
 </section>
 
 <!-- Volunteer Section -->
-<section class="container" id="volunteer">
+<section class="container reveal-box" id="volunteer">
   <h2 class="section-title">رضاکار بنیں (Join as Volunteer)</h2>
   <p class="section-sub">اپنی صلاحیتیں اور وقت فلاحِ انسانیت کے لیے وقف کریں</p>
   <div class="form-wrap">
@@ -1227,7 +1282,7 @@ footer p { opacity: 0.85; font-size: 19px; }
 </section>
 
 <!-- Contact Helpline Section -->
-<section class="container" id="contact">
+<section class="container reveal-box" id="contact">
   <div class="contact-box">
     <h2 style="font-size:34px">خیراُمہ ویلفیئر سوسائٹی ہیلپ لائن</h2>
     <p style="font-size:21px;opacity:0.92">کسی بھی قسم کی معلومات، رہنمائی، ایمرجنسی مدد یا عطیات کے لیے رابطہ کریں</p>
@@ -1250,7 +1305,7 @@ footer p { opacity: 0.85; font-size: 19px; }
   </div>
 </footer>
 
-<!-- 📸 Interactive Service Detail Modal with 5-7 Photos Slider Gallery -->
+<!-- 📸 Interactive Service Detail Modal with AUTOMATIC 6-Photo Slider -->
 <div class="modal" id="serviceModal">
   <div class="modal-box">
     <button class="close-modal-btn" onclick="closeModal('serviceModal')">✕</button>
@@ -1258,9 +1313,10 @@ footer p { opacity: 0.85; font-size: 19px; }
     <h2 id="serviceModalTitle" style="color:var(--green-primary);font-size:28px;margin-bottom:4px"></h2>
     <p id="serviceModalSub" style="color:var(--text-muted);font-size:17px;margin-bottom:14px"></p>
 
-    <!-- 5 to 7 Photo Carousel / Gallery -->
-    <div class="gallery-container">
+    <!-- Automatic Photo Slider Gallery -->
+    <div class="gallery-container" onmouseenter="pauseAutoSlide()" onmouseleave="resumeAutoSlide()">
       <div class="main-photo-view">
+        <div class="slideshow-indicator">🔄 آٹو سلائیڈ شو جاری ہے</div>
         <button class="gallery-nav-btn gallery-nav-prev" onclick="prevGalleryPhoto()">❮</button>
         <img id="mainGalleryImg" src="" alt="Service Photo Preview">
         <button class="gallery-nav-btn gallery-nav-next" onclick="nextGalleryPhoto()">❯</button>
@@ -1276,10 +1332,51 @@ footer p { opacity: 0.85; font-size: 19px; }
 
     <div id="serviceModalBody" style="font-size:18px;line-height:1.75;color:var(--text-main);margin-bottom:20px"></div>
     
-    <div style="display:flex;gap:10px;flex-wrap:wrap">
-      <button class="btn btn-green" id="serviceModalRequestBtn">📝 اس سروس کے لیے درخواست دیں</button>
-      <a class="btn btn-outline" id="serviceModalCallBtn" href="tel:03001582792">📞 ہیلپ لائن کال</a>
+    <!-- Dual Action Buttons in Modal (Need Help vs Sponsor/Install) -->
+    <div class="modal-actions-split">
+      <button class="btn btn-green" id="serviceModalRequestBtn">📝 مجھے مدد کی ضرورت ہے</button>
+      <button class="btn btn-gold" id="serviceModalSponsorBtn">🏗️ میں لگوانا / اسپانسر کرنا چاہتا ہوں</button>
     </div>
+  </div>
+</div>
+
+<!-- 🏗️ Dedicated Sponsor & Plant Installation Modal (فلٹر پلانٹ / پروجیکٹ لگوانا) -->
+<div class="modal" id="sponsorModal">
+  <div class="modal-box">
+    <button class="close-modal-btn" onclick="closeModal('sponsorModal')">✕</button>
+    <h2 style="color:var(--green-primary);margin-bottom:6px">فلٹر پلانٹ / پروجیکٹ لگوائیں</h2>
+    <p id="sponsorProjectTitle" style="color:var(--text-muted);margin-bottom:16px">صدقہ جاریہ کے طور پر اپنے علاقے، گاؤں یا مسجد میں پروجیکٹ لگوانے کے لیے تفصیلات درج کریں</p>
+    
+    <form id="sponsorForm">
+      <div style="margin-bottom:12px">
+        <label>آپ کا نام *</label>
+        <input id="spName" required placeholder="اپنا نام لکھیں">
+      </div>
+      <div style="margin-bottom:12px">
+        <label>موبائل نمبر (WhatsApp) *</label>
+        <input id="spPhone" required type="tel" placeholder="03001582792">
+      </div>
+      <div style="margin-bottom:12px">
+        <label>پروجیکٹ کی قسم *</label>
+        <select id="spType" required>
+          <option value="کمرشل واٹر فلٹر پلانٹ">کمرشل واٹر فلٹر پلانٹ (Water Filter Plant)</option>
+          <option value="سولر ہینڈ پمپ / واٹر بورنگ">سولر ہینڈ پمپ / واٹر بورنگ</option>
+          <option value="مکمل راشن پیکیج اسپانسر شپ">ماہانہ راشن پیکیج اسپانسر شپ (Ration)</option>
+          <option value="میڈیکل کیمپ اسپانسر شپ">فری میڈیکل کیمپ اسپانسر شپ (Medical)</option>
+          <option value="یتیم بچے کی تعلیمی کفالت">یتیم بچے کی سالانہ تعلیمی کفالت</option>
+        </select>
+      </div>
+      <div style="margin-bottom:12px">
+        <label>تنصیب کا مجوزہ مقام / شہر یا گاؤں *</label>
+        <input id="spLocation" required placeholder="مثلاً: گاؤں 123 ڈبلیو بی، خانیوال، ملتان">
+      </div>
+      <div style="margin-bottom:12px">
+        <label>اضافی معلومات یا ہدایات</label>
+        <textarea id="spNotes" placeholder="کوئی خاص ہدایت، یادگاری تختی برائے مرحومین وغیرہ..."></textarea>
+      </div>
+      <button class="btn btn-green" type="submit" style="width:100%;margin-top:8px">✅ پروجیکٹ اسپانسر شپ جمع کروائیں</button>
+    </form>
+    <div id="sponsorSuccessBox" class="success-box hidden"></div>
   </div>
 </div>
 
@@ -1313,7 +1410,6 @@ footer p { opacity: 0.85; font-size: 19px; }
   <div class="modal-box" style="width:min(960px,95%)">
     <button class="close-modal-btn" onclick="closeModal('adminModal')">✕</button>
     
-    <!-- Login Screen -->
     <div id="adminLoginSection">
       <h2 style="color:var(--green-primary);margin-bottom:8px">ایڈمن لاگ ان (Admin Login)</h2>
       <p style="color:var(--text-muted);margin-bottom:14px">ڈیش بورڈ دیکھنے کے لیے پاس ورڈ درج کریں (ڈیفالٹ: <b>admin123</b>)</p>
@@ -1321,7 +1417,6 @@ footer p { opacity: 0.85; font-size: 19px; }
       <button class="btn btn-green" onclick="handleAdminLogin()" style="width:100%">لاگ ان کریں</button>
     </div>
 
-    <!-- Admin Panel Content -->
     <div id="adminDashboardSection" class="hidden">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;border-bottom:1.5px solid var(--border);padding-bottom:12px">
         <div>
@@ -1331,12 +1426,11 @@ footer p { opacity: 0.85; font-size: 19px; }
         <button class="btn btn-outline btn-sm" onclick="exportDataToCSV()">📥 Export Excel / CSV</button>
       </div>
 
-      <!-- Quick Stats Counters -->
       <div class="services-grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:20px" id="adminStatsGrid"></div>
 
-      <!-- Tabs -->
       <div class="tabs">
         <button class="tab-btn active" onclick="switchAdminTab('requests', this)">📋 امدادی درخواستیں</button>
+        <button class="tab-btn" onclick="switchAdminTab('sponsors', this)">🏗️ پروجیکٹ اسپانسر شپ</button>
         <button class="tab-btn" onclick="switchAdminTab('donations', this)">💰 موصولہ عطیات</button>
         <button class="tab-btn" onclick="switchAdminTab('volunteers', this)">🤝 رجسٹرڈ رضاکار</button>
         <button class="tab-btn" onclick="switchAdminTab('audit', this)">☕ Java لیجر آڈٹ</button>
@@ -1349,7 +1443,20 @@ footer p { opacity: 0.85; font-size: 19px; }
 
 <!-- JavaScript Integration Engine -->
 <script>
-// Toggle Mobile Navigation Menu
+// --- 🌟 IntersectionObserver for Scroll Reveal (جیسے جیسے اوپر کریں ڈبے اٹھتے آئیں) ---
+document.addEventListener('DOMContentLoaded', () => {
+  const revealElements = document.querySelectorAll('.reveal-box');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('revealed');
+      }
+    });
+  }, { threshold: 0.15 });
+
+  revealElements.forEach(el => observer.observe(el));
+});
+
 function toggleMobileMenu() {
   const nav = document.getElementById('navLinks');
   nav.classList.toggle('show-mobile');
@@ -1427,7 +1534,7 @@ const SERVICES_DATA = {
   },
   water: {
     title: 'صاف پینے کا پانی (Water Filtration Plants)',
-    sub: 'فلٹریشن پلانٹس اور ہینڈ پمپس کے ذریعے صاف پانی کی فراہمی',
+    sub: 'فلٹریشن پلانٹس اور ہینڈ پمپس کے ذریعے صاف پانی کی فراہمی اور تنصیب',
     helpTypeVal: 'صاف پانی',
     photos: [
       { url: 'https://images.unsplash.com/photo-1541888946425-d0fbb18086f6?auto=format&fit=crop&w=900&q=80', caption: 'کمرشل آر او (RO) فلٹریشن پلانٹ کی تنصیب' },
@@ -1439,8 +1546,9 @@ const SERVICES_DATA = {
     ],
     body: `
       <p><b>واٹر فلٹریشن پروجیکٹ:</b> پسماندہ علاقوں اور بستیوں میں جہاں آلودہ پانی بیماریاں پھیلا رہا ہے، وہاں کمرشل فلٹریشن پلانٹس لگائے جا رہے ہیں۔</p>
+      <p style="color:var(--green-primary);font-weight:bold;margin-top:6px">💡 اگر آپ اپنے محلے یا گاؤں میں نیا فلٹر پلانٹ لگوانا چاہتے ہیں تو نیچے دیے گئے "اسپانسر / لگوائیں" کے بٹن پر کلک کریں۔</p>
       <ul style="margin:10px 20px">
-        <li>کمرشل واٹر فلٹریشن پلانٹس کی تنصیب</li>
+        <li>کمرشل واٹر فلٹریشن پلانٹس کی مکمل تنصیب</li>
         <li>روزانہ ہزاروں خاندانوں کو صاف و شفاف پانی کی فراہمی</li>
         <li>مسلسل دیکھ بھال اور فلٹرز کی بروقت تبدیلی</li>
       </ul>
@@ -1492,6 +1600,7 @@ const SERVICES_DATA = {
 
 let currentServiceGallery = [];
 let currentPhotoIndex = 0;
+let autoSlideInterval = null;
 
 function openServiceDetail(serviceKey) {
   const data = SERVICES_DATA[serviceKey];
@@ -1504,13 +1613,22 @@ function openServiceDetail(serviceKey) {
   currentServiceGallery = data.photos || [];
   currentPhotoIndex = 0;
   renderGallery();
+  startAutoSlide();
 
+  // Needy Application Button
   const reqBtn = document.getElementById('serviceModalRequestBtn');
   reqBtn.onclick = function() {
     closeModal('serviceModal');
     const select = document.getElementById('helpType');
     if (select) select.value = data.helpTypeVal;
     go('request');
+  };
+
+  // Donor / Sponsor Button (لگوانے والا خیر خواہ)
+  const spBtn = document.getElementById('serviceModalSponsorBtn');
+  spBtn.onclick = function() {
+    closeModal('serviceModal');
+    openSponsorModal(data.helpTypeVal);
   };
 
   document.getElementById('serviceModal').classList.add('show');
@@ -1521,11 +1639,11 @@ function renderGallery() {
   const current = currentServiceGallery[currentPhotoIndex];
   
   const mainImg = document.getElementById('mainGalleryImg');
-  mainImg.style.opacity = 0;
+  mainImg.style.opacity = 0.2;
   setTimeout(() => {
     mainImg.src = current.url;
     mainImg.style.opacity = 1;
-  }, 100);
+  }, 120);
 
   document.getElementById('galleryCaption').textContent = current.caption;
   document.getElementById('galleryCounter').textContent = `${currentPhotoIndex + 1} / ${currentServiceGallery.length}`;
@@ -1555,9 +1673,36 @@ function prevGalleryPhoto() {
   renderGallery();
 }
 
+// 🔄 Auto-Slide Timer (خود بخود تصویر بدلنے کا فنکشن)
+function startAutoSlide() {
+  clearInterval(autoSlideInterval);
+  autoSlideInterval = setInterval(() => {
+    nextGalleryPhoto();
+  }, 2600);
+}
+function pauseAutoSlide() {
+  clearInterval(autoSlideInterval);
+}
+function resumeAutoSlide() {
+  startAutoSlide();
+}
+
+// Open Dedicated Sponsor / Plant Installation Modal
+function openSponsorModal(defaultService) {
+  if (defaultService === 'صاف پانی' || defaultService === 'واٹر فلٹر پلانٹ') {
+    document.getElementById('spType').value = 'کمرشل واٹر فلٹر پلانٹ';
+  } else if (defaultService === 'راشن') {
+    document.getElementById('spType').value = 'مکمل راشن پیکیج اسپانسر شپ';
+  }
+  document.getElementById('sponsorSuccessBox').classList.add('hidden');
+  document.getElementById('sponsorForm').reset();
+  document.getElementById('sponsorModal').classList.add('show');
+}
+
 // LocalStorage DB Keys
 const DB_KEYS = {
   requests: 'khair_ummah_requests',
+  sponsors: 'khair_ummah_sponsors',
   donations: 'khair_ummah_donations',
   volunteers: 'khair_ummah_volunteers'
 };
@@ -1594,6 +1739,12 @@ function initializeDefaults() {
         status: 'Pending',
         date: new Date().toLocaleString('ur-PK')
       }
+    ]);
+  }
+
+  if (!localStorage.getItem(DB_KEYS.sponsors)) {
+    saveDB(DB_KEYS.sponsors, [
+      { id: 'SP-101', name: 'چوہدری طارق', phone: '03007654321', type: 'کمرشل واٹر فلٹر پلانٹ', location: 'گاؤں 120 ای بی، وہاڑی', date: new Date().toLocaleDateString('ur-PK') }
     ]);
   }
 
@@ -1685,6 +1836,37 @@ document.getElementById('helpForm').addEventListener('submit', function(e) {
     <div style="margin-top:12px">
       <a class="btn btn-green btn-sm" href="https://wa.me/923001582792?text=میری%20درخواست%20کا%20نمبر%20${reqId}%20ہے%2C%20براہ%20کرم%20اس%20کا%20اسٹیٹس%20بتا%20دیں۔" target="_blank">
         💬 واٹس ایپ پر یہ درخواست نمبر بھیجیں
+      </a>
+    </div>
+  `;
+});
+
+// Sponsor & Plant Installation Form
+document.getElementById('sponsorForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const spName = document.getElementById('spName').value.trim();
+  const spPhone = document.getElementById('spPhone').value.trim();
+  const spType = document.getElementById('spType').value;
+  const spLocation = document.getElementById('spLocation').value.trim();
+  const spNotes = document.getElementById('spNotes').value.trim();
+
+  const spId = 'SP-' + Math.floor(1000 + Math.random() * 9000);
+  const entry = { id: spId, name: spName, phone: spPhone, type: spType, location: spLocation, notes: spNotes, date: new Date().toLocaleDateString('ur-PK') };
+  
+  const sponsors = getDB(DB_KEYS.sponsors);
+  sponsors.unshift(entry);
+  saveDB(DB_KEYS.sponsors, sponsors);
+
+  e.target.reset();
+  const box = document.getElementById('sponsorSuccessBox');
+  box.classList.remove('hidden');
+  box.innerHTML = `
+    <h3>🎉 جزاک اللہ خیر! آپ کی پروجیکٹ اسپانسر شپ درخواست موصول ہو گئی ہے۔</h3>
+    <p>پروجیکٹ ریفرنس نمبر: <b>${spId}</b></p>
+    <p>خیراُمہ ٹیکنیکل ٹیم تنصیب کی فزیبلٹی رپورٹ اور معلومات کے لیے واٹس ایپ پر رابطہ کرے گی۔</p>
+    <div style="margin-top:10px">
+      <a class="btn btn-green btn-sm" href="https://wa.me/923001582792?text=السلام%20علیکم!%20میں%20${encodeURIComponent(spType)}%20لگوانا%20چاہتا%20ہوں%20مقام%3A%20${encodeURIComponent(spLocation)}%20(Ref%3A%20${spId})" target="_blank">
+        💬 ٹیم سے واٹس ایپ پر فوری رابطہ کریں
       </a>
     </div>
   `;
@@ -1823,7 +2005,10 @@ document.getElementById('volunteerForm').addEventListener('submit', function(e) 
 
 // Admin Panel
 function openAdminModal() { document.getElementById('adminModal').classList.add('show'); }
-function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+function closeModal(id) {
+  clearInterval(autoSlideInterval);
+  document.getElementById(id).classList.remove('show');
+}
 
 function handleAdminLogin() {
   const pass = document.getElementById('adminPasswordInput').value;
@@ -1838,6 +2023,7 @@ function handleAdminLogin() {
 
 function renderAdminDashboard() {
   const requests = getDB(DB_KEYS.requests);
+  const sponsors = getDB(DB_KEYS.sponsors);
   const donations = getDB(DB_KEYS.donations);
   const volunteers = getDB(DB_KEYS.volunteers);
 
@@ -1849,9 +2035,9 @@ function renderAdminDashboard() {
       <div style="font-size:15px;color:#065f46">کل درخواستیں</div>
       <b style="font-size:24px;color:var(--green-primary)">${requests.length}</b>
     </div>
-    <div class="service-box" style="padding:12px;text-align:center;background:#fffbeb">
-      <div style="font-size:15px;color:#92400e">زیرِ جائزہ</div>
-      <b style="font-size:24px;color:#b45309">${pendingCount}</b>
+    <div class="service-box" style="padding:12px;text-align:center;background:#fef3c7">
+      <div style="font-size:15px;color:#92400e">پلانٹ اسپانسرز</div>
+      <b style="font-size:24px;color:#b45309">${sponsors.length}</b>
     </div>
     <div class="service-box" style="padding:12px;text-align:center;background:#eff6ff">
       <div style="font-size:15px;color:#1e40af">کل عطیات (PKR)</div>
@@ -1916,6 +2102,36 @@ function renderAdminTabContent(tab) {
                 </td>
               </tr>
             `).join('') || '<tr><td colspan="8" style="text-align:center">کوئی درخواست موجود نہیں۔</td></tr>'}
+          </tbody>
+        </table>
+      </div>
+    `;
+  } else if (tab === 'sponsors') {
+    const data = getDB(DB_KEYS.sponsors);
+    container.innerHTML = `
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Ref</th>
+              <th>نام اسپانسر</th>
+              <th>موبائل</th>
+              <th>پروجیکٹ</th>
+              <th>مجوزہ مقام</th>
+              <th>تاریخ</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${data.map(s => `
+              <tr>
+                <td style="font-family:Arial;font-weight:bold">${s.id}</td>
+                <td>${escapeHtml(s.name)}</td>
+                <td style="font-family:Arial">${escapeHtml(s.phone)}</td>
+                <td><b>${escapeHtml(s.type)}</b></td>
+                <td>${escapeHtml(s.location)}</td>
+                <td>${s.date}</td>
+              </tr>
+            `).join('') || '<tr><td colspan="6" style="text-align:center">کوئی اسپانسر ریکارڈ نہیں ملا۔</td></tr>'}
           </tbody>
         </table>
       </div>
