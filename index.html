@@ -165,7 +165,6 @@ button, input, select, textarea {
   gap: 8px;
 }
 
-/* App Download / Install Button in Header */
 .install-app-btn {
   background: var(--lime);
   color: #083421;
@@ -353,7 +352,7 @@ button, input, select, textarea {
   font-size: 21px;
 }
 
-/* --- 🌟 SCROLL REVEAL ANIMATION --- */
+/* Scroll Reveal */
 .reveal-box {
   opacity: 0;
   transform: translateY(45px);
@@ -365,7 +364,7 @@ button, input, select, textarea {
   transform: translateY(0);
 }
 
-/* --- 🎨 DISTINCT COLOR & LARGE IMAGE STYLING FOR EACH BOX --- */
+/* Distinct Colorful Boxes */
 .services-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -390,7 +389,6 @@ button, input, select, textarea {
   box-shadow: 0 18px 42px rgba(0, 0, 0, 0.16);
 }
 
-/* 1. Ration Box (Amber / Gold Theme) */
 .box-ration {
   background: linear-gradient(180deg, #fffbf2 0%, #ffffff 100%);
   border-color: #fde68a;
@@ -401,7 +399,6 @@ button, input, select, textarea {
 .box-ration h3 { color: #92400e; }
 .box-ration .service-action-hint { color: #b45309; }
 
-/* 2. Education Box (Royal Sapphire Blue Theme) */
 .box-education {
   background: linear-gradient(180deg, #f4f8ff 0%, #ffffff 100%);
   border-color: #bfdbfe;
@@ -412,7 +409,6 @@ button, input, select, textarea {
 .box-education h3 { color: #1e40af; }
 .box-education .service-action-hint { color: #1d4ed8; }
 
-/* 3. Dispensary Box (Medical Red Theme) */
 .box-dispensary {
   background: linear-gradient(180deg, #fff5f5 0%, #ffffff 100%);
   border-color: #fecaca;
@@ -423,7 +419,6 @@ button, input, select, textarea {
 .box-dispensary h3 { color: #991b1b; }
 .box-dispensary .service-action-hint { color: #b91c1c; }
 
-/* 4. Water Filter Box (Aqua Cyan Theme) */
 .box-water {
   background: linear-gradient(180deg, #f0faff 0%, #ffffff 100%);
   border-color: #bae6fd;
@@ -434,7 +429,6 @@ button, input, select, textarea {
 .box-water h3 { color: #0369a1; }
 .box-water .service-action-hint { color: #0284c7; }
 
-/* 5. Ambulance Box (Rescue Orange Theme) */
 .box-ambulance {
   background: linear-gradient(180deg, #fff7ed 0%, #ffffff 100%);
   border-color: #fed7aa;
@@ -445,7 +439,6 @@ button, input, select, textarea {
 .box-ambulance h3 { color: #9a3412; }
 .box-ambulance .service-action-hint { color: #c2410c; }
 
-/* 6. Ghusal & Kafan Box (Serene Emerald Green Theme) */
 .box-ghusal {
   background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%);
   border-color: #bbf7d0;
@@ -456,7 +449,6 @@ button, input, select, textarea {
 .box-ghusal h3 { color: #166534; }
 .box-ghusal .service-action-hint { color: #059669; }
 
-/* --- 🖼️ LARGER, HIGH-PROMINENCE SERVICE IMAGE CONTAINER --- */
 .service-img-wrap {
   width: 100%;
   height: 220px;
@@ -550,7 +542,7 @@ button, input, select, textarea {
   border-color: #a4ddc1;
 }
 
-/* Dual Option Card (ضرورت مند vs لگوانے والا خیر خواہ) */
+/* Dual Option Card */
 .dual-option-banner {
   background: linear-gradient(135deg, #023620, #075c3b);
   border-radius: 20px;
@@ -992,7 +984,6 @@ footer p { opacity: 0.85; font-size: 19px; }
   .hero p.tagline { font-size: 19px; }
   .phone-display { font-size: 28px; }
   
-  /* 1 Card per row on Mobile */
   .services-grid, .quick-grid, .dual-option-banner, .form-grid, .modal-actions-split {
     grid-template-columns: 1fr !important;
   }
@@ -1042,7 +1033,6 @@ footer p { opacity: 0.85; font-size: 19px; }
     </a>
 
     <div class="topbar-actions">
-      <!-- 📲 Direct PWA App Download/Install Trigger -->
       <button class="install-app-btn" onclick="triggerPWAInstall()">📲 ایپ انسٹال کریں</button>
       <button class="mobile-nav-toggle" onclick="toggleMobileMenu()" aria-label="Toggle Navigation">☰</button>
     </div>
@@ -1212,16 +1202,16 @@ footer p { opacity: 0.85; font-size: 19px; }
       <div>
         <div class="service-img-wrap">
           <span class="service-badge">Ghusal &amp; Kafan</span>
-          <span class="photo-count-badge">📷 6 تصاویر (Auto)</span>
+          <span class="photo-count-badge">📷 6 تصاویر (شرعی غسل و کفن)</span>
           <img src="assets/images/service-ghusal-kafan.png" alt="Ghusal & Kafan">
         </div>
         <div class="service-info">
           <h3>غسل و کفن سروس (Ghusal &amp; Kafan)</h3>
-          <p>شریعت کے مطابق غسلِ میت، مکمل کفن کا سامان اور تدفین میں شرعی و اخلاقی معاونت۔</p>
+          <p>شریعت کے مطابق غسلِ میت، مکمل کفن کا سامان، تیاری کی شرعی ترتیب اور تدفین میں معاونت۔</p>
         </div>
       </div>
       <div class="service-action-hint">
-        <span>تصاویر و تفصیلات دیکھیں</span>
+        <span>شرعی ترتیب و تصاویر دیکھیں</span>
         <span>←</span>
       </div>
     </div>
@@ -1489,6 +1479,7 @@ footer p { opacity: 0.85; font-size: 19px; }
           <option value="سولر ہینڈ پمپ / واٹر بورنگ">سولر ہینڈ پمپ / واٹر بورنگ</option>
           <option value="مکمل راشن پیکیج اسپانسر شپ">ماہانہ راشن پیکیج اسپانسر شپ (Ration)</option>
           <option value="میڈیکل کیمپ اسپانسر شپ">فری میڈیکل کیمپ اسپانسر شپ (Medical)</option>
+          <option value="غسل و کفن فنڈ اسپانسر شپ">غسل و کفن فنڈ اسپانسر شپ (Ghusal &amp; Kafan)</option>
           <option value="یتیم بچے کی تعلیمی کفالت">یتیم بچے کی سالانہ تعلیمی کفالت</option>
         </select>
       </div>
@@ -1569,7 +1560,7 @@ footer p { opacity: 0.85; font-size: 19px; }
 
 <!-- JavaScript Integration Engine -->
 <script>
-// --- 📲 PWA Service Worker Registration & Install Trigger ---
+// PWA Installation Trigger
 let deferredPrompt = null;
 
 if ('serviceWorker' in navigator) {
@@ -1630,7 +1621,7 @@ function navGo(id) {
   go(id);
 }
 
-// 📸 Detailed Services Data with 6-7 High-Res Photos Each
+// 📸 Detailed Services Data with Ghusal & Kafan Step-by-Step Items and Animated Sequences
 const SERVICES_DATA = {
   ration: {
     title: 'راشن پروگرام (Ration Distribution)',
@@ -1739,24 +1730,39 @@ const SERVICES_DATA = {
     `
   },
   ghusal: {
-    title: 'غسل و کفن سروس (Ghusal & Kafan)',
-    sub: 'مرحومین کے لیے شرعی غسل، کفن اور تدفین میں مکمل معاونت',
+    title: 'غسل و کفن سروس (Ghusal & Kafan Preparation)',
+    sub: 'مرحومین کے لیے شرعی غسل، کفن کی تیاری، اشیاء کی فراہمی اور تدفین میں معاونت',
     helpTypeVal: 'غسل و کفن',
     photos: [
-      { url: 'https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=900&q=80', caption: 'شرعی کفن کا مکمل پیکیج اور لوازمات' },
-      { url: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=900&q=80', caption: 'غسلِ میت کا پاکیزہ اور شرعی انتظام' },
-      { url: 'https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=900&q=80', caption: 'میت گاڑی اور جنازہ گاہ تک منتقلی' },
-      { url: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=80', caption: 'غمزدہ خاندانوں کے ساتھ تدفین میں تعاون' },
-      { url: 'https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=900&q=80', caption: 'شریعت کے مطابق تجہیز و تکفین کی رہنمائی' },
-      { url: 'https://images.unsplash.com/photo-1516724562728-afc824a36e84?auto=format&fit=crop&w=900&q=80', caption: 'لاوارث میتوں کا مکمل شرعی انتظام' }
+      { url: 'https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=900&q=80', caption: '۱. مکمل شرعی کفن پیکٹ (کفن کا کپڑا، کافور، عطر، صابن، بیری کے پتے)' },
+      { url: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=900&q=80', caption: '۲. غسلِ میت کی تیاری (نیم گرم پانی، بیری کا جوشاندہ اور غسل کا تختہ)' },
+      { url: 'https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=900&q=80', caption: '۳. کفن کی کٹنگ و پیمائش (مرد کے لیے ۳ اور عورت کے لیے ۵ کپڑوں کی شرعی ترتیب)' },
+      { url: 'https://images.unsplash.com/photo-1516724562728-afc824a36e84?auto=format&fit=crop&w=900&q=80', caption: '۴. کفن پہنانے اور لپیٹنے کی شرعی ترتیب (پہلے قمیص، پھر ازار اور اوپر لفافہ)' },
+      { url: 'https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=900&q=80', caption: '۵. میت گاڑی کے ذریعے جنازہ گاہ تک باوقار منتقلی' },
+      { url: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=80', caption: '۶. نمازِ جنازہ، تدفین اور دعائے مغفرت میں مکمل معاونت' }
     ],
     body: `
-      <p><b>خدمتِ آخرت:</b> فوتگی کے وقت غمزدہ خاندانوں کے ساتھ مکمل تعاون، شرعی رہنمائی اور تجہیز و تکفین کے تمام لوازمات کی بلامعاوضہ فراہمی۔</p>
-      <ul style="margin:10px 20px">
-        <li>مکمل کفن پیکیج کی بلامعاوضہ فراہمی</li>
-        <li>شریعت کے مطابق غسلِ میت کا اہتمام</li>
-        <li>میت گاڑی اور تدفین میں ضروری معاونت</li>
-      </ul>
+      <div style="background:#f0fdf4;border:1.5px solid #86efac;border-radius:14px;padding:16px;margin-bottom:14px">
+        <h4 style="color:#166534;font-size:22px;margin-bottom:6px">📦 خیر اُمت کفن پیکیج میں شامل اشیاء (Kafan Kit):</h4>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:16px">
+          <span style="background:#fff;border:1px solid #bbf7d0;padding:3px 10px;border-radius:8px">🤍 سفید کفن کا کپڑا (اعلیٰ لٹھا)</span>
+          <span style="background:#fff;border:1px solid #bbf7d0;padding:3px 10px;border-radius:8px">🌿 بیری کے پتے اور عرقِ گلاب</span>
+          <span style="background:#fff;border:1px solid #bbf7d0;padding:3px 10px;border-radius:8px">🌸 خوشبودار کافور و عطر</span>
+          <span style="background:#fff;border:1px solid #bbf7d0;padding:3px 10px;border-radius:8px">🧼 غسل کا صابن اور کاٹن</span>
+          <span style="background:#fff;border:1px solid #bbf7d0;padding:3px 10px;border-radius:8px">🧵 سوت کی باندھنے والی ڈوریاں</span>
+          <span style="background:#fff;border:1px solid #bbf7d0;padding:3px 10px;border-radius:8px">🧤 غسل کے دستانے</span>
+        </div>
+      </div>
+
+      <h4 style="color:#075c3b;font-size:22px;margin-bottom:8px">📋 غسل و کفن کی شرعی ترتیب و مراحل:</h4>
+      <ol style="margin:8px 24px;font-size:18px;line-height:1.8">
+        <li><b>مرحلہ ۱ (غسلِ میت):</b> میت کو پردے کے ساتھ تختہ غسل پر لٹا کر استنجاء، مسنون وضو اور پھر بیری کے پتوں والے نیم گرم پانی سے شرعی طریقہ پر غسل دینا۔</li>
+        <li><b>مرحلہ ۲ (کفن کی ترتیب):</b> سب سے نیچے بڑا کپڑا (لفافہ)، اس کے اوپر ازار (تہبند) اور سب سے اوپر قمیص (کرتا) بچھایا جاتا ہے۔</li>
+        <li><b>مرحلہ ۳ (خوشبو و کافور):</b> میت کی پیشانی، ناک، دونوں ہاتھوں، گھٹنوں اور پاؤں (سجدہ کے اعضاء) پر کافور اور کفن پر عطر لگایا جاتا ہے۔</li>
+        <li><b>مرحلہ ۴ (کفن لپیٹنا):</b> پہلے قمیص پہنائی جاتی ہے، پھر بائیں طرف کا ازار دائیں کے نیچے اور اوپر سے لفافہ لپیٹ کر سر، پاؤں اور کمر پر ڈوریوں سے باندھا جاتا ہے۔</li>
+        <li><b>مرحلہ ۵ (جنازہ و تدفین):</b> میت گاڑی کے ذریعے احترام سے جنازہ گاہ اور قبرستان تک منتقلی اور تدفین میں شرعی رہنمائی۔</li>
+      </ol>
+      <p style="font-size:17px;color:#475569;margin-top:10px">💡 خیراُمہ ویلفیئر سوسائٹی یہ تمام خدمات بلامعاوضہ فی سبیل اللہ سرانجام دیتی ہے۔</p>
     `
   }
 };
@@ -1852,6 +1858,8 @@ function openSponsorModal(defaultService) {
     document.getElementById('spType').value = 'کمرشل واٹر فلٹر پلانٹ';
   } else if (defaultService === 'راشن') {
     document.getElementById('spType').value = 'مکمل راشن پیکیج اسپانسر شپ';
+  } else if (defaultService === 'غسل و کفن') {
+    document.getElementById('spType').value = 'غسل و کفن فنڈ اسپانسر شپ';
   }
   document.getElementById('sponsorSuccessBox').classList.add('hidden');
   document.getElementById('sponsorForm').reset();
