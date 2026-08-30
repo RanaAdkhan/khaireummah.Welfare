@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>خیراُمہ ویلفیئر سوسائٹی</title>
+
+<!-- Jameel Noori Nastaleeq: اسی فولڈر میں Jameel Noori Nastaleeq.ttf رکھیں -->
+<style>
+@font-face{
+  font-family:'Jameel Noori Nastaleeq';
+  src:url('Jameel Noori Nastaleeq.ttf') format('truetype');
+  font-display:swap;
+}
+:root{
+ --green:#075c3b; --dark:#033c26; --lime:#d8ff3e; --bg:#f3f7f4; --white:#fff;
+ --muted:#667085; --danger:#b42318;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:var(--bg);color:#17201b;
+ font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif;
+ font-size:20px;line-height:1.8;
+}
+button,input,select,textarea{font:inherit}
+.topbar{
+ position:sticky;top:0;z-index:20;background:rgba(7,92,59,.97);color:#fff;
+ display:flex;align-items:center;justify-content:space-between;padding:8px 5%;
+ box-shadow:0 2px 15px #0002
+}
+.brand{font-size:27px;font-weight:bold;line-height:1.2}
+.brand small{display:block;font-size:14px;opacity:.85}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.nav button{background:transparent;border:0;color:#fff;padding:7px 12px;cursor:pointer}
+.hero{
+ min-height:390px;padding:65px 7%;color:#fff;text-align:center;
+ background:linear-gradient(135deg,#03452e,#0b7850);
+ display:flex;flex-direction:column;align-items:center;justify-content:center
+}
+.hero h1{font-size:48px;margin:0}.hero p{max-width:760px;font-size:24px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn{
+ border:0;border-radius:14px;padding:12px 24px;cursor:pointer;font-weight:bold;
+ font-size:19px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px
+}
+.btn-primary{background:var(--lime);color:#143326}
+.btn-white{background:#fff;color:var(--green)}
+.btn-green{background:var(--green);color:#fff}
+.btn-outline{background:transparent;border:1px solid var(--green);color:var(--green)}
+.container{width:min(1120px,92%);margin:42px auto}
+.section-title{text-align:center;color:var(--green);font-size:35px;margin:0 0 25px}
+.section-sub{text-align:center;color:var(--muted);margin-top:-15px;margin-bottom:25px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{
+ background:#fff;border-radius:18px;padding:22px;box-shadow:0 8px 28px #0b392011;
+ border:1px solid #e9efeb
+}
+.service{text-align:center;cursor:pointer;transition:.2s}
+.service:hover{transform:translateY(-5px)}
+.icon{font-size:42px}.service h3{margin:5px 0;color:var(--green);font-size:26px}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.quick .card{cursor:pointer;text-align:center}
+.contact-box{background:var(--green);color:#fff;border-radius:22px;padding:30px;text-align:center}
+.phone{font-size:34px;color:var(--lime);direction:ltr;font-family:Arial,sans-serif;font-weight:bold}
+.form-wrap{background:#fff;border-radius:22px;padding:28px;box-shadow:0 8px 28px #0b392011}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.full{grid-column:1/-1}
+label{color:var(--green);font-weight:bold}
+input,select,textarea{
+ width:100%;padding:11px 14px;border:1px solid #d7e0da;border-radius:12px;background:#fff;
+ outline:none;min-height:48px;font-size:18px
+}
+textarea{min-height:115px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #075c3b14}
+.hidden{display:none!important}
+.success{background:#e9f8ed;border:1px solid #a9d8b3;padding:18px;border-radius:14px;color:#075c3b;margin-top:18px}
+.notice-list .notice{padding:14px;border-bottom:1px solid #edf1ee}
+.badge{display:inline-block;background:#e8f5ed;color:var(--green);padding:2px 12px;border-radius:999px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.gallery div{height:145px;border-radius:16px;background:linear-gradient(135deg,#dff1e5,#b7d9c1);display:flex;align-items:center;justify-content:center;color:var(--green)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{border:1px solid #d8e3dc;background:#fff;padding:9px 15px;border-radius:10px;cursor:pointer}
+.tabs button.active{background:var(--green);color:#fff}
+footer{background:var(--dark);color:#fff;padding:35px 6%;text-align:center;margin-top:50px}
+.modal{
+ position:fixed;inset:0;background:#0008;z-index:50;display:none;align-items:center;justify-content:center;padding:15px
+}
+.modal.show{display:flex}.modal-box{background:#fff;border-radius:20px;padding:25px;width:min(600px,100%);max-height:90vh;overflow:auto}
+.close{float:left;border:0;background:#eee;border-radius:9px;padding:5px 12px;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px;direction:rtl}
+th,td{padding:8px;border-bottom:1px solid #e5e7eb;text-align:right}
+@media(max-width:700px){
+ .topbar{display:block;text-align:center}.nav{justify-content:center}.hero h1{font-size:36px}
+ .form-grid,.quick{grid-template-columns:1fr}.full{grid-column:auto}.brand{font-size:24px}
+ body{font-size:18px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">خیراُمہ ویلفیئر سوسائٹی <small>خدمتِ انسانیت — ہمارا عزم</small></div>
+  <nav class="nav">
+    <button onclick="go('home')">ہوم</button>
+    <button onclick="go('services')">خدمات</button>
+    <button onclick="go('request')">مدد کی درخواست</button>
+    <button onclick="go('donate')">عطیہ</button>
+    <button onclick="go('volunteer')">رضاکار</button>
+    <button onclick="go('contact')">رابطہ</button>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+ <h1>خیراُمہ ویلفیئر سوسائٹی</h1>
+ <p>ضرورت مندوں کی مدد، انسانیت کی خدمت اور معاشرے میں امید پیدا کرنے کے لیے ہمارا سفر جاری ہے۔</p>
+ <div class="hero-actions">
+  <a class="btn btn-primary" href="tel:03047809156">📞 رابطہ کریں — 03047809156</a>
+  <button class="btn btn-white" onclick="go('request')">📝 مدد کے لیے درخواست کریں</button>
+ </div>
+</section>
+
+<section class="container" id="services">
+ <h2 class="section-title">ہماری خدمات</h2>
+ <p class="section-sub">ضرورت کے مطابق مدد کے لیے متعلقہ سروس منتخب کریں</p>
+ <div class="grid">
+  <div class="card service" onclick="chooseHelp('راشن')"><div class="icon">🥘</div><h3>راشن</h3><p>ضرورت مند خاندانوں کے لیے راشن</p></div>
+  <div class="card service" onclick="chooseHelp('تعلیم')"><div class="icon">📚</div><h3>تعلیم</h3><p>تعلیمی معاونت اور سہولیات</p></div>
+  <div class="card service" onclick="chooseHelp('صحت / علاج')"><div class="icon">🏥</div><h3>صحت</h3><p>طبی مدد اور علاج</p></div>
+  <div class="card service" onclick="chooseHelp('صاف پانی')"><div class="icon">💧</div><h3>صاف پانی</h3><p>صاف پانی کے فلاحی منصوبے</p></div>
+  <div class="card service" onclick="chooseHelp('ایمبولینس')"><div class="icon">🚑</div><h3>ایمبولینس</h3><p>ضروری صورتحال میں مدد</p></div>
+  <div class="card service" onclick="chooseHelp('غسل و کفن')"><div class="icon">🤲</div><h3>غسل و کفن</h3><p>ضروری تعاون اور رہنمائی</p></div>
+ </div>
+</section>
+
+<section class="container">
+ <div class="quick">
+  <div class="card" onclick="go('request')"><div class="icon">📝</div><h3>مدد کی درخواست</h3><p>اپنی معلومات درج کر کے درخواست جمع کروائیں</p></div>
+  <div class="card" onclick="go('donate')"><div class="icon">❤️</div><h3>عطیہ کریں</h3><p>انسانیت کی خدمت میں اپنا حصہ ڈالیں</p></div>
+ </div>
+</section>
+
+<section class="container" id="request">
+ <h2 class="section-title">مدد کے لیے درخواست کریں</h2>
+ <div class="form-wrap">
+  <form id="helpForm">
+   <div class="form-grid">
+    <div><label>پورا نام *</label><input id="name" required placeholder="اپنا پورا نام لکھیں"></div>
+    <div><label>موبائل نمبر *</label><input id="phone" required type="tel" placeholder="03001234567"></div>
+    <div><label>ای میل</label><input id="email" type="email" placeholder="example@email.com"></div>
+    <div><label>شہر / علاقہ *</label><input id="city" required placeholder="شہر یا علاقہ"></div>
+    <div class="full"><label>مکمل پتہ *</label><textarea id="address" required placeholder="اپنا مکمل پتہ لکھیں"></textarea></div>
+    <div><label>مدد کی قسم *</label>
+      <select id="helpType" required>
+       <option value="">منتخب کریں</option><option>راشن</option><option>تعلیم</option><option>صحت / علاج</option>
+       <option>صاف پانی</option><option>ایمبولینس</option><option>غسل و کفن</option><option>دیگر</option>
+      </select>
+    </div>
+    <div><label>درخواست کی ترجیح</label><select id="priority"><option>عام</option><option>فوری</option></select></div>
+    <div class="full"><label>مسئلے کی تفصیل *</label><textarea id="problem" required placeholder="اپنی درخواست کی تفصیل لکھیں"></textarea></div>
+    <div class="full"><button class="btn btn-green" type="submit" style="width:100%">📩 درخواست جمع کروائیں</button></div>
+   </div>
+  </form>
+  <div id="success" class="success hidden"></div>
+ </div>
+</section>
+
+<section class="container" id="track">
+ <h2 class="section-title">اپنی درخواست ٹریک کریں</h2>
+ <div class="form-wrap">
+  <div class="form-grid">
+   <div><label>Request ID</label><input id="trackId" placeholder="مثال: KWS-123456"></div>
+   <div style="display:flex;align-items:end"><button class="btn btn-green" onclick="trackRequest()">اسٹیٹس دیکھیں</button></div>
+  </div>
+  <div id="trackResult"></div>
+ </div>
+</section>
+
+<section class="container" id="donate">
+ <h2 class="section-title">عطیہ کریں</h2>
+ <div class="grid">
+  <div class="card"><h3>زکوٰۃ</h3><button class="btn btn-green" onclick="openDonate('زکوٰۃ')">عطیہ کریں</button></div>
+  <div class="card"><h3>صدقہ</h3><button class="btn btn-green" onclick="openDonate('صدقہ')">عطیہ کریں</button></div>
+  <div class="card"><h3>راشن فنڈ</h3><button class="btn btn-green" onclick="openDonate('راشن فنڈ')">عطیہ کریں</button></div>
+  <div class="card"><h3>تعلیم فنڈ</h3><button class="btn btn-green" onclick="openDonate('تعلیم فنڈ')">عطیہ کریں</button></div>
+ </div>
+</section>
+
+<section class="container" id="volunteer">
+ <h2 class="section-title">رضاکار بنیں</h2>
+ <div class="form-wrap">
+  <form id="volunteerForm" class="form-grid">
+   <div><label>نام *</label><input required id="vname"></div>
+   <div><label>موبائل نمبر *</label><input required id="vphone"></div>
+   <div><label>شہر *</label><input required id="vcity"></div>
+   <div><label>آپ کی مہارت</label><input id="vskill" placeholder="مثلاً: میڈیکل، ڈرائیونگ، تعلیم"></div>
+   <div class="full"><button class="btn btn-green" style="width:100%">🤝 رضاکار کے طور پر رجسٹر کریں</button></div>
+  </form>
+  <div id="volunteerSuccess" class="success hidden"></div>
+ </div>
+</section>
+
+<section class="container">
+ <h2 class="section-title">تازہ اعلانات</h2>
+ <div class="card notice-list" id="notices">
+  <div class="notice"><span class="badge">اعلان</span> خیراُمہ ویلفیئر سوسائٹی کی فلاحی سرگرمیوں میں خوش آمدید۔</div>
+ </div>
+</section>
+
+<section class="container">
+ <h2 class="section-title">فلاحی سرگرمیاں</h2>
+ <div class="gallery">
+  <div>📦 راشن کی تقسیم</div><div>📚 تعلیمی معاونت</div><div>🏥 طبی خدمت</div>
+  <div>💧 صاف پانی</div><div>🤝 کمیونٹی سروس</div><div>❤️ انسانیت کی خدمت</div>
+ </div>
+</section>
+
+<section class="container" id="contact">
+ <div class="contact-box">
+  <h2>ہم سے رابطہ کریں</h2>
+  <p>معلومات، رہنمائی یا مدد کے لیے رابطہ کریں</p>
+  <div class="phone">03047809156</div>
+  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+   <a class="btn btn-primary" href="tel:03047809156">📞 ابھی کال کریں</a>
+   <a class="btn btn-white" href="https://wa.me/923047809156" target="_blank">💬 WhatsApp</a>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <h2>خیراُمہ ویلفیئر سوسائٹی</h2>
+ <p>خدمتِ انسانیت — ہمارا عزم، ہماری پہچان</p>
+ <div class="phone">03047809156</div>
+ <button class="btn btn-primary" onclick="openAdmin()">🔐 Admin Panel</button>
+</footer>
+
+<div class="modal" id="donateModal">
+ <div class="modal-box"><button class="close" onclick="closeModal('donateModal')">بند</button>
+ <h2>عطیہ کریں</h2><p id="donateTypeText"></p>
+ <form id="donateForm">
+  <label>نام</label><input id="dname" required>
+  <label>رقم (روپے)</label><input id="damount" type="number" required>
+  <label>موبائل نمبر</label><input id="dphone" required>
+  <br><button class="btn btn-green" style="width:100%">عطیہ کی درخواست محفوظ کریں</button>
+ </form><div id="donateSuccess" class="success hidden"></div>
+ </div>
+</div>
+
+<div class="modal" id="adminModal">
+ <div class="modal-box"><button class="close" onclick="closeModal('adminModal')">بند</button>
+ <div id="adminLogin">
+  <h2>Admin Login</h2>
+  <p>ڈیمو پاس ورڈ: <b>admin123</b></p>
+  <input id="adminPass" type="password" placeholder="پاس ورڈ">
+  <br><button class="btn btn-green" onclick="adminLogin()">Login</button>
+ </div>
+ <div id="adminPanel" class="hidden">
+  <h2>Admin Dashboard</h2>
+  <div class="tabs">
+   <button class="active" onclick="showAdmin('requests',this)">درخواستیں</button>
+   <button onclick="showAdmin('donations',this)">عطیات</button>
+   <button onclick="showAdmin('volunteers',this)">رضاکار</button>
+  </div>
+  <div id="adminContent"></div>
+ </div>
+ </div>
+</div>
+
+<script>
+const STORE={requests:'kws_requests',donations:'kws_donations',volunteers:'kws_volunteers'};
+const get=(k)=>JSON.parse(localStorage.getItem(k)||'[]');
+const set=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+function chooseHelp(type){document.getElementById('helpType').value=type;go('request')}
+function id(){return 'KWS-'+Math.floor(100000+Math.random()*900000)}
+document.getElementById('helpForm').addEventListener('submit',e=>{
+ e.preventDefault(); const rid=id();
+ const item={id:rid,status:'Pending',date:new Date().toLocaleString(),name:name.value,phone:phone.value,email:email.value,city:city.value,address:address.value,type:helpType.value,priority:priority.value,problem:problem.value};
+ const a=get(STORE.requests);a.unshift(item);set(STORE.requests,a);e.target.reset();
+ const s=document.getElementById('success');s.classList.remove('hidden');
+ s.innerHTML=`<h3>✅ درخواست کامیابی سے جمع ہو گئی!</h3><p>آپ کی درخواست کا نمبر:</p><h2 dir="ltr">${rid}</h2><p>خیراُمہ ویلفیئر سوسائٹی کی ٹیم جلد رابطہ کرے گی۔</p>`;
+});
+function trackRequest(){
+ const x=document.getElementById('trackId').value.trim().toUpperCase();
+ const r=get(STORE.requests).find(v=>v.id===x), out=document.getElementById('trackResult');
+ out.innerHTML=r?`<div class="success"><b>Request ID:</b> ${r.id}<br><b>سروس:</b> ${r.type}<br><b>اسٹیٹس:</b> ${r.status}</div>`:`<div class="success" style="color:#b42318;background:#fff1f0">یہ Request ID نہیں ملی۔</div>`;
+}
+let selectedDonate='';
+function openDonate(t){selectedDonate=t;donateTypeText.textContent='منتخب کردہ مد: '+t;document.getElementById('donateModal').classList.add('show')}
+function closeModal(x){document.getElementById(x).classList.remove('show')}
+document.getElementById('donateForm').addEventListener('submit',e=>{
+ e.preventDefault();const a=get(STORE.donations);a.unshift({type:selectedDonate,name:dname.value,amount:damount.value,phone:dphone.value,date:new Date().toLocaleString()});set(STORE.donations,a);e.target.reset();donateSuccess.classList.remove('hidden');donateSuccess.textContent='آپ کی عطیہ درخواست محفوظ ہو گئی ہے۔ شکریہ!';
+});
+document.getElementById('volunteerForm').addEventListener('submit',e=>{
+ e.preventDefault();const a=get(STORE.volunteers);a.unshift({name:vname.value,phone:vphone.value,city:vcity.value,skill:vskill.value,date:new Date().toLocaleString()});set(STORE.volunteers,a);e.target.reset();volunteerSuccess.classList.remove('hidden');volunteerSuccess.textContent='آپ کی رضاکار رجسٹریشن محفوظ ہو گئی ہے۔ شکریہ!';
+});
+function openAdmin(){document.getElementById('adminModal').classList.add('show')}
+function adminLogin(){if(adminPass.value==='admin123'){adminLogin.classList.add('hidden');adminPanel.classList.remove('hidden');renderAdmin('requests')}else alert('غلط پاس ورڈ')}
+function showAdmin(t,b){document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderAdmin(t)}
+function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderAdmin(t){
+ let data,cols;
+ if(t==='requests'){data=get(STORE.requests);cols=['id','name','phone','city','type','status'];}
+ if(t==='donations'){data=get(STORE.donations);cols=['type','name','amount','phone','date'];}
+ if(t==='volunteers'){data=get(STORE.volunteers);cols=['name','phone','city','skill','date'];}
+ adminContent.innerHTML=`<p><b>کل ریکارڈ: ${data.length}</b></p><div style="overflow:auto"><table><thead><tr>${cols.map(c=>'<th>'+c+'</th>').join('')}</tr></thead><tbody>${data.map(r=>'<tr>'+cols.map(c=>'<td>'+esc(r[c])+'</td>').join('')+'</tr>').join('')||'<tr><td colspan="'+cols.length+'">ابھی کوئی ریکارڈ موجود نہیں۔</td></tr>'}</tbody></table></div>`;
+}
+</script>
+</body>
+</html>
