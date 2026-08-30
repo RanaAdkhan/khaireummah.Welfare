@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <title>خیراُمہ ویلفیئر سوسائٹی — خدمتِ انسانیت</title>
 
+<!-- PWA Manifest & App Icons -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#075c3b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="خیراُمہ">
+<link rel="apple-touch-icon" href="assets/images/logo.png">
+
 <!-- Fonts: Jameel Noori Nastaleeq Local + Google Noto Nastaliq Urdu Online Fallback -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -123,7 +131,7 @@ button, input, select, textarea {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
 }
 
 .brand-wrapper {
@@ -149,6 +157,34 @@ button, input, select, textarea {
   font-weight: 700;
   line-height: 1.15;
   white-space: nowrap;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* App Download / Install Button in Header */
+.install-app-btn {
+  background: var(--lime);
+  color: #083421;
+  border: none;
+  border-radius: 10px;
+  padding: 6px 14px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.install-app-btn:hover {
+  background: var(--lime-hover);
+  transform: translateY(-1px);
 }
 
 .mobile-nav-toggle {
@@ -317,7 +353,7 @@ button, input, select, textarea {
   font-size: 21px;
 }
 
-/* --- 🌟 SCROLL REVEAL (جیسے جیسے اوپر کریں ڈبے اٹھتے آئیں) --- */
+/* --- 🌟 SCROLL REVEAL ANIMATION --- */
 .reveal-box {
   opacity: 0;
   transform: translateY(45px);
@@ -329,112 +365,165 @@ button, input, select, textarea {
   transform: translateY(0);
 }
 
-/* Services Grid: Desktop 3 cols, Tablet 2 cols, Mobile 1 col (ایک کے بعد دوسرا) */
+/* --- 🎨 DISTINCT COLOR & LARGE IMAGE STYLING FOR EACH BOX --- */
 .services-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 24px;
+  gap: 26px;
 }
 
 .service-box {
-  background: #ffffff;
-  border-radius: 20px;
-  padding: 22px;
-  border: 1.5px solid var(--border);
-  box-shadow: 0 6px 20px rgba(7, 92, 59, 0.06);
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
   cursor: pointer;
   overflow: hidden;
-  transition: all 0.35s ease;
+  transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   position: relative;
-}
-.service-box::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, var(--green-primary), var(--lime));
-  opacity: 0;
-  transition: opacity 0.3s ease;
+  border: 2px solid transparent;
 }
 .service-box:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 16px 36px rgba(7, 92, 59, 0.16);
-  border-color: #8ed4b1;
+  transform: translateY(-8px) scale(1.015);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.16);
 }
-.service-box:hover::before { opacity: 1; }
 
+/* 1. Ration Box (Amber / Gold Theme) */
+.box-ration {
+  background: linear-gradient(180deg, #fffbf2 0%, #ffffff 100%);
+  border-color: #fde68a;
+  border-top: 7px solid #d97706;
+}
+.box-ration .service-badge { background: #d97706; color: #fff; }
+.box-ration .service-img-wrap { background: #fef3c7; border: 1px solid #fde68a; }
+.box-ration h3 { color: #92400e; }
+.box-ration .service-action-hint { color: #b45309; }
+
+/* 2. Education Box (Royal Sapphire Blue Theme) */
+.box-education {
+  background: linear-gradient(180deg, #f4f8ff 0%, #ffffff 100%);
+  border-color: #bfdbfe;
+  border-top: 7px solid #2563eb;
+}
+.box-education .service-badge { background: #2563eb; color: #fff; }
+.box-education .service-img-wrap { background: #dbeafe; border: 1px solid #bfdbfe; }
+.box-education h3 { color: #1e40af; }
+.box-education .service-action-hint { color: #1d4ed8; }
+
+/* 3. Dispensary Box (Medical Red Theme) */
+.box-dispensary {
+  background: linear-gradient(180deg, #fff5f5 0%, #ffffff 100%);
+  border-color: #fecaca;
+  border-top: 7px solid #dc2626;
+}
+.box-dispensary .service-badge { background: #dc2626; color: #fff; }
+.box-dispensary .service-img-wrap { background: #fee2e2; border: 1px solid #fecaca; }
+.box-dispensary h3 { color: #991b1b; }
+.box-dispensary .service-action-hint { color: #b91c1c; }
+
+/* 4. Water Filter Box (Aqua Cyan Theme) */
+.box-water {
+  background: linear-gradient(180deg, #f0faff 0%, #ffffff 100%);
+  border-color: #bae6fd;
+  border-top: 7px solid #0284c7;
+}
+.box-water .service-badge { background: #0284c7; color: #fff; }
+.box-water .service-img-wrap { background: #e0f2fe; border: 1px solid #bae6fd; }
+.box-water h3 { color: #0369a1; }
+.box-water .service-action-hint { color: #0284c7; }
+
+/* 5. Ambulance Box (Rescue Orange Theme) */
+.box-ambulance {
+  background: linear-gradient(180deg, #fff7ed 0%, #ffffff 100%);
+  border-color: #fed7aa;
+  border-top: 7px solid #ea580c;
+}
+.box-ambulance .service-badge { background: #ea580c; color: #fff; }
+.box-ambulance .service-img-wrap { background: #ffedd5; border: 1px solid #fed7aa; }
+.box-ambulance h3 { color: #9a3412; }
+.box-ambulance .service-action-hint { color: #c2410c; }
+
+/* 6. Ghusal & Kafan Box (Serene Emerald Green Theme) */
+.box-ghusal {
+  background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%);
+  border-color: #bbf7d0;
+  border-top: 7px solid #059669;
+}
+.box-ghusal .service-badge { background: #059669; color: #fff; }
+.box-ghusal .service-img-wrap { background: #dcfce7; border: 1px solid #bbf7d0; }
+.box-ghusal h3 { color: #166534; }
+.box-ghusal .service-action-hint { color: #059669; }
+
+/* --- 🖼️ LARGER, HIGH-PROMINENCE SERVICE IMAGE CONTAINER --- */
 .service-img-wrap {
   width: 100%;
-  height: 160px;
-  background: #f4f8f5;
-  border-radius: 14px;
+  height: 220px;
+  border-radius: 18px;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 14px;
-  border: 1px solid #e3ede7;
+  margin-bottom: 16px;
   position: relative;
+  padding: 10px;
 }
 .service-img-wrap img {
-  max-width: 88%;
-  max-height: 82%;
+  max-width: 95%;
+  max-height: 92%;
+  width: auto;
+  height: auto;
   object-fit: contain;
-  transition: transform 0.35s ease;
+  transition: transform 0.4s ease;
+  filter: drop-shadow(0 6px 12px rgba(0,0,0,0.12));
 }
 .service-box:hover .service-img-wrap img {
-  transform: scale(1.08);
+  transform: scale(1.1);
 }
 .service-badge {
   position: absolute;
-  top: 8px;
-  right: 8px;
-  background: rgba(7, 92, 59, 0.92);
-  color: var(--lime);
-  font-size: 12px;
+  top: 10px;
+  right: 10px;
+  font-size: 13px;
   font-family: 'Plus Jakarta Sans', Arial, sans-serif;
   font-weight: 700;
-  padding: 2px 10px;
+  padding: 3px 12px;
   border-radius: 999px;
 }
 .photo-count-badge {
   position: absolute;
-  bottom: 8px;
-  left: 8px;
+  bottom: 10px;
+  left: 10px;
   background: rgba(1, 34, 20, 0.85);
   color: #fff;
-  font-size: 12px;
+  font-size: 13px;
   font-family: 'Plus Jakarta Sans', Arial, sans-serif;
-  padding: 2px 8px;
-  border-radius: 6px;
+  padding: 3px 10px;
+  border-radius: 8px;
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
 }
 
 .service-info h3 {
-  color: var(--green-primary);
-  font-size: 26px;
-  margin-bottom: 6px;
+  font-size: 28px;
+  margin-bottom: 8px;
   line-height: 1.3;
 }
 .service-info p {
   color: var(--text-muted);
-  font-size: 18px;
+  font-size: 19px;
   line-height: 1.6;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 .service-action-hint {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-top: 10px;
-  border-top: 1px solid #edf4f0;
-  font-size: 16px;
-  color: var(--green-light);
+  padding-top: 12px;
+  border-top: 1px solid rgba(0,0,0,0.06);
+  font-size: 17px;
   font-weight: bold;
 }
 
@@ -659,7 +748,7 @@ input:focus, select:focus, textarea:focus {
 }
 .close-modal-btn:hover { background: #e0eae4; color: var(--danger); }
 
-/* --- 📸 AUTOMATIC SLIDESHOW GALLERY (خود بخود چلنے والی تصاویر) --- */
+/* Auto-Slide Gallery */
 .gallery-container {
   margin: 15px 0 18px;
   border-radius: 16px;
@@ -764,12 +853,32 @@ input:focus, select:focus, textarea:focus {
   object-fit: cover;
 }
 
-/* Modal Action Split: Need Help vs Sponsor */
 .modal-actions-split {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
   margin-top: 16px;
+}
+
+/* Floating Install App Badge for Mobile */
+.floating-install-pill {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 99;
+  background: #075c3b;
+  color: var(--lime);
+  border: 2px solid var(--lime);
+  padding: 10px 18px;
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  animation: pulse 2.5s infinite;
 }
 
 /* Table Styling */
@@ -856,9 +965,7 @@ footer p { opacity: 0.85; font-size: 19px; }
    📱 ULTRA-RESPONSIVE MOBILE STYLES (1 Card Per Row)
    ========================================================= */
 @media (max-width: 768px) {
-  .mobile-nav-toggle {
-    display: flex;
-  }
+  .mobile-nav-toggle { display: flex; }
   .nav-links {
     display: none;
     width: 100%;
@@ -870,42 +977,29 @@ footer p { opacity: 0.85; font-size: 19px; }
     margin-top: 10px;
     box-shadow: 0 8px 25px rgba(0,0,0,0.3);
   }
-  .nav-links.show-mobile {
-    display: flex;
-  }
+  .nav-links.show-mobile { display: flex; }
   .nav-links button {
     text-align: right;
     padding: 10px 14px;
     border-bottom: 1px solid rgba(255,255,255,0.08);
   }
-  .nav-links button:last-child {
-    border-bottom: none;
-  }
+  .nav-links button:last-child { border-bottom: none; }
 
-  .topbar-container {
-    flex-wrap: wrap;
-  }
-  .brand-title {
-    font-size: 22px;
-  }
-  .hero {
-    padding: 30px 4% 40px;
-  }
-  .hero h1 {
-    font-size: 32px;
-  }
-  .hero p.tagline {
-    font-size: 19px;
-  }
-  .phone-display {
-    font-size: 28px;
-  }
+  .topbar-container { flex-wrap: wrap; }
+  .brand-title { font-size: 22px; }
+  .hero { padding: 30px 4% 40px; }
+  .hero h1 { font-size: 32px; }
+  .hero p.tagline { font-size: 19px; }
+  .phone-display { font-size: 28px; }
   
-  /* Strictly 1 Card Per Row on Mobile */
+  /* 1 Card per row on Mobile */
   .services-grid, .quick-grid, .dual-option-banner, .form-grid, .modal-actions-split {
     grid-template-columns: 1fr !important;
   }
   
+  .service-img-wrap {
+    height: 200px;
+  }
   .main-photo-view {
     height: 220px;
   }
@@ -921,6 +1015,7 @@ footer p { opacity: 0.85; font-size: 19px; }
   .section-title { font-size: 28px; }
   .section-sub { font-size: 18px; }
   .form-wrap, .modal-box { padding: 18px 14px; }
+  .service-img-wrap { height: 180px; }
   .main-photo-view { height: 190px; }
 }
 </style>
@@ -945,8 +1040,12 @@ footer p { opacity: 0.85; font-size: 19px; }
       <img src="assets/images/logo.png" alt="Khair-e-Ummah Logo" class="brand-logo">
       <div class="brand-title">خیراُمہ ویلفیئر سوسائٹی</div>
     </a>
-    
-    <button class="mobile-nav-toggle" onclick="toggleMobileMenu()" aria-label="Toggle Navigation">☰</button>
+
+    <div class="topbar-actions">
+      <!-- 📲 Direct PWA App Download/Install Trigger -->
+      <button class="install-app-btn" onclick="triggerPWAInstall()">📲 ایپ انسٹال کریں</button>
+      <button class="mobile-nav-toggle" onclick="toggleMobileMenu()" aria-label="Toggle Navigation">☰</button>
+    </div>
 
     <nav class="nav-links" id="navLinks">
       <button onclick="navGo('home')">ہوم</button>
@@ -978,11 +1077,17 @@ footer p { opacity: 0.85; font-size: 19px; }
 
     <div class="hero-actions">
       <a class="btn btn-primary" href="tel:03001582792">📞 ہیلپ لائن: 0300-1582792</a>
-      <button class="btn btn-white" onclick="go('request')">📝 مدد کے لیے درخواست دیں</button>
+      <button class="btn btn-white" onclick="triggerPWAInstall()">📲 موبائل ایپ ڈاؤنلوڈ کریں</button>
       <button class="btn btn-gold" onclick="openSponsorModal('واٹر فلٹر پلانٹ')">💧 فلٹر پلانٹ لگوائیں / اسپانسر کریں</button>
     </div>
   </div>
 </section>
+
+<!-- Floating Mobile Quick App Install Pill -->
+<div class="floating-install-pill" onclick="triggerPWAInstall()">
+  <span>📲</span>
+  <span>ایپ ڈاؤنلوڈ کریں</span>
+</div>
 
 <!-- Quick Action Shortcuts -->
 <div class="container" style="margin-top:-25px">
@@ -1000,15 +1105,15 @@ footer p { opacity: 0.85; font-size: 19px; }
   </div>
 </div>
 
-<!-- Services Section with Individual Scroll-Reveal Animated Boxes & Automatic Photo Sliders -->
+<!-- Services Section with Individual Distinctly Colored Animated Boxes & Large Prominent Images -->
 <section class="container" id="services">
   <h2 class="section-title">ہماری بنیادی خدمات و شعبہ جات</h2>
   <p class="section-sub">کسی بھی ڈبے پر کلک کریں تاکہ خودکار تصاویر اور تفصیلات دیکھ سکیں</p>
   
   <div class="services-grid">
     
-    <!-- 1. Ration -->
-    <div class="service-box reveal-box" onclick="openServiceDetail('ration')">
+    <!-- 1. Ration (Amber/Gold Color Box) -->
+    <div class="service-box box-ration reveal-box" onclick="openServiceDetail('ration')">
       <div>
         <div class="service-img-wrap">
           <span class="service-badge">Ration</span>
@@ -1026,8 +1131,8 @@ footer p { opacity: 0.85; font-size: 19px; }
       </div>
     </div>
 
-    <!-- 2. Education -->
-    <div class="service-box reveal-box" onclick="openServiceDetail('education')">
+    <!-- 2. Education (Sapphire Blue Color Box) -->
+    <div class="service-box box-education reveal-box" onclick="openServiceDetail('education')">
       <div>
         <div class="service-img-wrap">
           <span class="service-badge">Education</span>
@@ -1045,8 +1150,8 @@ footer p { opacity: 0.85; font-size: 19px; }
       </div>
     </div>
 
-    <!-- 3. Dispensary -->
-    <div class="service-box reveal-box" onclick="openServiceDetail('dispensary')">
+    <!-- 3. Dispensary (Medical Red Color Box) -->
+    <div class="service-box box-dispensary reveal-box" onclick="openServiceDetail('dispensary')">
       <div>
         <div class="service-img-wrap">
           <span class="service-badge">Dispensary</span>
@@ -1064,8 +1169,8 @@ footer p { opacity: 0.85; font-size: 19px; }
       </div>
     </div>
 
-    <!-- 4. Water Filter -->
-    <div class="service-box reveal-box" onclick="openServiceDetail('water')">
+    <!-- 4. Water Filter (Aqua Cyan Color Box) -->
+    <div class="service-box box-water reveal-box" onclick="openServiceDetail('water')">
       <div>
         <div class="service-img-wrap">
           <span class="service-badge">Water Filter</span>
@@ -1083,8 +1188,8 @@ footer p { opacity: 0.85; font-size: 19px; }
       </div>
     </div>
 
-    <!-- 5. Ambulance -->
-    <div class="service-box reveal-box" onclick="openServiceDetail('ambulance')">
+    <!-- 5. Ambulance (Rescue Orange Color Box) -->
+    <div class="service-box box-ambulance reveal-box" onclick="openServiceDetail('ambulance')">
       <div>
         <div class="service-img-wrap">
           <span class="service-badge">Ambulance</span>
@@ -1102,8 +1207,8 @@ footer p { opacity: 0.85; font-size: 19px; }
       </div>
     </div>
 
-    <!-- 6. Ghusal & Kafan -->
-    <div class="service-box reveal-box" onclick="openServiceDetail('ghusal')">
+    <!-- 6. Ghusal & Kafan (Serene Emerald Green Color Box) -->
+    <div class="service-box box-ghusal reveal-box" onclick="openServiceDetail('ghusal')">
       <div>
         <div class="service-img-wrap">
           <span class="service-badge">Ghusal &amp; Kafan</span>
@@ -1332,7 +1437,6 @@ footer p { opacity: 0.85; font-size: 19px; }
 
     <div id="serviceModalBody" style="font-size:18px;line-height:1.75;color:var(--text-main);margin-bottom:20px"></div>
     
-    <!-- Dual Action Buttons in Modal (Need Help vs Sponsor/Install) -->
     <div class="modal-actions-split">
       <button class="btn btn-green" id="serviceModalRequestBtn">📝 مجھے مدد کی ضرورت ہے</button>
       <button class="btn btn-gold" id="serviceModalSponsorBtn">🏗️ میں لگوانا / اسپانسر کرنا چاہتا ہوں</button>
@@ -1340,7 +1444,29 @@ footer p { opacity: 0.85; font-size: 19px; }
   </div>
 </div>
 
-<!-- 🏗️ Dedicated Sponsor & Plant Installation Modal (فلٹر پلانٹ / پروجیکٹ لگوانا) -->
+<!-- 📲 Dedicated App Download & Install Modal -->
+<div class="modal" id="installAppModal">
+  <div class="modal-box">
+    <button class="close-modal-btn" onclick="closeModal('installAppModal')">✕</button>
+    <div style="text-align:center;margin-bottom:15px">
+      <img src="assets/images/logo.png" alt="Logo" style="width:75px;height:75px;border-radius:50%;margin-bottom:8px">
+      <h2 style="color:var(--green-primary);font-size:28px">خیراُمہ ایپ انسٹال کریں</h2>
+      <p style="color:var(--text-muted)">اپنے موبائل پر ایپ انسٹال کر کے آف لائن اور تیز ترین استعمال کریں</p>
+    </div>
+
+    <div style="background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:16px;padding:20px;margin-bottom:20px;text-align:right">
+      <h4 style="color:var(--green-primary);margin-bottom:10px">📱 موبائل پر انسٹال کرنے کا آسان طریقہ:</h4>
+      <p><b>Android (Chrome):</b> نیچے دیے گئے بٹن پر کلک کریں یا اوپر دائیں کونے میں تین نقطوں (⋮) پر کلک کر کے <b>"Install App"</b> یا <b>"Add to Home screen"</b> منتخب کریں۔</p>
+      <p style="margin-top:8px"><b>iPhone (Safari):</b> نیچے دیے گئے شیئر بٹن (Share ⎘) پر کلک کریں اور <b>"Add to Home Screen ➕"</b> دبائیں۔</p>
+    </div>
+
+    <button class="btn btn-green" onclick="executePWAInstallPrompt()" style="width:100%;font-size:21px">
+      📲 ابھی ایپ انسٹال کریں (Install Now)
+    </button>
+  </div>
+</div>
+
+<!-- 🏗️ Dedicated Sponsor & Plant Installation Modal -->
 <div class="modal" id="sponsorModal">
   <div class="modal-box">
     <button class="close-modal-btn" onclick="closeModal('sponsorModal')">✕</button>
@@ -1443,7 +1569,44 @@ footer p { opacity: 0.85; font-size: 19px; }
 
 <!-- JavaScript Integration Engine -->
 <script>
-// --- 🌟 IntersectionObserver for Scroll Reveal (جیسے جیسے اوپر کریں ڈبے اٹھتے آئیں) ---
+// --- 📲 PWA Service Worker Registration & Install Trigger ---
+let deferredPrompt = null;
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+});
+
+function triggerPWAInstall() {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then((choiceResult) => {
+      if (choiceResult.outcome === 'accepted') {
+        alert('خیراُمہ ایپ کامیابی سے آپ کے موبائل پر انسٹال ہو گئی ہے!');
+      }
+      deferredPrompt = null;
+    });
+  } else {
+    document.getElementById('installAppModal').classList.add('show');
+  }
+}
+
+function executePWAInstallPrompt() {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    closeModal('installAppModal');
+  } else {
+    alert('آپ اپنے براؤزر کے مینو (⋮ یا Share) میں جا کر "Add to Home screen" پر کلک کر کے ایپ فوری ڈاؤنلوڈ کر سکتے ہیں۔');
+  }
+}
+
+// Scroll Reveal
 document.addEventListener('DOMContentLoaded', () => {
   const revealElements = document.querySelectorAll('.reveal-box');
   const observer = new IntersectionObserver((entries) => {
@@ -1452,7 +1615,7 @@ document.addEventListener('DOMContentLoaded', () => {
         entry.target.classList.add('revealed');
       }
     });
-  }, { threshold: 0.15 });
+  }, { threshold: 0.12 });
 
   revealElements.forEach(el => observer.observe(el));
 });
@@ -1615,7 +1778,6 @@ function openServiceDetail(serviceKey) {
   renderGallery();
   startAutoSlide();
 
-  // Needy Application Button
   const reqBtn = document.getElementById('serviceModalRequestBtn');
   reqBtn.onclick = function() {
     closeModal('serviceModal');
@@ -1624,7 +1786,6 @@ function openServiceDetail(serviceKey) {
     go('request');
   };
 
-  // Donor / Sponsor Button (لگوانے والا خیر خواہ)
   const spBtn = document.getElementById('serviceModalSponsorBtn');
   spBtn.onclick = function() {
     closeModal('serviceModal');
@@ -1673,7 +1834,6 @@ function prevGalleryPhoto() {
   renderGallery();
 }
 
-// 🔄 Auto-Slide Timer (خود بخود تصویر بدلنے کا فنکشن)
 function startAutoSlide() {
   clearInterval(autoSlideInterval);
   autoSlideInterval = setInterval(() => {
@@ -1687,7 +1847,6 @@ function resumeAutoSlide() {
   startAutoSlide();
 }
 
-// Open Dedicated Sponsor / Plant Installation Modal
 function openSponsorModal(defaultService) {
   if (defaultService === 'صاف پانی' || defaultService === 'واٹر فلٹر پلانٹ') {
     document.getElementById('spType').value = 'کمرشل واٹر فلٹر پلانٹ';
