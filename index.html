@@ -211,41 +211,59 @@ button, input, select, textarea {
 }
 
 .mobile-nav-toggle {
-  display: none;
-  background: rgba(255,255,255,0.15);
-  border: 1px solid rgba(255,255,255,0.25);
-  color: #fff;
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
-  font-size: 24px;
-  cursor: pointer;
+  display: inline-flex !important;
   align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1.5px solid rgba(216, 255, 62, 0.7);
+  color: #fff;
+  padding: 8px 18px;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+  transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.mobile-nav-toggle:hover, .mobile-nav-toggle:active {
+  background: var(--lime);
+  color: #083421;
+  border-color: var(--lime);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 18px rgba(216, 255, 62, 0.45);
+}
+.menu-dots-icon {
+  font-size: 24px;
+  line-height: 1;
+  color: var(--lime);
+  letter-spacing: -2px;
+}
+.mobile-nav-toggle:hover .menu-dots-icon {
+  color: #083421;
+}
+
+.btn-quick-donate {
+  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+  color: #fff;
+  border: 1.5px solid #fde68a;
+  border-radius: 10px;
+  padding: 7px 15px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+  box-shadow: 0 2px 8px rgba(217, 119, 6, 0.3);
+}
+.btn-quick-donate:hover {
+  background: #d97706;
+  transform: translateY(-1px);
 }
 
 .nav-links {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  flex-wrap: wrap;
-}
-.nav-links button {
-  background: transparent;
-  border: none;
-  color: #fff;
-  padding: 7px 12px;
-  cursor: pointer;
-  border-radius: 8px;
-  transition: all 0.2s;
-  font-weight: 500;
-  font-size: 18px;
-  white-space: nowrap;
-}
-.nav-links button:hover {
-  background: rgba(255,255,255,0.18);
-  color: var(--lime);
+  display: none !important;
 }
 
 /* Hero Section */
@@ -1724,7 +1742,6 @@ footer p { opacity: 0.85; font-size: 19px; }
   </div>
   <div class="top-contact-info">
     <span>📞 ہیلپ لائن: <b style="color:var(--lime)">0300-1582792</b></span>
-    <button class="admin-top-btn" onclick="openAdminModal()" style="padding:2px 10px;font-size:12px;border-radius:6px">🔐 ایڈمن لاگ ان</button>
   </div>
 </div>
 
@@ -1737,24 +1754,12 @@ footer p { opacity: 0.85; font-size: 19px; }
     </a>
 
     <div class="topbar-actions">
-      <button class="admin-top-btn" onclick="openAdminModal()">🔐 ایڈمن ڈیش بورڈ</button>
-      <button class="mobile-nav-toggle" onclick="toggleSideDrawer()" aria-label="Toggle Side Navigation">
-        <span>☰</span> <span>مینو</span>
+      <button class="btn-quick-donate" onclick="openDonateModal('صدقہ')">💖 عطیہ</button>
+      <button class="mobile-nav-toggle" onclick="toggleSideDrawer()" aria-label="مینو کھولیں" title="مینو">
+        <span class="menu-dots-icon">⋮⋮</span>
+        <span>مینو</span>
       </button>
     </div>
-
-    <nav class="nav-links" id="navLinks">
-      <button onclick="navGo('home')">ہوم</button>
-      <button onclick="navGo('gallery')">📸 تصویری گیلری</button>
-      <button onclick="navGo('services')">خدمات</button>
-      <button onclick="navGo('request')">مدد کی درخواست</button>
-      <button onclick="navGo('sponsor')">پلانٹ / پروجیکٹ لگوائیں</button>
-      <button onclick="navGo('track')">ٹریکنگ</button>
-      <button onclick="navGo('donate')">عطیہ</button>
-      <button onclick="navGo('volunteer')">رضاکار</button>
-      <button onclick="navGo('contact')">رابطہ</button>
-      <button onclick="openAdminModal()" style="color:var(--lime);font-weight:bold;background:rgba(255,255,255,0.1)">🔐 ایڈمن</button>
-    </nav>
   </div>
 </header>
 
