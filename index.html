@@ -1926,12 +1926,10 @@ footer p { opacity: 0.85; font-size: 19px; }
   <!-- Filter Buttons -->
   <div class="gallery-filter-bar" id="galleryFilterButtons">
     <button class="gallery-tab-btn active" onclick="filterOfficialGallery('all', this)">🌟 تمام تصاویر (24)</button>
-    <button class="gallery-tab-btn" onclick="filterOfficialGallery('water', this)">💧 واٹر فلٹر پلانٹس</button>
-    <button class="gallery-tab-btn" onclick="filterOfficialGallery('ration', this)">🥘 راشن کی تقسیم</button>
-    <button class="gallery-tab-btn" onclick="filterOfficialGallery('ambulance', this)">🚑 ایمرجنسی ایمبولینس</button>
-    <button class="gallery-tab-btn" onclick="filterOfficialGallery('medical', this)">🏥 فری میڈیکل و علاج</button>
-    <button class="gallery-tab-btn" onclick="filterOfficialGallery('education', this)">📚 تعلیم و کفالت</button>
-    <button class="gallery-tab-btn" onclick="filterOfficialGallery('ghusal', this)">🤲 غسل و کفن سروس</button>
+    <button class="gallery-tab-btn" onclick="filterOfficialGallery('ration', this)">🥘 راشن پیکیج و لنگر عام</button>
+    <button class="gallery-tab-btn" onclick="filterOfficialGallery('medical', this)">🏥 فری میڈیکل کیمپ</button>
+    <button class="gallery-tab-btn" onclick="filterOfficialGallery('relief', this)">🏕️ خیمہ بستی و سیلاب ریلیف</button>
+    <button class="gallery-tab-btn" onclick="filterOfficialGallery('report', this)">📊 سالانہ رپورٹ و جائزہ</button>
   </div>
 
   <!-- Real Photos Grid (24 Photos from Google Drive) -->
@@ -2574,32 +2572,32 @@ document.addEventListener('DOMContentLoaded', () => {
   initOfficialGallery();
 });
 
-// 📸 Authentic Official Photo Gallery Data (Google Drive Assets)
+// 📸 Authentic Official Photo Gallery Data (Google Drive Assets - 100% Matched to Real Images)
 const OFFICIAL_GALLERY_PHOTOS = [
-  { id: 1, src: 'assets/gallery/gallery_1.jpg', title: 'کمرشل واٹر فلٹر پلانٹ کی تنصیب', cat: 'water', catName: 'صاف پانی' },
-  { id: 2, src: 'assets/gallery/gallery_2.jpg', title: 'ماہانہ راشن پیکیج تقسیم مہم', cat: 'ration', catName: 'راشن' },
-  { id: 3, src: 'assets/gallery/gallery_3.jpg', title: 'عوامی واٹر پلانٹ پر صاف پانی کی فراہمی', cat: 'water', catName: 'صاف پانی' },
-  { id: 4, src: 'assets/gallery/gallery_4.jpg', title: 'ایمرجنسی ایمبولینس سروس فیلڈ آپریشن', cat: 'ambulance', catName: 'ایمبولینس' },
-  { id: 5, src: 'assets/gallery/gallery_5.jpg', title: 'فری میڈیکل کیمپ اور مریضوں کا معائنہ', cat: 'medical', catName: 'مفت علاج' },
-  { id: 6, src: 'assets/gallery/gallery_6.jpg', title: 'نادار خاندانوں کے لیے راشن بیگز ترسیل', cat: 'ration', catName: 'راشن' },
-  { id: 7, src: 'assets/gallery/gallery_7.jpg', title: 'فلٹریشن پروجیکٹ معائنہ و ٹیسٹنگ', cat: 'water', catName: 'صاف پانی' },
-  { id: 8, src: 'assets/gallery/gallery_8.jpg', title: 'یتیم و مستحق بچوں میں درسی کتب و بیگز', cat: 'education', catName: 'تعلیم' },
-  { id: 9, src: 'assets/gallery/gallery_9.jpg', title: 'مستحقین میں مفت ادویات کی تقسیم', cat: 'medical', catName: 'مفت علاج' },
-  { id: 10, src: 'assets/gallery/gallery_10.jpg', title: 'سولر واٹر پمپ اور پائپ لائن پروجیکٹ', cat: 'water', catName: 'صاف پانی' },
-  { id: 11, src: 'assets/gallery/gallery_11.jpg', title: 'ایمبولینس وین اور پیرامیڈیکل ٹیم الرٹ', cat: 'ambulance', catName: 'ایمبولینس' },
-  { id: 12, src: 'assets/gallery/gallery_12.jpg', title: 'رمضان المبارک خصوصی راشن مہم', cat: 'ration', catName: 'راشن' },
-  { id: 13, src: 'assets/gallery/gallery_13.jpg', title: 'شرعی کفن کا سامان اور غسلِ میت انتظامات', cat: 'ghusal', catName: 'غسل و کفن' },
-  { id: 14, src: 'assets/gallery/gallery_14.jpg', title: 'سکول فیس اور اسکالرشپ پروگرام', cat: 'education', catName: 'تعلیم' },
-  { id: 15, src: 'assets/gallery/gallery_15.jpg', title: 'گاؤں میں ہینڈ پمپ تنصیب صدقہ جاریہ', cat: 'water', catName: 'صاف پانی' },
-  { id: 16, src: 'assets/gallery/gallery_16.jpg', title: 'مریضوں کو ایمبولینس کے ذریعے ہسپتال منتقلی', cat: 'ambulance', catName: 'ایمبولینس' },
-  { id: 17, src: 'assets/gallery/gallery_17.jpg', title: 'بیواؤں اور معذور افراد کی مالی کفالت', cat: 'ration', catName: 'کفالت و راشن' },
-  { id: 18, src: 'assets/gallery/gallery_18.jpg', title: 'فری آئی کیمپ و آپریشنز فنڈ', cat: 'medical', catName: 'مفت علاج' },
-  { id: 19, src: 'assets/gallery/gallery_19.jpg', title: 'مساجد و مدارس میں فلٹر پلانٹس', cat: 'water', catName: 'صاف پانی' },
-  { id: 20, src: 'assets/gallery/gallery_20.jpg', title: 'طلبہ کے لیے یونیفارم اور اسٹیشنری', cat: 'education', catName: 'تعلیم' },
-  { id: 21, src: 'assets/gallery/gallery_21.jpg', title: 'میت گاڑی اور تدفین کی اعزازی سہولت', cat: 'ghusal', catName: 'غسل و کفن' },
-  { id: 22, src: 'assets/gallery/gallery_22.jpg', title: 'رضاکاروں کے فلاحی کاموں کا جائزہ', cat: 'ration', catName: 'فلاحی مہم' },
-  { id: 23, src: 'assets/gallery/gallery_23.jpg', title: 'کمرشل آر او پلانٹ افتتاحی تقریب', cat: 'water', catName: 'صاف پانی' },
-  { id: 24, src: 'assets/gallery/gallery_24.jpg', title: 'خیراُمہ ویلفیئر سوسائٹی ہیڈ آفس سرگرمیاں', cat: 'medical', catName: 'مرکزی فلاح' }
+  { id: 1, src: 'assets/gallery/gallery_1.jpg', title: 'جامعہ دارالتقویٰ ٹرسٹ — سالانہ کارکردگی رپورٹ 2025 (فلاحی خدمات کا خلاصہ)', cat: 'report', catName: 'سالانہ رپورٹ' },
+  { id: 2, src: 'assets/gallery/gallery_2.jpg', title: 'متاثرینِ سیلاب کے لیے خیمہ بستی اور ایمرجنسی ریلیف کیمپ', cat: 'relief', catName: 'خیمہ بستی' },
+  { id: 3, src: 'assets/gallery/gallery_3.jpg', title: 'دیگوں سے لنگر عام اور پکے ہوئے گرم کھانے کی فراہمی', cat: 'ration', catName: 'لنگر عام' },
+  { id: 4, src: 'assets/gallery/gallery_4.jpg', title: 'امدادی راشن اور سامان کی ٹرک پر لوڈنگ و ترسیل', cat: 'ration', catName: 'راشن ترسیل' },
+  { id: 5, src: 'assets/gallery/gallery_5.jpg', title: 'فری نیچرل میڈیسن کیمپ — مریضوں اور بچوں کا طبی معائنہ', cat: 'medical', catName: 'فری میڈیکل کیمپ' },
+  { id: 6, src: 'assets/gallery/gallery_6.jpg', title: 'متاثرہ خاندانوں میں چارپائی، بستر اور گھریلو سامان کی تقسیم', cat: 'relief', catName: 'امدادی سامان' },
+  { id: 7, src: 'assets/gallery/gallery_7.jpg', title: 'سیلاب زدگان کے لیے کھلے میدان میں قائم ریلیف کیمپس', cat: 'relief', catName: 'خیمہ بستی' },
+  { id: 8, src: 'assets/gallery/gallery_8.jpg', title: 'مستحقین کے لیے گھی کی بالٹیوں اور راشن تھیلوں کی تیاری', cat: 'ration', catName: 'راشن پیکیج' },
+  { id: 9, src: 'assets/gallery/gallery_9.jpg', title: 'فیلڈ سروے و امدادی مہم کی باہمی مشاورتی نشست', cat: 'report', catName: 'فیلڈ سروے' },
+  { id: 10, src: 'assets/gallery/gallery_10.jpg', title: 'راشن اسٹاک کی تصدیق اور مستحقین کی لسٹ کا معائنہ', cat: 'ration', catName: 'راشن معائنہ' },
+  { id: 11, src: 'assets/gallery/gallery_11.jpg', title: 'مستحقین میں ٹرک سے آٹے و راشن کے تھیلوں کی تقسیم', cat: 'ration', catName: 'راشن تقسیم' },
+  { id: 12, src: 'assets/gallery/gallery_12.jpg', title: 'متاثرینِ سیلاب کی امداد کے لیے عوامی اجتماع و آگاہی', cat: 'relief', catName: 'عوامی اجتماع' },
+  { id: 13, src: 'assets/gallery/gallery_13.jpg', title: 'فری میڈیکل کیمپ — ڈاکٹرز کی جانب سے مریضوں کا معائنہ', cat: 'medical', catName: 'فری میڈیکل کیمپ' },
+  { id: 14, src: 'assets/gallery/gallery_14.jpg', title: 'میڈیکل کیمپ میں خواتین و بچوں کا معائنہ و ادویات', cat: 'medical', catName: 'مفت علاج' },
+  { id: 15, src: 'assets/gallery/gallery_15.jpg', title: 'سیلاب زدہ علاقوں میں دہلیز پر راشن کی ترسیل', cat: 'relief', catName: 'سیلاب ریلیف' },
+  { id: 16, src: 'assets/gallery/gallery_16.jpg', title: 'سیلابی پانی میں نادار متاثرین تک آٹے کے تھیلوں کی ترسیل', cat: 'relief', catName: 'سیلاب ریلیف' },
+  { id: 17, src: 'assets/gallery/gallery_17.jpg', title: 'مستحقین کے گھر راشن بیگز کی براہِ راست ترسیل', cat: 'ration', catName: 'راشن کی فراہمی' },
+  { id: 18, src: 'assets/gallery/gallery_18.jpg', title: 'کھلے میدان میں لنگر عام اور پکے ہوئے کھانے کی تیاری', cat: 'ration', catName: 'لنگر عام' },
+  { id: 19, src: 'assets/gallery/gallery_19.jpg', title: 'سرحدی و سیلاب زدہ علاقوں کا امدادی معائنہ (کرتارپور بارڈر)', cat: 'relief', catName: 'فیلڈ ریسکیو' },
+  { id: 20, src: 'assets/gallery/gallery_20.jpg', title: 'تازہ پکے ہوئے کھانے کی پیکنگ و مستحقین میں تقسیم', cat: 'ration', catName: 'کھانا تقسیم' },
+  { id: 21, src: 'assets/gallery/gallery_21.jpg', title: 'بزرگ مستحق میں راشن پیکیج کی باعزت ترسیل', cat: 'ration', catName: 'راشن پیکیج' },
+  { id: 22, src: 'assets/gallery/gallery_22.jpg', title: 'سیلابی صورتحال کا زمینی معائنہ و ریسکیو پلاننگ', cat: 'relief', catName: 'سیلاب ریلیف' },
+  { id: 23, src: 'assets/gallery/gallery_23.jpg', title: 'ایمرجنسی وین سے راشن بیگز کی تقسیم', cat: 'ration', catName: 'راشن و ریلیف' },
+  { id: 24, src: 'assets/gallery/gallery_24.jpg', title: 'یتیم و مستحق بچیوں میں تیار کھانے کے ڈبے تقسیم', cat: 'ration', catName: 'کھانا و کفالت' }
 ];
 
 let currentFilteredGallery = [...OFFICIAL_GALLERY_PHOTOS];
