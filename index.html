@@ -1663,36 +1663,28 @@ footer p { opacity: 0.85; font-size: 19px; }
     </button>
     <button class="drawer-item" onclick="navGo('gallery')">
       <span class="icon">📸</span>
-      <span>تصویری گیلری</span>
+      <span>تصویری گیلری (پروجیکٹس کی تصاویر)</span>
+      <span class="badge" style="background:#059669;color:#fff">24 تصاویر</span>
     </button>
-    <button class="drawer-item highlight" onclick="openDashboardFromNav()">
-      <span class="icon">📊</span>
-      <span>ایڈمن ڈیش بورڈ</span>
-      <span class="badge">کنٹرول پینل</span>
-    </button>
-
-    <div class="drawer-section-title">🤝 فلاحی خدمات و منصوبے</div>
     <button class="drawer-item" onclick="navGo('services')">
       <span class="icon">💼</span>
-      <span>تمام فلاحی خدمات</span>
+      <span>ہماری خدمات (راشن، پلانٹ، ایمبولینس، کفن)</span>
     </button>
     <button class="drawer-item" onclick="navGo('request')">
       <span class="icon">📝</span>
-      <span>امداد کی درخواست</span>
+      <span>امداد کی درخواست فارم</span>
     </button>
     <button class="drawer-item" onclick="navGo('sponsor')">
       <span class="icon">🏗️</span>
-      <span>پلانٹ / پروجیکٹ لگوائیں</span>
+      <span>پلانٹ / پروجیکٹ لگوائیں (اسپانسر)</span>
     </button>
     <button class="drawer-item" onclick="navGo('track')">
       <span class="icon">🔍</span>
       <span>درخواست ٹریکنگ</span>
     </button>
-
-    <div class="drawer-section-title">💚 تعاون و رابطہ</div>
-    <button class="drawer-item" onclick="navGo('donate')">
-      <span class="icon">🤲</span>
-      <span>آن لائن عطیہ و زکوٰۃ</span>
+    <button class="drawer-item highlight" onclick="openDonateModal('صدقہ')">
+      <span class="icon">💖</span>
+      <span>آن لائن عطیہ و زکوٰۃ (ڈیجیٹل رسید)</span>
     </button>
     <button class="drawer-item" onclick="navGo('volunteer')">
       <span class="icon">🤝</span>
@@ -1700,7 +1692,12 @@ footer p { opacity: 0.85; font-size: 19px; }
     </button>
     <button class="drawer-item" onclick="navGo('contact')">
       <span class="icon">📞</span>
-      <span>رابطہ و ہیلپ لائن</span>
+      <span>رابطہ و ہیلپ لائن (0300-1582792)</span>
+    </button>
+    <button class="drawer-item highlight" onclick="openDashboardFromNav()">
+      <span class="icon">🔐</span>
+      <span>ایڈمن ڈیش بورڈ (کنٹرول پینل)</span>
+      <span class="badge">ایڈمن لاگ ان</span>
     </button>
   </div>
 
@@ -3083,7 +3080,16 @@ initializeDefaults();
 
 function go(sectionId) {
   const el = document.getElementById(sectionId);
-  if (el) el.scrollIntoView({ behavior: 'smooth' });
+  if (el) {
+    const topBarHeight = document.querySelector('.topbar')?.offsetHeight || 65;
+    const elementPosition = el.getBoundingClientRect().top + window.pageYOffset;
+    const offsetPosition = Math.max(0, elementPosition - topBarHeight - 12);
+    
+    window.scrollTo({
+      top: offsetPosition,
+      behavior: 'smooth'
+    });
+  }
 }
 
 function checkUrduNLP(text) {
