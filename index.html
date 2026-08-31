@@ -1138,6 +1138,206 @@ input:focus, select:focus, textarea:focus {
 }
 .copy-btn:hover { background: var(--green-light); }
 
+/* =========================================================
+   📜 EXACT OFFICIAL DONATION RECEIPT (جامعہ دارالتقویٰ / خیراُمہ رسید)
+   ========================================================= */
+.official-receipt-doc {
+  background: #ffffff;
+  border: 3px solid #075c3b;
+  border-radius: 16px;
+  padding: 22px 24px;
+  color: #0f172a;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+  margin-top: 20px;
+  position: relative;
+  text-align: right;
+}
+.official-receipt-doc::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px dashed #d97706;
+  border-radius: 12px;
+  pointer-events: none;
+}
+.rcpt-header-grid {
+  display: grid;
+  grid-template-columns: 1.2fr auto 1.2fr;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 2px solid #075c3b;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+}
+.rcpt-header-left {
+  text-align: left;
+  direction: ltr;
+}
+.rcpt-header-left small {
+  font-size: 13px;
+  color: #475569;
+  display: block;
+}
+.rcpt-header-left h3 {
+  font-size: 22px;
+  font-family: Arial, sans-serif;
+  font-weight: 800;
+  color: #075c3b;
+  margin: 2px 0;
+  letter-spacing: 0.5px;
+}
+.rcpt-header-left .rcpt-proj-sub {
+  font-size: 12px;
+  background: #075c3b;
+  color: #fff;
+  padding: 2px 10px;
+  border-radius: 999px;
+  display: inline-block;
+  font-family: Arial, sans-serif;
+  margin-bottom: 3px;
+}
+.rcpt-header-left h4 {
+  font-size: 18px;
+  color: #047857;
+  font-weight: bold;
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+.rcpt-header-center {
+  text-align: center;
+}
+.rcpt-header-center img {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 5px rgba(0,0,0,0.15));
+}
+
+.rcpt-header-right {
+  text-align: right;
+}
+.rcpt-header-right .meta-print {
+  font-size: 12px;
+  color: #64748b;
+  font-family: Arial, sans-serif;
+  line-height: 1.3;
+}
+.rcpt-header-right h2 {
+  font-size: 26px;
+  color: #075c3b;
+  margin: 2px 0 3px;
+  font-weight: bold;
+}
+.rcpt-header-right .darul-badge {
+  background: #022e1c;
+  color: #d8ff3e;
+  font-size: 14px;
+  padding: 2px 12px;
+  border-radius: 999px;
+  display: inline-block;
+  font-weight: bold;
+}
+
+.rcpt-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 20px;
+  margin-bottom: 16px;
+  font-size: 15.5px;
+}
+.rcpt-field-row {
+  display: flex;
+  align-items: baseline;
+  border-bottom: 1px dotted #cbd5e1;
+  padding-bottom: 3px;
+}
+.rcpt-field-label {
+  font-weight: bold;
+  color: #0f172a;
+  min-width: 140px;
+  font-family: Arial, sans-serif;
+}
+.rcpt-field-val {
+  color: #075c3b;
+  font-weight: bold;
+  flex: 1;
+}
+
+.rcpt-items-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0;
+  text-align: center;
+}
+.rcpt-items-table th {
+  background: #d8ff3e;
+  color: #022e1c;
+  border: 1.5px solid #075c3b;
+  padding: 8px 12px;
+  font-weight: bold;
+  font-size: 15px;
+  font-family: Arial, sans-serif;
+}
+.rcpt-items-table td {
+  border: 1.5px solid #075c3b;
+  padding: 8px 12px;
+  font-size: 16px;
+}
+
+.rcpt-disclaimers {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1.5px solid #cbd5e1;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.rcpt-disclaimers .sys-gen {
+  color: #dc2626;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+.rcpt-disclaimers p {
+  color: #334155;
+  margin: 2px 0;
+}
+
+@media (max-width: 600px) {
+  .rcpt-header-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .rcpt-header-left, .rcpt-header-right {
+    text-align: center;
+  }
+  .rcpt-details-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .official-receipt-doc, .official-receipt-doc * {
+    visibility: visible;
+  }
+  .official-receipt-doc {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100% !important;
+    border: 2px solid #075c3b !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 16px !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
 /* Quick Amount Selection Chips */
 .quick-amount-chips {
   display: flex;
@@ -2371,35 +2571,45 @@ footer p { opacity: 0.85; font-size: 19px; }
       <span class="amount-chip" onclick="setQuickAmount(25000, this)">Rs 25,000</span>
     </div>
 
-    <!-- 💳 Official Live Payment & Account Details Box -->
+    <!-- 💳 Official Live Payment & Account Details Box (دارالتقویٰ ٹرسٹ و خیراُمہ آفیشل اکاؤنٹس) -->
     <div class="payment-accounts-box">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-        <h4 style="color:#92400e;font-size:20px">💳 آفیشل اکاؤنٹ تفصیلات (Payment Details)</h4>
-        <span style="background:#fef3c7;color:#b45309;padding:2px 8px;border-radius:6px;font-size:13px;font-weight:bold">JazzCash / EasyPaisa</span>
+        <h4 style="color:#92400e;font-size:20px">💳 آفیشل اکاؤنٹ تفصیلات (Payment Accounts)</h4>
+        <span style="background:#fef3c7;color:#b45309;padding:2px 8px;border-radius:6px;font-size:13px;font-weight:bold">آن لائن عطیہ</span>
       </div>
 
-      <div class="payment-methods-grid">
+      <div class="payment-methods-grid" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px">
         <div class="payment-method-card active" onclick="selectPaymentMethod('JazzCash', this)">
-          <div style="color:#dc2626;font-size:16px">🔴 JazzCash</div>
+          <div style="color:#dc2626;font-size:15px">🔴 JazzCash</div>
+          <small style="color:#64748b;font-size:12px">Till ID: 980307383</small>
         </div>
         <div class="payment-method-card" onclick="selectPaymentMethod('EasyPaisa', this)">
-          <div style="color:#16a34a;font-size:16px">🟢 EasyPaisa</div>
+          <div style="color:#16a34a;font-size:15px">🟢 EasyPaisa</div>
+          <small style="color:#64748b;font-size:12px">0328-8765822</small>
+        </div>
+        <div class="payment-method-card" onclick="selectPaymentMethod('BankIslami', this)">
+          <div style="color:#0284c7;font-size:15px">🏛️ BankIslami</div>
+          <small style="color:#64748b;font-size:12px">دارالتقویٰ ٹرسٹ</small>
+        </div>
+        <div class="payment-method-card" onclick="selectPaymentMethod('MCBIslamic', this)">
+          <div style="color:#059669;font-size:15px">🏛️ MCB Islamic</div>
+          <small style="color:#64748b;font-size:12px">دارالتقویٰ ٹرسٹ</small>
         </div>
       </div>
 
-      <div class="account-details-card">
-        <div style="display:flex;justify-content:space-between;font-size:17px;margin-bottom:6px">
-          <span>اکاؤنٹ نام (Title):</span>
-          <b style="color:var(--green-primary);font-size:19px;font-family:Arial,sans-serif">allahditta</b>
+      <div class="account-details-card" id="accountDetailsCard">
+        <div style="display:flex;justify-content:space-between;font-size:16px;margin-bottom:6px">
+          <span>اکاؤنٹ نام (Account Title):</span>
+          <b style="color:var(--green-primary);font-size:18px;font-family:Arial,sans-serif" id="accountTitleDisplay">allahditta / DARUL TAQWA TRUST</b>
         </div>
         <div class="acc-num-row">
           <div>
-            <small style="color:var(--text-muted);display:block;font-size:13px">موبائل اکاؤنٹ نمبر (JazzCash / EasyPaisa):</small>
-            <span style="font-family:Arial,sans-serif;font-size:24px;font-weight:800;color:#075c3b;letter-spacing:1px" id="accountNumberDisplay">03288765822</span>
+            <small style="color:var(--text-muted);display:block;font-size:13px" id="accountLabelDisplay">موبائل اکاؤنٹ نمبر / Till ID:</small>
+            <span style="font-family:Arial,sans-serif;font-size:23px;font-weight:800;color:#075c3b;letter-spacing:1px" id="accountNumberDisplay">03288765822</span>
           </div>
           <button type="button" class="copy-btn" id="copyAccBtn" onclick="copyAccountNumber()">📋 کاپی کریں</button>
         </div>
-        <small style="color:#64748b;font-size:14px;display:block;text-align:center">💡 اس نمبر پر رقم بھیجنے کے بعد نیچے اپنی تفصیل درج کر کے فوراً اپنی ڈیجیٹل رسید حاصل کریں۔</small>
+        <small style="color:#64748b;font-size:13.5px;display:block;text-align:center" id="accountHintDisplay">💡 رقم جمع کروانے کے بعد نیچے اپنی تفصیل درج کر کے فوراً اپنی ڈیجیٹل رسید حاصل کریں۔</small>
       </div>
     </div>
 
@@ -3299,10 +3509,41 @@ function selectPaymentMethod(method, el) {
   activePaymentMethod = method;
   document.querySelectorAll('.payment-method-card').forEach(c => c.classList.remove('active'));
   if (el) el.classList.add('active');
+
+  const titleEl = document.getElementById('accountTitleDisplay');
+  const numEl = document.getElementById('accountNumberDisplay');
+  const labelEl = document.getElementById('accountLabelDisplay');
+  const hintEl = document.getElementById('accountHintDisplay');
+
+  if (method === 'JazzCash') {
+    titleEl.textContent = 'allahditta / DARUL TAQWA TRUST';
+    numEl.textContent = 'Till ID: 980307383 (یا 03288765822)';
+    labelEl.textContent = 'JazzCash Till ID / موبائل اکاؤنٹ:';
+    hintEl.textContent = '💡 JazzCash App یا دکان سے Till ID: 980307383 یا موبائل اکاؤنٹ پر رقم منتقل کریں۔';
+  } else if (method === 'EasyPaisa') {
+    titleEl.textContent = 'allahditta';
+    numEl.textContent = '03288765822';
+    labelEl.textContent = 'EasyPaisa موبائل اکاؤنٹ نمبر:';
+    hintEl.textContent = '💡 EasyPaisa App سے 0328-8765822 پر رقم بھیج کر نیچے رسید حاصل کریں۔';
+  } else if (method === 'BankIslami') {
+    titleEl.textContent = 'DARUL TAQWA TRUST';
+    numEl.textContent = '206400180820001';
+    labelEl.textContent = 'BankIslami اکاؤنٹ نمبر:';
+    hintEl.textContent = '💡 بینک اسلامی برانچ یا آن لائن بینکنگ سے دارالتقویٰ ٹرسٹ کے اکاؤنٹ میں فنڈز منتقل کریں۔';
+  } else if (method === 'MCBIslamic') {
+    titleEl.textContent = 'DARUL TAQWA TRUST';
+    numEl.textContent = '1591001820660001';
+    labelEl.textContent = 'MCB Islamic اکاؤنٹ نمبر:';
+    hintEl.textContent = '💡 ایم سی بی اسلامک بینک یا دیگر بینکس سے فنڈز منتقل کریں۔';
+  }
 }
 
 function copyAccountNumber() {
-  const num = '03288765822';
+  let num = '03288765822';
+  if (activePaymentMethod === 'JazzCash') num = '980307383';
+  else if (activePaymentMethod === 'BankIslami') num = '206400180820001';
+  else if (activePaymentMethod === 'MCBIslamic') num = '1591001820660001';
+
   navigator.clipboard.writeText(num).then(() => {
     const btn = document.getElementById('copyAccBtn');
     btn.textContent = '✔️ کاپی ہو گیا!';
@@ -3312,7 +3553,7 @@ function copyAccountNumber() {
       btn.style.background = 'var(--green-primary)';
     }, 2000);
   }).catch(() => {
-    alert('اکاؤنٹ نمبر: 03288765822 (allahditta)');
+    alert('اکاؤنٹ نمبر: ' + num);
   });
 }
 
@@ -3322,9 +3563,14 @@ document.getElementById('donationForm').addEventListener('submit', function(e) {
   const donorAmount = Number(document.getElementById('donorAmount').value);
   const donorPhone = document.getElementById('donorPhone').value.trim();
   const donorTid = (document.getElementById('donorTid')?.value || '').trim();
-  const receiptNo = 'KWS-DON-' + Math.floor(100000 + Math.random() * 900000);
-  const currentDate = new Date().toLocaleDateString('ur-PK');
-  const currentTime = new Date().toLocaleTimeString('ur-PK', { hour: '2-digit', minute: '2-digit' });
+  const receiptNo = 'KWS-' + Math.floor(100000 + Math.random() * 900000);
+  const currentDate = new Date().toLocaleDateString('en-GB'); // e.g. 31/08/2026
+
+  let paymentModeDisplay = activePaymentMethod;
+  if (activePaymentMethod === 'JazzCash') paymentModeDisplay = 'JazzCash (Till ID: 980307383)';
+  else if (activePaymentMethod === 'EasyPaisa') paymentModeDisplay = 'EasyPaisa (0328-8765822)';
+  else if (activePaymentMethod === 'BankIslami') paymentModeDisplay = 'BankIslami (206400180820001)';
+  else if (activePaymentMethod === 'MCBIslamic') paymentModeDisplay = 'MCB Islamic (1591001820660001)';
 
   const donation = {
     id: receiptNo,
@@ -3333,8 +3579,8 @@ document.getElementById('donationForm').addEventListener('submit', function(e) {
     amount: donorAmount,
     phone: donorPhone,
     tid: donorTid || 'N/A',
-    paymentMethod: `${activePaymentMethod} (0328-8765822 / allahditta)`,
-    date: currentDate + ' ' + currentTime
+    paymentMethod: paymentModeDisplay,
+    date: currentDate
   };
 
   const list = getDB(DB_KEYS.donations);
@@ -3359,51 +3605,109 @@ document.getElementById('donationForm').addEventListener('submit', function(e) {
   receiptBox.classList.remove('hidden');
   
   const waReceiptText = encodeURIComponent(
-    `*السلام علیکم! خیراُمہ ویلفیئر سوسائٹی*\n` +
-    `*عطیہ و صدقہ رسید نمبر:* ${receiptNo}\n` +
-    `*عطیہ دہندہ:* ${donorName}\n` +
-    `*موبائل:* ${donorPhone}\n` +
-    `*مد / فنڈ:* ${activeDonationCategory}\n` +
-    `*رقم:* ${donorAmount.toLocaleString()} PKR\n` +
-    `*وصول بذریعہ:* 0328-8765822 (allahditta - ${activePaymentMethod})\n` +
+    `*السلام علیکم! خیراُمہ ویلفیئر سوسائٹی (جامعہ دارالتقویٰ)*\n` +
+    `*Donation Receipt#:* ${receiptNo}\n` +
+    `*Donor Name:* ${donorName}\n` +
+    `*Contact#:* ${donorPhone}\n` +
+    `*Category:* ${activeDonationCategory}\n` +
+    `*Amount (PKR):* Rs. ${donorAmount.toLocaleString()}\n` +
+    `*Payment Mode:* ${paymentModeDisplay}\n` +
     (donorTid ? `*TID:* ${donorTid}\n` : '') +
-    `*تاریخ:* ${donation.date}\n` +
+    `*Date:* ${currentDate}\n` +
     `جزاک اللہ خیراً! اللہ تعالیٰ آپ کا صدقہ و عطیہ قبول فرمائے۔`
   );
 
+  // 📜 EXACT OFFICIAL RECEIPT MATCHING USER'S PDF FORMAT (Page 1)
   receiptBox.innerHTML = `
-    <div class="receipt-paper" style="border:2.5px dashed #075c3b;background:#fcfefd;padding:24px;border-radius:18px;margin-top:20px">
-      <div style="text-align:center;border-bottom:2px solid #075c3b;padding-bottom:12px;margin-bottom:14px">
-        <img src="assets/images/logo.png" alt="Logo" style="width:55px;height:55px;border-radius:50%;margin-bottom:4px">
-        <h3 style="color:var(--green-primary);font-size:24px;margin:0">خیراُمہ ویلفیئر سوسائٹی</h3>
-        <p style="font-size:15px;color:var(--text-muted)">علماء کی زیر نگرانی رجسٹرڈ فلاحی ادارہ — آفیشل ڈیجیٹل ای رسید</p>
+    <div class="official-receipt-doc">
+      
+      <!-- Top Header Row -->
+      <div class="rcpt-header-grid">
+        <!-- Left Column -->
+        <div class="rcpt-header-left">
+          <small>علماء کی زیر نگرانی انسانیت کی خدمت میں مصروف</small>
+          <h3>KHAIR-e-UMMAH</h3>
+          <span class="rcpt-proj-sub">A Project of Darul Taqwa Lahore</span>
+          <h4>Donation Receipt</h4>
+        </div>
+
+        <!-- Center Column (Logo) -->
+        <div class="rcpt-header-center">
+          <img src="assets/images/logo.png" alt="Khair-e-Ummah Official Seal">
+        </div>
+
+        <!-- Right Column -->
+        <div class="rcpt-header-right">
+          <div class="meta-print">
+            <div>Created by: <b>Online Portal</b></div>
+            <div>Printed by: <b>KWS System</b></div>
+          </div>
+          <h2>خیراُمہ ویلفیئر سوسائٹی <small style="font-size:14px;color:#d97706">(رجسٹرڈ)</small></h2>
+          <span class="darul-badge">زیر اہتمام: جامعہ دارالتقویٰ لاہور</span>
+        </div>
       </div>
 
-      <div style="display:flex;justify-content:space-between;align-items:center;background:#ecfdf5;border:1px solid #a7f3d0;padding:8px 12px;border-radius:10px;margin-bottom:12px">
-        <span style="font-size:15px;font-weight:bold;color:#065f46">رسید نمبر (Receipt ID):</span>
-        <span style="font-family:Arial,sans-serif;font-size:20px;font-weight:800;color:var(--green-primary)">${receiptNo}</span>
+      <!-- Receipt Meta Info Grid -->
+      <div class="rcpt-details-grid">
+        <div class="rcpt-field-row">
+          <span class="rcpt-field-label">Donor Name:</span>
+          <span class="rcpt-field-val">${escapeHtml(donorName)}</span>
+        </div>
+        <div class="rcpt-field-row">
+          <span class="rcpt-field-label">Chuburji / Reciept#:</span>
+          <span class="rcpt-field-val" style="font-family:Arial;font-size:17px;color:#b45309">${receiptNo}</span>
+        </div>
+        <div class="rcpt-field-row">
+          <span class="rcpt-field-label">Date:</span>
+          <span class="rcpt-field-val" style="font-family:Arial">${currentDate}</span>
+        </div>
+        <div class="rcpt-field-row">
+          <span class="rcpt-field-label">Contact#:</span>
+          <span class="rcpt-field-val" style="font-family:Arial">${escapeHtml(donorPhone)}</span>
+        </div>
+        <div class="rcpt-field-row" style="grid-column:1/-1">
+          <span class="rcpt-field-label">Payment Mode:</span>
+          <span class="rcpt-field-val" style="font-family:Arial">${paymentModeDisplay} ${donorTid ? `(TID: ${escapeHtml(donorTid)})` : ''}</span>
+        </div>
       </div>
 
-      <div style="font-size:17px;line-height:1.8">
-        <p><b>محترم عطیہ دہندہ:</b> ${escapeHtml(donorName)}</p>
-        <p><b>موبائل نمبر:</b> <span style="font-family:Arial">${escapeHtml(donorPhone)}</span></p>
-        <p><b>مد / فنڈ:</b> <span style="background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:6px;font-weight:bold">${escapeHtml(activeDonationCategory)}</span></p>
-        <p><b>موصولہ رقم:</b> <span style="font-family:Arial;font-size:26px;color:#075c3b;font-weight:800">${donorAmount.toLocaleString()} PKR</span></p>
-        <p><b>اکاؤنٹ جس میں رقم جمع ہوئی:</b> <span style="font-family:Arial">0328-8765822 (allahditta - ${activePaymentMethod})</span></p>
-        ${donorTid ? `<p><b>ٹرانزیکشن ID (TID):</b> <span style="font-family:Arial">${escapeHtml(donorTid)}</span></p>` : ''}
-        <p><b>تاریخ و وقت:</b> ${donation.date}</p>
+      <!-- Items Table -->
+      <table class="rcpt-items-table">
+        <thead>
+          <tr>
+            <th style="width:15%">Item#</th>
+            <th style="width:55%;text-align:right">Category / مد و شعبہ</th>
+            <th style="width:30%;text-align:left">Amount (PKR)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-family:Arial;font-weight:bold">1</td>
+            <td style="text-align:right;font-weight:bold;color:#075c3b">${escapeHtml(activeDonationCategory)}</td>
+            <td style="text-align:left;font-family:Arial;font-size:18px;font-weight:bold;color:#075c3b">Rs. ${donorAmount.toLocaleString()}</td>
+          </tr>
+          <tr style="background:#f8fafc;font-weight:bold">
+            <td colspan="2" style="text-align:right;color:#0f172a">کل وصول شدہ رقم (Total Amount):</td>
+            <td style="text-align:left;font-family:Arial;font-size:20px;color:#047857;background:#ecfdf5">Rs. ${donorAmount.toLocaleString()}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Disclaimers from Authentic PDF -->
+      <div class="rcpt-disclaimers">
+        <div class="sys-gen">This is system generated receipt and does not require signature</div>
+        <p>• اگر رقم ناگزیر وجوہات کی بنا پر متعین کردہ مصرف میں استعمال نہ کی جا سکی تو ٹرسٹ شریعت کے مطابق دیگر مصارف میں خرچ کرنے کا مجاز ہوگا۔</p>
+        <p>• رسید میں کسی قسم کی تبدیلی صرف اسی دن ممکن ہے جس دن رقم جمع کرائی گئی ہے۔</p>
       </div>
 
-      <div style="text-align:center;margin:14px 0 10px;padding:8px;background:#f0fdf4;border-radius:10px;border:1px solid #bbf7d0;color:#166534;font-size:15px">
-        ✨ <b>جزاک اللہ خیراً!</b> اللہ تعالیٰ آپ کا صدقہ قبول فرمائے اور آپ کے رزق و جان و مال میں برکت عطا فرمائے۔
-      </div>
-
-      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px">
-        <button class="btn btn-green btn-sm" onclick="window.print()">🖨️ رسید پرنٹ / محفوظ کریں</button>
-        <a class="btn btn-primary btn-sm" href="https://wa.me/923001582792?text=${waReceiptText}" target="_blank">
+      <!-- Action Buttons (Print & WhatsApp) -->
+      <div class="no-print" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px;border-top:1px solid #e2e8f0;padding-top:14px">
+        <button class="btn btn-green" onclick="window.print()" style="font-size:17px;padding:9px 20px">🖨️ رسید پرنٹ / Save PDF</button>
+        <a class="btn btn-gold" href="https://wa.me/923001582792?text=${waReceiptText}" target="_blank" style="font-size:17px;padding:9px 20px;text-decoration:none">
           💬 واٹس ایپ پر رسید شیئر کریں
         </a>
       </div>
+
     </div>
   `;
 });
